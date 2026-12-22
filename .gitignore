@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Local development helpers / scratch probes
+scripts/_wowhead_probe.py
+
+# Editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoW Forever — Level 60 Mob Gold Farms · EU RP-PvE</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2b3442;
+    --text:#e6edf3; --muted:#8b98a9; --gold:#f0b232; --gold2:#ffd76a;
+    --green:#3fb950; --red:#f85149; --blue:#58a6ff; --chip:#212a38;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  header{padding:18px 22px 14px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,#131a24,#0d1117)}
+  h1{margin:0 0 4px;font-size:21px;letter-spacing:.2px}
+  h1 .g{color:var(--gold)}
+  .sub{color:var(--muted);font-size:13px}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;
+         font-weight:600;vertical-align:2px;margin-left:8px}
+  .badge.live{background:#12351f;color:var(--green);border:1px solid #1d5a32}
+  .badge.snap{background:#3a2c10;color:var(--gold2);border:1px solid #6b5117}
+  .badge.err{background:#3d1417;color:var(--red);border:1px solid #7a2a2e}
+  .wrap{padding:16px 22px 40px;max-width:1500px;margin:0 auto}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  .controls .group{display:flex;align-items:center;gap:6px;background:var(--panel);
+                   border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+  label{color:var(--muted);font-size:12.5px}
+  select,input[type=search]{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+        border-radius:7px;padding:5px 8px;font-size:13px;outline:none}
+  input[type=search]{width:210px}
+  input[type=range]{accent-color:var(--gold);width:150px}
+  input[type=range]:disabled{opacity:.35}
+  input[type=checkbox]{accent-color:var(--gold)}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+         border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--gold);color:var(--gold2)}
+  .presets{display:inline-flex;gap:4px}
+  .preset{padding:2px 7px;font-size:11.5px;border-radius:6px}
+  .preset.on{background:#33290e;border-color:var(--gold);color:var(--gold2)}
+  .chk{display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;
+       color:var(--muted);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:16px;
+        padding:4px 12px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+  .chip:hover{color:var(--text)}
+  .chip.on{background:#33290e;border-color:var(--gold);color:var(--gold2)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .stat .k{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+  .stat .v{font-size:17px;font-weight:600;margin-top:2px}
+  .stat .v small{color:var(--muted);font-weight:400;font-size:12px}
+  .panel{margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .panel>summary{font-size:12.5px;color:var(--text);font-weight:600;padding:2px 0}
+  .panel>summary .liq{margin-left:6px}
+  .insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:12px}
+  .insight-card{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .insight-title{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+  .insight-list{display:flex;flex-direction:column;gap:7px}
+  .insight-row{display:grid;grid-template-columns:minmax(110px,1.5fr) auto auto;gap:8px;align-items:center;font-size:12.5px}
+  .insight-row.clickable{cursor:pointer;border-radius:5px;padding:1px 3px;margin:-1px -3px}
+  .insight-row.clickable:hover{background:var(--panel)}
+  .insight-row .name{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .insight-row .name a{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .insight-row .name img{width:16px;height:16px;border-radius:3px;flex:none}
+  .insight-row .val{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:600;white-space:nowrap}
+  .insight-row .val.up{color:var(--green)} .insight-row .val.down{color:var(--red)}
+  .insight-row .sub{color:var(--muted);font-size:11.5px;white-space:nowrap;text-align:right}
+  #zoneRank .insight-row .sub,#movers .insight-row .sub{white-space:normal;line-height:1.25}
+  .insight-bar{grid-column:1/-1;height:4px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:-3px}
+  .insight-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);
+        border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  thead th{background:var(--panel2);color:var(--muted);font-size:12px;text-transform:uppercase;
+           letter-spacing:.5px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);
+           cursor:pointer;user-select:none;white-space:nowrap}
+  thead th:hover{color:var(--gold2)}
+  thead th .arr{color:var(--gold)}
+  tbody td{padding:9px 10px;border-bottom:1px solid #202835;vertical-align:top}
+  tbody tr:hover{background:#1a2130}
+  tbody tr.fav td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+  .mob{font-weight:600}
+  .mob a{color:var(--text);border-bottom:1px dotted var(--muted)}
+  .mob a:hover{color:var(--gold2);border-bottom-color:var(--gold2);text-decoration:none}
+  .star{background:transparent;border:none;padding:0 4px 0 0;margin:0;color:var(--muted);
+        font-size:14px;line-height:1;cursor:pointer;vertical-align:baseline}
+  .star:hover{color:var(--gold2)}
+  .star.on{color:var(--gold)}
+  .ah-label{color:var(--gold2);font-weight:600;font-size:13px}
+  .lvl{color:var(--muted);font-size:12px}
+  .zone{color:var(--text)}
+  .money{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .money.big{color:var(--gold2);font-weight:700;font-size:14.5px}
+  .lootbar{height:4px;border-radius:3px;background:var(--chip);margin-top:5px;overflow:hidden;max-width:100px}
+  .lootbar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px}
+  .up{color:var(--green)}
+  .down{color:var(--red)}
+  .drops{max-width:430px}
+  .drop{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border:1px solid var(--line);
+        border-radius:6px;padding:2px 7px;margin:2px 3px 2px 0;font-size:12px;white-space:nowrap}
+  .drop img{width:16px;height:16px;border-radius:3px}
+  .drop .pct{color:var(--muted)}
+  .drop.unv{border-style:dashed;border-color:#6b5117}
+  details{margin-top:4px}
+  summary{cursor:pointer;color:var(--muted);font-size:12px}
+  details table{background:transparent;border:none;margin-top:4px}
+  details td,details th{padding:3px 8px;font-size:12px;border-bottom:1px solid #202835}
+  .drops details{max-width:100%;overflow-x:auto}
+  .drops details::-webkit-scrollbar,.table-scroll::-webkit-scrollbar{height:8px}
+  .drops details::-webkit-scrollbar-thumb,.table-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .drops details::-webkit-scrollbar-track,.table-scroll::-webkit-scrollbar-track{background:var(--chip);border-radius:4px}
+  .spark{display:inline-block;vertical-align:middle}
+  .spark polyline{fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+  .spark.up polyline{stroke:var(--green)} .spark.down polyline{stroke:var(--red)}
+  .spk{margin-left:5px}
+  .table-scroll{overflow-x:auto;margin-top:10px}
+  .panel-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px}
+  #itemTbl thead th{cursor:default}
+  #itemTbl thead th:hover{color:var(--muted)}
+  #itemTbl tbody td{padding:7px 9px}
+  #itemTbl .item-name{font-weight:600;white-space:nowrap}
+  .liq{color:var(--muted);font-size:11.5px;white-space:nowrap}
+  .warn{color:var(--gold2);font-size:11.5px}
+  .note{color:var(--muted);font-size:12px;max-width:260px}
+  .rank{color:var(--muted);font-variant-numeric:tabular-nums}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:12.5px}
+  footer li{margin:3px 0}
+  .credit{margin-top:10px}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+  kbd{background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:11px;color:var(--text)}
+  #toast{position:fixed;right:20px;bottom:20px;background:var(--panel2);border:1px solid var(--gold);
+         color:var(--gold2);padding:8px 14px;border-radius:8px;font-size:13px;
+         box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);
+         transition:.2s;pointer-events:none;z-index:99}
+  #toast.show{opacity:1;transform:none}
+  body.light{
+    --bg:#f6f8fa; --panel:#ffffff; --panel2:#f0f3f7; --line:#d0d7de;
+    --text:#1f2328; --muted:#59636e; --gold:#b8860b; --gold2:#9a6700;
+    --green:#1a7f37; --red:#cf222e; --blue:#0969da; --chip:#eaeef2;
+  }
+  body.light header{background:linear-gradient(180deg,#ffffff,#f6f8fa)}
+  body.light tbody td,body.light details td,body.light details th{border-bottom-color:#e5e9ef}
+  body.light tbody tr:hover{background:#f3f6fa}
+  body.light .chip.on,body.light .preset.on{background:#fff8c5;border-color:#d4a72c;color:#7d4e00}
+  body.light .badge.live{background:#dafbe1;color:#1a7f37;border-color:#82d999}
+  body.light .badge.snap{background:#fff8c5;color:#7d4e00;border-color:#d4a72c}
+  body.light .badge.err{background:#ffebe9;color:#cf222e;border-color:#ff8182}
+  body.light .drop.unv{border-color:#bf8700}
+  body.light .warn{color:#9a6700}
+  body.light .lootbar,body.light .insight-bar{background:#e5e9ef}
+  body.light #toast{box-shadow:0 6px 20px rgba(0,0,0,.15)}
+  @media (max-width:1450px){ .drops{max-width:310px} .note{max-width:200px} }
+  @media (max-width:1300px){ .drops{max-width:260px} .note{max-width:170px} }
+  @media (max-width:900px){ .drops{max-width:250px} .note{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="g">⚔</span> WoW Forever — Level 60 Mob-Killing Gold Farms
+    <span class="badge snap" id="badge">loading…</span></h1>
+  <div class="sub">
+    Realm: <b id="realmLabel">EU RP-PvE (default)</b> · Set D · patch 1.60.1 ·
+    solo open-world spots, elites/raids excluded ·
+    <span id="asOf"></span> ·
+    <a href="https://umbralmarket.com/forever/gold/farming-spots" target="_blank" rel="noopener">source: Umbral Market farming spots</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="group">
+      <label>Auction house</label>
+      <span class="ah-label">Alliance AH</span>
+    </div>
+    <div class="group">
+      <label for="kph">Kills / hour</label>
+      <input type="range" id="kph" min="50" max="600" step="10" value="250">
+      <span id="kphVal" class="money">250</span>
+      <span class="presets">
+        <button class="preset" data-kph="150" title="Casual pace">150</button>
+        <button class="preset" data-kph="250" title="Standard pace">250</button>
+        <button class="preset" data-kph="400" title="Focused pace">400</button>
+      </span>
+      <label class="chk" title="Use expected kills/hour based on spawn density: dense 380, medium 250, sparse 150, unknown 200">
+        <input type="checkbox" id="autoKph"> auto
+      </label>
+    </div>
+    <div class="group">
+      <label for="q">Search</label>
+      <input type="search" id="q" placeholder="mob, zone or drop…">
+    </div>
+    <div class="group">
+      <label for="show">Show</label>
+      <select id="show">
+        <option value="all">All mobs</option>
+        <option value="starred">★ Starred only</option>
+        <option value="warnings">⚠ Has warnings</option>
+        <option value="clean">Clean markets only</option>
+        <option value="thin">Thin market warnings</option>
+        <option value="pressure">⚠ Supply pressure</option>
+        <option value="unverified">Unverified drops</option>
+      </select>
+    </div>
+    <button id="refresh" title="Re-fetch Alliance AH prices from the Umbral Market API (r)">↻ Refresh prices</button>
+    <button id="export" title="Export the current filtered view as CSV">⬇ Export CSV</button>
+    <button id="exportItems" title="Export the item market analysis for the current view as CSV">⬇ Items CSV</button>
+    <button id="themeBtn" title="Toggle dark / light theme (t)">☀ Light</button>
+    <button id="reset" title="Clear zone, search and display filters">↺ Reset filters</button>
+  </div>
+
+  <div class="chips" id="zoneChips"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Top mob (loot / kill)</div><div class="v" id="stTop">—</div></div>
+    <div class="stat"><div class="k">Top mob gold / hour</div><div class="v" id="stGph">—</div></div>
+    <div class="stat"><div class="k">Best zone (avg of listed mobs)</div><div class="v" id="stZone">—</div></div>
+    <div class="stat"><div class="k">View momentum (7d)</div><div class="v" id="stMom">—</div></div>
+    <div class="stat"><div class="k">Mobs in view</div><div class="v" id="stCount">—</div></div>
+    <div class="stat"><div class="k">Starred plan</div><div class="v" id="stFav">—</div></div>
+    <div class="stat"><div class="k">Alliance prices as of</div><div class="v" id="stTs">—</div></div>
+  </div>
+
+  <details class="panel" id="insights" open>
+    <summary>📊 Market insights <span class="liq" id="insightsSub"></span></summary>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-title">Top drops by gold / hour (current view)</div>
+        <div id="topDrops" class="insight-list"></div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-title">Zone ranking <span class="liq">· click a zone to filter</span></div>
+        <div id="zoneRank" class="insight-list"></div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-title">Biggest 7-day movers <span class="liq">· current view</span></div>
+        <div id="movers" class="insight-list"></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="table-scroll">
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th data-k="rank">#</th>
+        <th data-k="mob">Mob</th>
+        <th data-k="zone">Zone</th>
+        <th data-k="drops">Drops (chance · click item for price)</th>
+        <th data-k="loot" class="sorted">Loot / kill <span class="arr">▼</span></th>
+        <th data-k="gph">Gold / hour</th>
+        <th data-k="trend" title="Value-weighted 7-day price change of the drops, from Alliance AH daily history">7d trend</th>
+        <th data-k="liq" title="Sort by sales/day">Market (qty · sales/day)</th>
+        <th data-k="note">Notes</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  </div>
+  <div class="empty" id="empty" style="display:none">No mobs match the filter.</div>
+
+  <details class="panel" id="itemPanel" open>
+    <summary>🧪 Item market analysis <span class="liq" id="itemSub"></span></summary>
+    <div class="panel-tools">
+      <label for="itemSort">Sort items by</label>
+      <select id="itemSort">
+        <option value="gph">Gold/hour in current view</option>
+        <option value="mkt">Alliance market price</option>
+        <option value="chg7">7-day change</option>
+        <option value="chg30">30-day change</option>
+        <option value="sales">Sales/day (liquidity)</option>
+        <option value="pressure">Supply pressure</option>
+        <option value="vol">30-day volatility</option>
+        <option value="name">Item name</option>
+      </select>
+      <span class="liq">Δ and sparklines: Alliance AH daily history. Supply/h compares your current kill pace with TSM average daily sales. ↔ Scroll sideways for Gold/h, top source mob and 14d trend.</span>
+    </div>
+    <div class="table-scroll">
+      <table id="itemTbl">
+        <thead>
+          <tr>
+            <th>Item</th><th>Market</th><th>Unit after cut</th><th>24h Δ</th><th>7d Δ</th><th>30d Δ</th>
+            <th>30d range</th><th>Vol 30d</th><th>Liquidity (listed · sales/day · days)</th>
+            <th>Supply/h in view</th><th>Gold/h in view</th><th>Top source mob</th><th>14d trend</th>
+          </tr>
+        </thead>
+        <tbody id="itemTbody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <footer>
+    <b>How to read this</b>
+    <ul>
+      <li><b>Loot / kill</b> = Σ (drop chance × expected stack × unit price after the 5% AH cut) + grey coin. Gross value — repairs, food and travel are not deducted.</li>
+      <li><b>Gold / hour</b> = loot/kill × your kills/hour (slider or presets). Dense spots (40+ spawn points) realistically run 300–450 kph for a geared 60; sparse camps 100–200. Use <b>auto</b> to apply density-based kills/hour per mob.</li>
+      <li>Drop chances &amp; spawn counts: CMaNGOS ClassicDB via Umbral Market (Forever runs the Classic world). <b>Forever may have tuned drop tables</b> — treat values as estimates and verify in game.</li>
+      <li>All prices are from the <b>Alliance auction house</b> (no Horde or Blackwater substitutions). Items with no Alliance listing count as 0 and are flagged. Low “qty / sales per day” = thin market, price may not hold.</li>
+      <li><b>Star</b> mobs (☆) to build a personal farming plan; stars are saved in your browser. <b>24h Δ</b> is the API's 24-hour price change; <b>7d / 30d Δ</b>, sparklines, range and volatility come from daily Alliance AH price history.</li>
+      <li><b>7d trend</b> per mob is the value-weighted 7-day price change of its priced drops. <b>Top drop</b> warns when one item makes up ≥60% of item value. <b>Supply/h</b> compares the units you would farm per hour at the current kill pace with average daily sales: ≥25% of daily sales is flagged as supply pressure (thin market + high kill pace can crash a price).</li>
+      <li><b>Item market analysis</b> aggregates every drop in the current view: liquidity, stock days, history, supply pressure, gold/hour contribution and top source mob. Use <b>Items CSV</b> to export it.</li>
+      <li>Prices refresh live from the API when you open this page (Blizzard publishes each house about hourly). The embedded snapshot is a fallback for offline use; daily price history (<code>data/price_history.json</code>) is refreshed by <code>fetch_prices.py</code>.</li>
+      <li>Shortcuts: <kbd>/</kbd> search · <kbd>s</kbd> toggle starred-only · <kbd>r</kbd> refresh prices · <kbd>t</kbd> theme. Your slider, filters, sort, theme and stars persist locally.</li>
+      <li>To update the embedded snapshot and the Excel file: run <code>update_all.ps1</code> in the project folder (or <code>python scripts/fetch_prices.py</code> + <code>python scripts/build.py</code>).</li>
+    </ul>
+    <div class="credit">
+      Price data: <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>
+      (Blizzard Game Data API scans; sales figures by TradeSkillMaster). Item links go to each item's Umbral page.
+      WoW: Forever © Blizzard Entertainment. Fan tool, not affiliated with or endorsed by Blizzard.
+    </div>
+  </footer>
+</div>
+
+<script>
+const SNAPSHOT = /*__SNAPSHOT__*/null;
+
+const API = 'https://umbralmarket.com/api/forever/v1';
+const ITEM_URL = id => `https://umbralmarket.com/forever/item/${id}`;
+const ICON_URL = ic => `https://wow.zamimg.com/images/wow/icons/small/${ic}.jpg`;
+const QCOLOR = ['#9d9d9d','#ffffff','#1eff00','#0070dd','#a335ee','#ff8000','#e5cc80','#e5cc80'];
+const LS_KEY = 'wowForeverGold.v1';
+const SHOW_VALUES = ['all','starred','warnings','clean','thin','pressure','unverified'];
+const SORT_VALUES = ['loot','gph','zone','mob','lvl','spawns','liq','trend'];
+const ITEM_SORT_VALUES = ['gph','mkt','chg7','chg30','sales','pressure','vol','name'];
+
+const state = {
+  kph: 250,
+  zone: 'all',
+  q: '',
+  show: 'all',
+  sortK: 'loot',
+  sortDir: -1,
+  itemSort: 'gph',
+  autoKph: false,
+  theme: 'dark',
+  favs: new Set(),     // "farmId|mobName"
+  live: null,          // {alliance:{...}} filled by fetch
+  prices: null,        // Alliance price map: {id: row}
+  liveStatus: 'snapshot'
+};
+
+function loadState(){
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    if (Number.isFinite(s.kph)) state.kph = Math.min(600, Math.max(50, Math.round(s.kph / 10) * 10));
+    if (typeof s.zone === 'string' && (s.zone === 'all' || SNAPSHOT.farms.some(f => f.id === s.zone))) state.zone = s.zone;
+    if (typeof s.q === 'string') state.q = s.q;
+    if (SORT_VALUES.includes(s.sortK)){ state.sortK = s.sortK; state.sortDir = s.sortDir === -1 ? -1 : 1; }
+    if (SHOW_VALUES.includes(s.show)) state.show = s.show;
+    if (ITEM_SORT_VALUES.includes(s.itemSort)) state.itemSort = s.itemSort;
+    state.autoKph = !!s.autoKph;
+    if (s.theme === 'light') state.theme = 'light';
+    if (Array.isArray(s.favs)) state.favs = new Set(s.favs);
+  } catch(e){}
+}
+function saveState(){
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      kph: state.kph, zone: state.zone, q: state.q, show: state.show,
+      sortK: state.sortK, sortDir: state.sortDir, itemSort: state.itemSort,
+      autoKph: state.autoKph, theme: state.theme, favs: [...state.favs]
+    }));
+  } catch(e){}
+}
+
+// ---------- money ----------
+function fmtC(c){ // copper -> "1g 23s 4c" compact
+  c = Math.round(c);
+  const g = Math.floor(c/10000), s = Math.floor((c%10000)/100), cu = c%100;
+  if (g > 0) return s > 0 ? `${g}g ${s}s` : `${g}g`;
+  if (s > 0) return cu > 0 ? `${s}s ${cu}c` : `${s}s`;
+  return `${cu}c`;
+}
+function fmtG(c){ return (c/10000).toFixed(2).replace(/\.?0+$/,'') + 'g'; }
+function fmtGold(g){ return (g >= 100 ? String(Math.round(g)) : g.toFixed(1).replace(/\.0$/,'')) + 'g'; }
+function fmtSignedPct(v){
+  if (v == null || !Number.isFinite(+v)) return '—';
+  const n = +v;
+  return (n > 0 ? '▲ +' : n < 0 ? '▼ ' : '') + n.toFixed(1) + '%';
+}
+function pctCls(v){ return v == null || !Number.isFinite(+v) ? '' : (+v > 0 ? 'up' : +v < 0 ? 'down' : ''); }
+function fmtUnits(v){ return v >= 10 ? String(Math.round(v)) : (+v).toFixed(1).replace(/\.0$/,''); }
+
+// ---------- price history (Alliance AH only) ----------
+let _histCache = new Map();
+function histFor(id){
+  const H = SNAPSHOT.history;
+  if (!H || !H.items) return null;
+  const raw = H.items[String(id)];
+  if (!raw) return null;
+  const fields = H.fields || ['minp','mkt','med','qty'];
+  const mi = fields.indexOf('mkt');
+  const idx = mi >= 0 ? mi : 1;
+  const vals = raw.map(row => (row && row[idx] != null) ? row[idx] : null);
+  return { days: H.days || [], vals };
+}
+function _histChange(vals, daysBack, current){
+  if (!vals || vals.length <= daysBack) return null;
+  let latest = current;
+  if (latest == null){
+    for (let i = vals.length - 1; i >= 0; i--){ if (vals[i] != null){ latest = vals[i]; break; } }
+  }
+  if (latest == null || !(+latest > 0)) return null;
+  const exact = vals.length - 1 - daysBack;
+  let old = null;
+  for (let i = exact; i >= Math.max(0, exact - 5); i--){
+    if (vals[i] != null){ old = vals[i]; break; }
+  }
+  if (!old) return null;
+  return (+latest - old) / old * 100;
+}
+function histStats(id, current){
+  const key = String(id) + '|' + (current ?? '');
+  if (_histCache.has(key)) return _histCache.get(key);
+  const h = histFor(id);
+  const out = { chg7:null, chg30:null, low30:null, high30:null, vol30:null, spark:[] };
+  if (h){
+    const vals = h.vals;
+    out.chg7 = _histChange(vals, 7, current);
+    out.chg30 = _histChange(vals, 30, current);
+    const last30 = vals.slice(-30).filter(v => v != null);
+    if (last30.length){
+      out.low30 = Math.min(...last30);
+      out.high30 = Math.max(...last30);
+      if (last30.length > 1){
+        const mean = last30.reduce((a,b)=>a+b, 0) / last30.length;
+        const sd = Math.sqrt(last30.reduce((s,v)=>s+(v-mean)*(v-mean), 0) / last30.length);
+        if (mean > 0) out.vol30 = sd / mean * 100;
+      }
+    }
+    out.spark = vals.slice(-14);
+  }
+  _histCache.set(key, out);
+  return out;
+}
+function sparkline(vals, w = 76, h = 22){
+  if (!vals || !vals.length) return '';
+  const pts = [];
+  vals.forEach((v,i)=>{ if (v != null) pts.push([i, +v]); });
+  if (pts.length < 2) return '<span class="liq">—</span>';
+  const ys = pts.map(p => p[1]);
+  const min = Math.min(...ys), max = Math.max(...ys), span = (max - min) || 1;
+  const n = vals.length;
+  const coords = pts.map(([i,v]) =>
+    `${(1 + i / Math.max(1, n - 1) * (w - 2)).toFixed(1)},${(h - 2 - (v - min) / span * (h - 4) + 1).toFixed(1)}`
+  ).join(' ');
+  const up = pts[pts.length - 1][1] >= pts[0][1];
+  const title = `14d Alliance mkt: ${fmtC(pts[0][1])} → ${fmtC(pts[pts.length - 1][1])}`;
+  return `<svg class="spark ${up ? 'up' : 'down'}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">` +
+    `<title>${esc(title)}</title><polyline points="${coords}"/></svg>`;
+}
+
+// ---------- pricing ----------
+function unitPrice(it){
+  if (!it) return null;
+  let base = (it.mkt != null) ? it.mkt : (it.med != null ? it.med : it.avg_sale);
+  if (base == null) return null;
+  return Math.round(base * 0.95);
+}
+function alliancePrices(){
+  return (state.live && state.live.alliance) || SNAPSHOT.prices.factions.alliance;
+}
+function priceMap(){
+  const src = alliancePrices();
+  return src ? src.items : {};
+}
+function mobCalc(mob, pm){
+  let total = mob.coin || 0;
+  const parts = [], missing = [];
+  for (const d of mob.drops){
+    const it = pm[String(d.id)];
+    if (d.rate == null){ parts.push({...d, it, unit:null, contrib:0, unverified:true}); continue; }
+    const u = unitPrice(it);
+    if (u == null){ missing.push(d.name); parts.push({...d, it, unit:null, contrib:0}); continue; }
+    const qty = d.qty || 1;
+    const contrib = d.rate * qty * u;
+    total += contrib;
+    parts.push({...d, it, unit:u, contrib});
+  }
+  return { total: Math.round(total), parts, missing };
+}
+function density(spawns){
+  if (spawns == null) return {label:'?', cls:'unknown', title:'spawn count not listed', kph:200};
+  if (spawns >= 40) return {label:'dense', cls:'dense', title:`${spawns} spawn points — expect ~300–450 kph`, kph:380};
+  if (spawns >= 15) return {label:'medium', cls:'medium', title:`${spawns} spawn points — expect ~200–300 kph`, kph:250};
+  return {label:'sparse', cls:'sparse', title:`${spawns} spawn points — expect ~100–200 kph`, kph:150};
+}
+function thinParts(r){
+  return r.calc.parts.filter(p => p.it && p.contrib > 0 &&
+    ((p.it.qty != null && p.it.qty < 5) || (p.it.sold_per_day != null && p.it.sold_per_day < 3)));
+}
+function hasUnverified(r){ return r.calc.parts.some(p => p.unverified); }
+function pressurePct(p, r){
+  if (!p.it || p.unverified || p.rate == null || !(p.it.sold_per_day > 0)) return null;
+  const unitsHr = p.rate * (p.qty || 1) * r.kph;
+  return unitsHr / p.it.sold_per_day * 100;
+}
+function supplyIssues(r){
+  const out = [];
+  for (const p of r.calc.parts){
+    const pct = pressurePct(p, r);
+    if (pct != null && pct >= 25) out.push({ part: p, pct });
+  }
+  return out.sort((a,b)=>b.pct - a.pct);
+}
+function isWarn(r){
+  return r.calc.missing.length > 0 || hasUnverified(r) || thinParts(r).length > 0 || supplyIssues(r).length > 0;
+}
+function topShare(r){
+  const priced = r.calc.parts.filter(p => p.it && !p.unverified && p.contrib > 0);
+  const sum = priced.reduce((s,p)=>s+p.contrib, 0);
+  if (!priced.length || !(sum > 0)) return null;
+  const top = [...priced].sort((a,b)=>b.contrib - a.contrib)[0];
+  return { part: top, share: top.contrib / sum, count: priced.length };
+}
+function mobTrend(r){
+  let s24 = 0, w24 = 0, s7 = 0, w7 = 0;
+  for (const p of r.calc.parts){
+    if (!p.it || p.unverified || !(p.contrib > 0)) continue;
+    const w = p.contrib;
+    if (p.it.chg24 != null && Number.isFinite(+p.it.chg24)){ s24 += w * +p.it.chg24; w24 += w; }
+    const hs = histStats(p.id, p.it.mkt);
+    if (hs.chg7 != null){ s7 += w * hs.chg7; w7 += w; }
+  }
+  return { chg24: w24 ? s24 / w24 : null, chg7: w7 ? s7 / w7 : null };
+}
+function favKey(r){ return r.farm.id + '|' + r.mob.name; }
+
+// ---------- rendering ----------
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function mobLink(m){
+  const n = esc(m.name);
+  return m.wowhead ? `<a href="${esc(m.wowhead)}" target="_blank" rel="noopener" title="View ${n} on Wowhead">${n}</a>` : n;
+}
+
+function rows(){
+  const pm = state.prices;
+  const out = [];
+  for (const farm of SNAPSHOT.farms){
+    for (const mob of farm.mobs){
+      const calc = mobCalc(mob, pm);
+      const d = density(mob.spawns);
+      const kph = state.autoKph ? d.kph : state.kph;
+      const r = {farm, mob, calc, kph, gph: calc.total * kph / 10000};
+      r.trend = mobTrend(r);
+      out.push(r);
+    }
+  }
+  return out;
+}
+
+function matches(r){
+  if (state.zone !== 'all' && r.farm.id !== state.zone) return false;
+  if (state.q){
+    const hay = (r.mob.name + ' ' + r.farm.zone + ' ' + r.mob.drops.map(d=>d.name).join(' ')).toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  switch (state.show){
+    case 'starred':    return state.favs.has(favKey(r));
+    case 'warnings':   return isWarn(r);
+    case 'clean':      return !isWarn(r);
+    case 'thin':       return thinParts(r).length > 0;
+    case 'pressure':   return supplyIssues(r).length > 0;
+    case 'unverified': return hasUnverified(r);
+    default:           return true;
+  }
+}
+
+function sortRows(list){
+  const k = state.sortK, dir = state.sortDir;
+  const val = r => {
+    switch(k){
+      case 'loot': return r.calc.total;
+      case 'gph': return r.gph;
+      case 'zone': return r.farm.zone;
+      case 'mob': return r.mob.name;
+      case 'lvl': return parseInt(r.mob.lvl ? r.mob.lvl.split('-')[1] || r.mob.lvl : '0', 10);
+      case 'spawns': return r.mob.spawns == null ? -1 : r.mob.spawns;
+      case 'liq': return r.calc.parts.reduce((s,p)=>s + (p.it && p.it.sold_per_day != null ? p.it.sold_per_day : 0), 0);
+      case 'trend': return r.trend && r.trend.chg7 != null ? r.trend.chg7 : -1e9;
+      default: return r.calc.total;
+    }
+  };
+  return list.sort((a,b)=>{
+    const x = val(a), y = val(b);
+    if (typeof x === 'string') return dir * x.localeCompare(y);
+    return dir * (x - y);
+  });
+}
+
+function dropChips(parts){
+  return parts.map(p=>{
+    const pct = p.rate == null ? 'rate ?' : (p.rate*100).toFixed(1).replace(/\.0$/,'') + '%';
+    const qty = p.qty && p.qty !== 1 ? ` ×${p.qty}` : '';
+    const color = p.it && QCOLOR[p.it.q] ? QCOLOR[p.it.q] : 'inherit';
+    const icon = p.it && p.it.icon ? `<img src="${ICON_URL(p.it.icon)}" alt="" loading="lazy">` : '';
+    const cls = p.unverified ? 'drop unv' : 'drop';
+    let title;
+    if (p.unit != null){
+      const hs = histStats(p.id, p.it.mkt);
+      const trend = p.it && p.it.chg24 != null ? ` · 24h ${fmtSignedPct(p.it.chg24)}` : '';
+      const trend7 = hs.chg7 != null ? ` · 7d ${fmtSignedPct(hs.chg7)}` : '';
+      const depth = p.it ? ` · ${p.it.qty} listed · ${Math.round(p.it.sold_per_day ?? 0)}/day` : '';
+      title = `${fmtC(p.it.mkt ?? p.it.med ?? p.it.avg_sale)} market · ${fmtC(p.unit)} each after cut · ${fmtC(p.contrib)} per kill on average${trend}${trend7}${depth}`;
+    } else {
+      title = p.unverified ? 'drop rate not published — verify in game' : 'not listed on Alliance AH right now';
+    }
+    return `<span class="${cls}" title="${esc(title)}">${icon}` +
+      `<a href="${ITEM_URL(p.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(p.name)}</a>` +
+      `<span class="pct">${pct}${qty}</span></span>`;
+  }).join('');
+}
+
+function breakdown(r){
+  const lines = r.calc.parts.map(p=>{
+    const unit = p.unit != null ? fmtC(p.unit) : '—';
+    const contrib = p.contrib > 0 ? fmtC(p.contrib) : '—';
+    const mkt = p.it && p.it.mkt != null ? fmtC(p.it.mkt) : '—';
+    const chg = p.it && p.it.chg24 != null ? p.it.chg24 : null;
+    const hs = histStats(p.id, p.it ? p.it.mkt : null);
+    const spark = p.it ? sparkline(hs.spark, 58, 15) : '';
+    const pct = pressurePct(p, r);
+    const unitsHr = p.rate != null ? p.rate * (p.qty || 1) * r.kph : null;
+    const supply = pct == null
+      ? (p.unverified ? '<span class="liq">—</span>' : '<span class="liq">no sales data</span>')
+      : `<span class="money ${pct >= 25 ? 'warn' : ''}">${fmtUnits(unitsHr)}/h</span>` +
+        `<div class="liq ${pct >= 25 ? 'warn' : ''}">${pct.toFixed(0)}% of daily sales</div>`;
+    return `<tr><td><a href="${ITEM_URL(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a>${spark ? `<span class="spk">${spark}</span>` : ''}</td>` +
+      `<td>${p.rate==null?'—':(p.rate*100).toFixed(1)+'%'}</td><td>${p.qty||1}</td>` +
+      `<td class="money">${mkt}</td><td class="money">${unit}</td>` +
+      `<td class="money ${pctCls(chg)}">${fmtSignedPct(chg)}</td>` +
+      `<td class="money ${pctCls(hs.chg7)}">${fmtSignedPct(hs.chg7)}</td>` +
+      `<td class="money">${contrib}</td><td>${supply}</td></tr>`;
+  }).join('');
+  const coin = r.mob.coin
+    ? `<tr><td>Grey coin</td><td>100%</td><td>1</td><td class="money">—</td><td class="money">${fmtC(r.mob.coin)}</td><td>—</td><td>—</td><td class="money">${fmtC(r.mob.coin)}</td><td>—</td></tr>`
+    : '';
+  return `<details><summary>breakdown · market · 24h &amp; 7d Δ · supply pressure · ↔ scroll</summary><table>
+    <tr><th>Drop</th><th>Chance</th><th>Qty</th><th>Market</th><th>Unit (after cut)</th><th>24h Δ</th><th>7d Δ</th><th>Per kill</th><th>Your supply/h</th></tr>
+    ${lines}${coin}</table></details>`;
+}
+
+// ---------- item market analysis ----------
+function itemRows(list){
+  const agg = {};
+  for (const r of list){
+    for (const p of r.calc.parts){
+      const k = String(p.id);
+      const it = p.it || (state.prices && state.prices[k]) || null;
+      const a = agg[k] || (agg[k] = {
+        id: p.id, name: p.name, it, gph: 0, unitsHr: 0, pricedSources: 0, top: null, hasRate: false
+      });
+      if (it) a.it = it;
+      if (p.rate != null){
+        a.hasRate = true;
+        a.unitsHr += p.rate * (p.qty || 1) * r.kph;
+      }
+      if (p.contrib > 0 && p.unit != null){
+        const g = p.contrib * r.kph / 10000;
+        a.gph += g; a.pricedSources += 1;
+        if (!a.top || g > a.top.g) a.top = { g, row: r };
+      }
+    }
+  }
+  const out = Object.values(agg);
+  for (const a of out){
+    const it = a.it;
+    a.q = it ? it.q : null;
+    a.icon = it ? it.icon : null;
+    a.market = it && it.mkt != null ? it.mkt : null;
+    a.med = it && it.med != null ? it.med : null;
+    a.unit = unitPrice(it);
+    a.chg24 = it && it.chg24 != null ? it.chg24 : null;
+    a.sold = it && it.sold_per_day != null ? it.sold_per_day : null;
+    a.qty = it && it.qty != null ? it.qty : null;
+    a.daysSupply = (a.sold > 0 && a.qty != null) ? a.qty / a.sold : null;
+    a.hs = histStats(a.id, a.market);
+    a.pressure = (a.sold > 0) ? a.unitsHr / a.sold * 100 : null;
+  }
+  return out;
+}
+function sortItems(items){
+  const s = state.itemSort;
+  const nv = v => v == null ? -1e15 : +v;
+  return items.sort((a,b)=>{
+    switch (s){
+      case 'mkt': return nv(b.market) - nv(a.market);
+      case 'chg7': return nv(b.hs.chg7) - nv(a.hs.chg7);
+      case 'chg30': return nv(b.hs.chg30) - nv(a.hs.chg30);
+      case 'sales': return nv(b.sold) - nv(a.sold);
+      case 'pressure': return nv(b.pressure) - nv(a.pressure);
+      case 'vol': return nv(b.hs.vol30) - nv(a.hs.vol30);
+      case 'name': return a.name.localeCompare(b.name);
+      default: return b.gph - a.gph;
+    }
+  });
+}
+function renderItemPanel(list, items){
+  const sorted = sortItems(items);
+  document.getElementById('itemSub').textContent =
+    `${sorted.length} item${sorted.length===1?'':'s'} in current view · ${list.length} mob${list.length===1?'':'s'} · ` +
+    `${state.autoKph ? 'auto kph' : state.kph + ' kph'} · click a mob name to open Wowhead`;
+  const tb = document.getElementById('itemTbody');
+  if (!sorted.length){
+    tb.innerHTML = '<tr><td colspan="13" class="empty">No drops in this view.</td></tr>';
+    return;
+  }
+  tb.innerHTML = sorted.map(a=>{
+    const it = a.it;
+    const color = it && QCOLOR[it.q] ? QCOLOR[it.q] : 'inherit';
+    const icon = it && it.icon
+      ? `<img src="${ICON_URL(it.icon)}" alt="" loading="lazy" style="width:18px;height:18px;border-radius:3px;vertical-align:-3px;margin-right:5px">`
+      : '';
+    let subNote = '';
+    if (!it) subNote = '<div class="warn">not listed on Alliance AH</div>';
+    else if (!a.hasRate) subNote = '<div class="liq">drop rate not published</div>';
+    const nameCell = `<td class="item-name">${icon}<a href="${ITEM_URL(a.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(a.name)}</a>${subNote}</td>`;
+    const mktCell = `<td class="money">${a.market != null ? fmtC(a.market) : '—'}` +
+      (a.med != null && a.market != null ? `<div class="liq">med ${fmtC(a.med)}</div>` : '') + '</td>';
+    const unitCell = `<td class="money">${a.unit != null ? fmtC(a.unit) : '—'}</td>`;
+    const c24 = `<td class="money ${pctCls(a.chg24)}">${fmtSignedPct(a.chg24)}</td>`;
+    const c7 = `<td class="money ${pctCls(a.hs.chg7)}">${fmtSignedPct(a.hs.chg7)}</td>`;
+    const c30 = `<td class="money ${pctCls(a.hs.chg30)}">${fmtSignedPct(a.hs.chg30)}</td>`;
+    const range = a.hs.low30 != null ? `${fmtC(a.hs.low30)} – ${fmtC(a.hs.high30)}` : '—';
+    const rangeCell = `<td class="money">${range}</td>`;
+    const volCell = `<td class="money">${a.hs.vol30 != null ? a.hs.vol30.toFixed(1) + '%' : '—'}</td>`;
+    const thin = (a.qty != null && a.qty < 5) || (a.sold != null && a.sold < 3);
+    const liqCell = it
+      ? `<td class="liq">${a.qty ?? '—'} listed · ${a.sold != null ? Math.round(a.sold) : '—'}/day` +
+        `<div class="${thin ? 'warn' : 'liq'}">${a.daysSupply != null ? '≈ ' + (a.daysSupply < 1 ? a.daysSupply.toFixed(1) : Math.round(a.daysSupply)) + 'd stock' : 'stock —'}</div></td>`
+      : '<td class="liq">—</td>';
+    let supplyCell;
+    if (!a.hasRate){
+      supplyCell = `<td class="liq">${a.pricedSources || it ? 'rate ?' : '—'}</td>`;
+    } else {
+      const hot = a.pressure != null && a.pressure >= 25;
+      supplyCell = `<td><span class="money ${hot ? 'warn' : ''}">${fmtUnits(a.unitsHr)}/h</span>` +
+        `<div class="liq ${hot ? 'warn' : ''}">${a.pressure != null ? a.pressure.toFixed(0) + '% of daily sales' : 'sales data missing'}</div></td>`;
+    }
+    const gphCell = a.gph > 0
+      ? `<td><span class="money">${fmtGold(a.gph)}/h</span><div class="liq">${a.pricedSources} priced mob${a.pricedSources===1?'':'s'}</div></td>`
+      : '<td class="liq">—</td>';
+    const srcCell = a.top
+      ? `<td><div class="mob">${mobLink(a.top.row.mob)}</div><div class="liq">${fmtGold(a.top.g)}/h · ${esc(a.top.row.farm.zone)}</div></td>`
+      : '<td class="liq">—</td>';
+    const spark = sparkline(a.hs.spark, 86, 22) || '<span class="liq">—</span>';
+    const title = `${a.name} · Alliance AH only` +
+      (a.hs.chg7 != null ? ` · 7d ${fmtSignedPct(a.hs.chg7)}` : '') +
+      (a.hs.chg30 != null ? ` · 30d ${fmtSignedPct(a.hs.chg30)}` : '') +
+      (a.pressure != null ? ` · 1h farming at current pace ≈ ${a.pressure.toFixed(0)}% of daily sales` : '');
+    return `<tr title="${esc(title)}">${nameCell}${mktCell}${unitCell}${c24}${c7}${c30}${rangeCell}${volCell}${liqCell}${supplyCell}${gphCell}${srcCell}<td>${spark}</td></tr>`;
+  }).join('');
+}
+
+function renderInsights(list, scored, items){
+  const sub = document.getElementById('insightsSub');
+  sub.textContent = `${list.length} mob${list.length===1?'':'s'} in view · ${state.autoKph ? 'auto kph' : state.kph + ' kph'}`;
+
+  // top drops aggregated by gold/hour
+  const agg = {};
+  for (const r of list){
+    for (const p of r.calc.parts){
+      if (!p.it || p.unverified || !(p.contrib > 0)) continue;
+      const key = String(p.id);
+      const a = agg[key] || (agg[key] = {
+        id: p.id, name: p.name, icon: p.it.icon, q: p.it.q, unit: p.unit, gph: 0, count: 0
+      });
+      a.gph += p.contrib * r.kph / 10000;
+      a.count += 1;
+    }
+  }
+  const topDrops = Object.values(agg).sort((a,b)=>b.gph-a.gph).slice(0,8);
+  const maxDrop = topDrops.length ? Math.max(...topDrops.map(d=>d.gph)) : 1;
+  document.getElementById('topDrops').innerHTML = topDrops.length
+    ? topDrops.map(d=>{
+        const w = Math.max(2, Math.round(d.gph / maxDrop * 100));
+        const color = QCOLOR[d.q] || 'inherit';
+        const icon = d.icon ? `<img src="${ICON_URL(d.icon)}" alt="" loading="lazy">` : '';
+        return `<div class="insight-row" title="${esc(d.name)} · ${fmtC(d.unit)} after cut · appears on ${d.count} mob${d.count===1?'':'s'}">` +
+          `<div class="name">${icon}<a href="${ITEM_URL(d.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(d.name)}</a></div>` +
+          `<div class="val">${fmtGold(d.gph)}/h</div>` +
+          `<div class="sub">${fmtC(d.unit)} ea · ${d.count} mob${d.count===1?'':'s'}</div>` +
+          `<div class="insight-bar"><span style="width:${w}%"></span></div></div>`;
+      }).join('')
+    : '<div class="liq">No priced drops in this view.</div>';
+
+  // zone ranking
+  const zones = {};
+  for (const r of scored){
+    const z = zones[r.farm.id] || (zones[r.farm.id] = { id: r.farm.id, zone: r.farm.zone, sum: 0, count: 0, best: null, gph: 0 });
+    z.sum += r.calc.total; z.count += 1; z.gph += r.gph;
+    if (!z.best || r.calc.total > z.best.calc.total) z.best = r;
+  }
+  const zoneRows = Object.values(zones)
+    .map(z=>({...z, avg: z.sum / z.count}))
+    .sort((a,b)=>b.avg-a.avg).slice(0,8);
+  const maxAvg = zoneRows.length ? Math.max(...zoneRows.map(z=>z.avg)) : 1;
+  document.getElementById('zoneRank').innerHTML = zoneRows.length
+    ? zoneRows.map(z=>{
+        const w = Math.max(2, Math.round(z.avg / maxAvg * 100));
+        return `<div class="insight-row clickable" data-zone="${esc(z.id)}" title="Click to filter ${esc(z.zone)}">` +
+          `<div class="name">${esc(z.zone)}</div>` +
+          `<div class="val">${fmtC(z.avg)}/kill</div>` +
+          `<div class="sub">${z.count} mob${z.count===1?'':'s'} · best ${esc(z.best.mob.name)} (${fmtGold(z.best.gph)}/h)</div>` +
+          `<div class="insight-bar"><span style="width:${w}%"></span></div></div>`;
+      }).join('')
+    : '<div class="liq">No scored mobs in this view.</div>';
+
+  // biggest 7-day item movers (value-independent, current view)
+  const movers = items.filter(a => a.it && a.hs.chg7 != null)
+    .sort((a,b)=>Math.abs(b.hs.chg7) - Math.abs(a.hs.chg7))
+    .slice(0, 7);
+  const maxMove = movers.length ? Math.max(1, ...movers.map(a=>Math.abs(a.hs.chg7))) : 1;
+  document.getElementById('movers').innerHTML = movers.length
+    ? movers.map(a=>{
+        const w = Math.max(3, Math.round(Math.abs(a.hs.chg7) / maxMove * 100));
+        const color = QCOLOR[a.q] || 'inherit';
+        const icon = a.icon ? `<img src="${ICON_URL(a.icon)}" alt="" loading="lazy">` : '';
+        const hot = a.pressure != null && a.pressure >= 25;
+        return `<div class="insight-row" title="${esc(a.name)} · 7d ${fmtSignedPct(a.hs.chg7)} · 30d ${fmtSignedPct(a.hs.chg30)}` +
+          (a.pressure != null ? ` · supply ${a.pressure.toFixed(0)}% of daily sales` : '') + `">` +
+          `<div class="name">${icon}<a href="${ITEM_URL(a.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(a.name)}</a></div>` +
+          `<div class="val ${pctCls(a.hs.chg7)}">${fmtSignedPct(a.hs.chg7)}</div>` +
+          `<div class="sub">${fmtC(a.market)}${hot ? ' · ⚠ supply' : ''}${a.hs.chg30 != null ? ' · 30d ' + fmtSignedPct(a.hs.chg30) : ''}</div>` +
+          `<div class="insight-bar"><span style="width:${w}%;background:${a.hs.chg7 >= 0 ? 'var(--green)' : 'var(--red)'}"></span></div></div>`;
+      }).join('')
+    : '<div class="liq">No 7-day price history for items in this view.</div>';
+}
+
+function updatePriceAge(){
+  const el = document.getElementById('stAge');
+  if (!el) return;
+  const src = alliancePrices();
+  if (!src || !src.ts){ el.textContent = ''; return; }
+  const mins = Math.max(0, Math.round((Date.now() / 1000 - src.ts) / 60));
+  el.textContent = mins < 2 ? 'just now' : (mins < 120 ? `${mins}m ago` : `${Math.round(mins/60)}h ago`);
+}
+
+function render(){
+  _histCache = new Map();
+  const pm = priceMap();
+  state.prices = pm;
+  const allRows = rows();
+  const list = sortRows(allRows.filter(matches));
+  const items = itemRows(list);
+
+  // rank by loot/kill desc for the # column, then apply sort for display order
+  const byLoot = [...list].sort((a,b)=>b.calc.total-a.calc.total);
+  const rankOf = new Map(byLoot.map((r,i)=>[r,i+1]));
+  const scored = byLoot.filter(r=>!hasUnverified(r));
+  const maxTotal = Math.max(1, ...scored.map(r=>r.calc.total));
+
+  const tb = document.getElementById('tbody');
+  tb.innerHTML = list.map(r=>{
+    const d = density(r.mob.spawns);
+    const fav = state.favs.has(favKey(r));
+    const unv = hasUnverified(r);
+    const thin = thinParts(r);
+    const sup = supplyIssues(r);
+    const ts = topShare(r);
+    const tr = r.trend || {};
+    const liq = r.calc.parts.filter(p=>p.it).map(p=>`${p.it.qty}·${Math.round(p.it.sold_per_day??0)}/d`).slice(0,2).join(' · ') || '—';
+    const concHtml = ts && ts.count > 1 && ts.share >= 0.6
+      ? `<div class="liq">Top drop: ${esc(ts.part.name)} = ${Math.round(ts.share * 100)}% of item value</div>` : '';
+    const warn = r.calc.missing.length ? `<div class="warn">⚠ not listed on Alliance AH: ${esc(r.calc.missing.join(', '))}</div>` : '';
+    const unvHtml = unv ? `<div class="warn">⚠ drop rate unverified (Forever-only content)</div>` : '';
+    const thinHtml = thin.length ? `<div class="warn">⚠ thin/low-liq market: ` +
+      thin.map(p=>`${esc(p.name)} (${p.it.qty} listed, ${Math.round(p.it.sold_per_day??0)}/day)`).join('; ') + '</div>' : '';
+    const supHtml = sup.length ? `<div class="warn">⚠ supply pressure: ` +
+      sup.slice(0,2).map(s=>`${esc(s.part.name)} — ${fmtUnits(s.part.rate * (s.part.qty || 1) * r.kph)}/h ≈ ${s.pct.toFixed(0)}% of daily sales`).join('; ') + '</div>' : '';
+    const barW = Math.max(2, Math.round(r.calc.total / maxTotal * 100));
+    const lootCell = unv
+      ? '<span class="money big" title="cannot be computed — drop rate unknown">—</span>'
+      : `<span class="money big">${fmtC(r.calc.total)}</span>` +
+        `<div class="lootbar" title="${barW}% of the best loot/kill in this view"><span style="width:${barW}%"></span></div>`;
+    const trendCell = unv
+      ? '<td class="liq">—</td>'
+      : `<td><span class="money ${pctCls(tr.chg24)}">${fmtSignedPct(tr.chg24)}</span>` +
+        `<div class="liq">7d <span class="${pctCls(tr.chg7)}">${fmtSignedPct(tr.chg7)}</span></div></td>`;
+    return `<tr class="${fav?'fav':''}">
+      <td class="rank">${rankOf.get(r)}</td>
+      <td><div class="mob"><button class="star ${fav?'on':''}" data-fav="${esc(favKey(r))}" title="${fav?'Remove from starred':'Star this mob for your farming plan'}">${fav?'★':'☆'}</button>${mobLink(r.mob)}</div>
+          <div class="lvl">Lv ${esc(r.mob.lvl||'?')} · <span title="${esc(d.title)}">${r.mob.spawns==null?'spawns ?':r.mob.spawns+' spawns'} (${d.label})</span></div></td>
+      <td class="zone">${esc(r.farm.zone)}<div class="lvl">${esc(r.farm.continent)}</div></td>
+      <td class="drops">${dropChips(r.calc.parts)}${breakdown(r)}</td>
+      <td>${lootCell}</td>
+      <td><span class="money">${unv?'—':fmtGold(r.gph)+'/h'}</span><div class="liq">@ ${r.kph} kph${state.autoKph?' auto':''}</div></td>
+      ${trendCell}
+      <td class="liq">${liq}</td>
+      <td class="note">${esc(r.mob.note||r.farm.notes||'')}${concHtml}${warn}${unvHtml}${thinHtml}${supHtml}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+
+  renderInsights(list, scored, items);
+  renderItemPanel(list, items);
+
+  // stats
+  if (scored.length){
+    const top = scored[0];
+    const topG = [...scored].sort((a,b)=>b.gph-a.gph)[0];
+    document.getElementById('stTop').innerHTML = `<span class="mob">${mobLink(top.mob)}</span> <small>· ${esc(top.farm.zone)}</small>`;
+    document.getElementById('stGph').innerHTML = `${fmtGold(topG.gph)}/h <small>· ${esc(topG.mob.name)} @ ${topG.kph} kph</small>`;
+    const byZone = {};
+    for (const r of scored){ (byZone[r.farm.zone] ||= []).push(r.calc.total); }
+    const zBest = Object.entries(byZone)
+      .map(([z,v])=>[z, v.reduce((a,b)=>a+b,0)/v.length])
+      .sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById('stZone').innerHTML = `${esc(zBest[0])} <small>· avg ${fmtC(zBest[1])}/kill</small>`;
+  } else {
+    document.getElementById('stTop').textContent = '—';
+    document.getElementById('stGph').textContent = '—';
+    document.getElementById('stZone').textContent = '—';
+  }
+  {
+    let mS = 0, mW = 0;
+    for (const r of scored){
+      for (const p of r.calc.parts){
+        if (!p.it || p.unverified || !(p.contrib > 0)) continue;
+        const hs = histStats(p.id, p.it.mkt);
+        if (hs.chg7 != null){
+          const w = p.contrib * r.kph;
+          mS += w * hs.chg7; mW += w;
+        }
+      }
+    }
+    const mom = mW ? mS / mW : null;
+    document.getElementById('stMom').innerHTML = mom == null
+      ? '—'
+      : `<span class="${pctCls(mom)}">${fmtSignedPct(mom)}</span> <small>· value-weighted</small>`;
+  }
+  if (list.length){
+    const avg = scored.length ? scored.reduce((s,r)=>s+r.calc.total,0) / scored.length : null;
+    document.getElementById('stCount').innerHTML = `${list.length} <small>mob${list.length===1?'':'s'}${avg != null ? ' · avg ' + fmtC(avg) + '/kill' : ''}</small>`;
+  } else {
+    document.getElementById('stCount').textContent = '0';
+  }
+  const favRows = allRows.filter(r=>state.favs.has(favKey(r)) && !hasUnverified(r));
+  document.getElementById('stFav').innerHTML = favRows.length
+    ? `${favRows.length} ★ <small>· ${fmtGold(favRows.reduce((s,r)=>s+r.gph,0))}/h · avg ${fmtC(favRows.reduce((s,r)=>s+r.calc.total,0)/favRows.length)}/kill</small>`
+    : '<small>star mobs (☆) to build your plan</small>';
+
+  const src = alliancePrices();
+  const ts = src && src.ts ? new Date(src.ts*1000) : null;
+  document.getElementById('stTs').innerHTML = ts
+    ? `${ts.toISOString().replace('T',' ').slice(0,16)} UTC <small id="stAge"></small>`
+    : 'unknown';
+  updatePriceAge();
+  document.getElementById('asOf').textContent = ts ? `Alliance AH prices: Blizzard scan ${ts.toISOString().slice(0,16).replace('T',' ')} UTC` : '';
+
+  // sync control states
+  document.getElementById('show').value = state.show;
+  document.getElementById('itemSort').value = state.itemSort;
+  document.getElementById('autoKph').checked = state.autoKph;
+  document.getElementById('kph').disabled = state.autoKph;
+  document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('on', !state.autoKph && +b.dataset.kph === state.kph));
+
+  // sort arrows
+  document.querySelectorAll('#tbl thead th').forEach(th=>{
+    const a = th.querySelector('.arr'); if (a) a.remove();
+    if (th.dataset.k === state.sortK){
+      const s = document.createElement('span'); s.className='arr'; s.textContent = state.sortDir<0?' ▼':' ▲';
+      th.appendChild(s);
+    }
+  });
+}
+
+function setBadge(cls, text){
+  const b = document.getElementById('badge');
+  b.className = 'badge ' + cls; b.textContent = text;
+}
+
+let toastTimer = null;
+function toast(msg){
+  let el = document.getElementById('toast');
+  if (!el){ el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+function applyTheme(){
+  document.body.classList.toggle('light', state.theme === 'light');
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = state.theme === 'light' ? '🌙 Dark' : '☀ Light';
+}
+function toggleTheme(){
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  applyTheme(); saveState();
+}
+
+// ---------- export ----------
+function csvCell(v){
+  v = String(v ?? '');
+  return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+}
+function downloadCsv(lines, filename, label){
+  const csv = '\ufeff' + lines.map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  toast(label);
+}
+function exportCsv(){
+  state.prices = priceMap();
+  _histCache = new Map();
+  const list = sortRows(rows().filter(matches));
+  const byLoot = [...list].sort((a,b)=>b.calc.total-a.calc.total);
+  const rankOf = new Map(byLoot.map((r,i)=>[r,i+1]));
+  const headers = ['Rank','Mob','Wowhead','Zone','Continent','Level','Spawns','Density','Kills per hour',
+    'Loot per kill (copper)','Gold per hour','24h trend %','7d trend %','Top drop share %',
+    'Supply pressure warnings','Drops','Starred','Missing on Alliance AH','Notes'];
+  const lines = [headers];
+  for (const r of list){
+    const unv = hasUnverified(r);
+    const tr = r.trend || {};
+    const ts = topShare(r);
+    const sup = supplyIssues(r);
+    const drops = r.calc.parts.map(p=>{
+      const rate = p.rate == null ? '?' : (p.rate*100).toFixed(1) + '%';
+      const unit = p.unit != null ? fmtC(p.unit) : '—';
+      const contrib = p.contrib > 0 ? fmtC(p.contrib) : '—';
+      return `${p.name} ${rate} x${p.qty||1} @${unit} = ${contrib}`;
+    }).join('; ');
+    const supTxt = sup.map(s=>`${s.part.name} ${fmtUnits(s.part.rate * (s.part.qty || 1) * r.kph)}/h (~${s.pct.toFixed(0)}% of daily sales)`).join('; ');
+    lines.push([
+      rankOf.get(r), r.mob.name, r.mob.wowhead || '', r.farm.zone, r.farm.continent,
+      r.mob.lvl || '', r.mob.spawns ?? '', density(r.mob.spawns).label, r.kph,
+      unv ? '' : r.calc.total, unv ? '' : r.gph.toFixed(2),
+      tr.chg24 != null ? tr.chg24.toFixed(2) : '', tr.chg7 != null ? tr.chg7.toFixed(2) : '',
+      ts ? (ts.share * 100).toFixed(1) : '', supTxt,
+      drops, state.favs.has(favKey(r)) ? 'yes' : '', r.calc.missing.join('; '),
+      (r.mob.note || r.farm.notes || '').replace(/\s+/g,' ')
+    ]);
+  }
+  downloadCsv(lines, 'wow-forever-farms-' + new Date().toISOString().slice(0,10) + '.csv',
+    `Exported ${list.length} mob${list.length===1?'':'s'} to CSV`);
+}
+function exportItemsCsv(){
+  state.prices = priceMap();
+  _histCache = new Map();
+  const list = sortRows(rows().filter(matches));
+  const items = sortItems(itemRows(list));
+  const headers = ['Item','Item ID','Market (copper)','Unit after cut (copper)','24h %','7d %','30d %',
+    '30d low (copper)','30d high (copper)','30d volatility %','Listings','Sales/day','Days of stock',
+    'Units/hr in view','Supply pressure % of daily sales','Gold/hr in view','Top source mob','Top source zone',
+    'Priced source mobs','Drop rate known'];
+  const lines = [headers];
+  for (const a of items){
+    lines.push([
+      a.name, a.id, a.market ?? '', a.unit ?? '',
+      a.chg24 != null ? a.chg24.toFixed(2) : '',
+      a.hs.chg7 != null ? a.hs.chg7.toFixed(2) : '',
+      a.hs.chg30 != null ? a.hs.chg30.toFixed(2) : '',
+      a.hs.low30 ?? '', a.hs.high30 ?? '',
+      a.hs.vol30 != null ? a.hs.vol30.toFixed(2) : '',
+      a.qty ?? '', a.sold != null ? a.sold.toFixed(1) : '',
+      a.daysSupply != null ? a.daysSupply.toFixed(2) : '',
+      a.hasRate ? a.unitsHr.toFixed(2) : '',
+      a.pressure != null ? a.pressure.toFixed(2) : '',
+      a.gph.toFixed(2),
+      a.top ? a.top.row.mob.name : '', a.top ? a.top.row.farm.zone : '',
+      a.pricedSources, a.hasRate ? 'yes' : (a.pricedSources || a.it ? 'no' : 'n/a')
+    ]);
+  }
+  downloadCsv(lines, 'wow-forever-items-' + new Date().toISOString().slice(0,10) + '.csv',
+    `Exported ${items.length} item${items.length===1?'':'s'} to CSV`);
+}
+
+// ---------- live fetch ----------
+async function fetchFaction(fac){
+  const r = await fetch(`${API}/items?region=eu&set=D&faction=${fac}`, {accept:'application/json'});
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const j = await r.json();
+  const idx = {}; j.fields.forEach((f,i)=>idx[f]=i);
+  const items = {};
+  for (const row of j.rows){
+    if (row[idx.bkey] !== '' || row[idx.sfx] !== '') continue;
+    const id = row[idx.id];
+    if (SNAPSHOT.trackedIds.includes(id)){
+      items[String(id)] = {
+        name: row[idx.name], icon: row[idx.icon], q: row[idx.q],
+        minp: row[idx.minp], mkt: row[idx.mkt], med: row[idx.med],
+        qty: row[idx.qty], n: row[idx.n], chg24: row[idx.chg24],
+        sold_per_day: row[idx.sold_per_day], sale_rate: row[idx.sale_rate], avg_sale: row[idx.avg_sale]
+      };
+    }
+  }
+  return { house: j.house, ts: j.ts, scanned: j.scanned, items };
+}
+
+async function refreshLive(){
+  setBadge('live', 'fetching…');
+  try {
+    const res = await fetchFaction('alliance');
+    state.live = { alliance: res };
+    state.liveStatus = 'live';
+    const ts = res.ts || 0;
+    setBadge('live', 'LIVE · Alliance AH · scan ' + new Date(ts*1000).toISOString().slice(5,16).replace('T',' ') + ' UTC');
+    toast('Alliance AH prices updated');
+  } catch(e){
+    state.liveStatus = 'snapshot';
+    const snapTs = SNAPSHOT.prices.retrieved_utc;
+    setBadge('snap', 'SNAPSHOT ' + snapTs.slice(0,16).replace('T',' ') + ' UTC · live fetch failed (' + e.message + ')');
+    toast('Live fetch failed — using embedded snapshot');
+  }
+  render();
+}
+
+// ---------- zones ----------
+const zoneBox = document.getElementById('zoneChips');
+function setZone(id){
+  state.zone = id;
+  zoneBox.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.dataset.id === id));
+  saveState(); render();
+}
+function buildZoneChips(){
+  zoneBox.innerHTML = '';
+  const mk = (id,label)=>{
+    const c = document.createElement('span');
+    c.className = 'chip' + (id === state.zone ? ' on' : '');
+    c.textContent = label; c.dataset.id = id;
+    c.addEventListener('click', ()=>setZone(id));
+    zoneBox.appendChild(c);
+  };
+  mk('all','All zones');
+  for (const f of SNAPSHOT.farms) mk(f.id, f.zone.replace(' (dungeon, Azshara)',''));
+}
+
+// ---------- events ----------
+document.getElementById('kph').addEventListener('input', e=>{
+  state.kph = +e.target.value; state.autoKph = false;
+  document.getElementById('kphVal').textContent = state.kph;
+  saveState(); render();
+});
+document.querySelectorAll('.preset').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    state.kph = +b.dataset.kph; state.autoKph = false;
+    document.getElementById('kph').value = state.kph;
+    document.getElementById('kphVal').textContent = state.kph;
+    saveState(); render();
+  });
+});
+document.getElementById('autoKph').addEventListener('change', e=>{
+  state.autoKph = e.target.checked; saveState(); render();
+});
+document.getElementById('q').addEventListener('input', e=>{
+  state.q = e.target.value.trim(); saveState(); render();
+});
+document.getElementById('show').addEventListener('change', e=>{
+  state.show = e.target.value; saveState(); render();
+});
+document.getElementById('itemSort').addEventListener('change', e=>{
+  state.itemSort = e.target.value; saveState(); render();
+});
+document.getElementById('refresh').addEventListener('click', refreshLive);
+document.getElementById('export').addEventListener('click', exportCsv);
+document.getElementById('exportItems').addEventListener('click', exportItemsCsv);
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.getElementById('reset').addEventListener('click', ()=>{
+  state.q = ''; state.zone = 'all'; state.show = 'all'; state.autoKph = false;
+  document.getElementById('q').value = '';
+  zoneBox.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.dataset.id === 'all'));
+  saveState(); render();
+  toast('Filters reset');
+});
+document.querySelectorAll('#tbl thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const k = th.dataset.k;
+    if (!k || k==='rank' || k==='drops' || k==='note') return;
+    if (state.sortK === k) state.sortDir *= -1;
+    else { state.sortK = k; state.sortDir = (k==='zone'||k==='mob') ? 1 : -1; }
+    saveState(); render();
+  });
+});
+document.getElementById('tbody').addEventListener('click', e=>{
+  const btn = e.target.closest('.star');
+  if (!btn) return;
+  const k = btn.dataset.fav;
+  if (state.favs.has(k)) state.favs.delete(k); else state.favs.add(k);
+  saveState(); render();
+});
+document.getElementById('zoneRank').addEventListener('click', e=>{
+  const row = e.target.closest('.clickable');
+  if (!row || !row.dataset.zone) return;
+  setZone(row.dataset.zone);
+});
+document.addEventListener('keydown', e=>{
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag==='input' || tag==='select' || tag==='textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '/'){ e.preventDefault(); document.getElementById('q').focus(); }
+  else if (e.key === 'r' || e.key === 'R'){ refreshLive(); }
+  else if (e.key === 't' || e.key === 'T'){ toggleTheme(); }
+  else if (e.key === 's' || e.key === 'S'){
+    state.show = state.show === 'starred' ? 'all' : 'starred';
+    saveState(); render();
+    toast(state.show === 'starred' ? 'Showing starred mobs only' : 'Showing all mobs');
+  }
+});
+
+// ---------- init ----------
+loadState();
+document.getElementById('realmLabel').textContent = SNAPSHOT.meta.realm_label;
+if (SNAPSHOT.trackedIds.length === 0){
+  // fallback: derive tracked ids from farms
+  SNAPSHOT.trackedIds = [...new Set(SNAPSHOT.farms.flatMap(f=>f.mobs.flatMap(m=>m.drops.map(d=>d.id))))];
+}
+document.getElementById('kph').value = state.kph;
+document.getElementById('kphVal').textContent = state.kph;
+document.getElementById('q').value = state.q;
+document.getElementById('show').value = state.show;
+document.getElementById('autoKph').checked = state.autoKph;
+applyTheme();
+buildZoneChips();
+render();
+refreshLive();
+setInterval(updatePriceAge, 60000);
+</script>
+</body>
+</html>

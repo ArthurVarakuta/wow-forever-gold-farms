@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoW Forever — Level 60 Mob Gold Farms · EU RP-PvE</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2b3442;
+    --text:#e6edf3; --muted:#8b98a9; --gold:#f0b232; --gold2:#ffd76a;
+    --green:#3fb950; --red:#f85149; --blue:#58a6ff; --chip:#212a38;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  header{padding:18px 22px 14px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,#131a24,#0d1117)}
+  h1{margin:0 0 4px;font-size:21px;letter-spacing:.2px}
+  h1 .g{color:var(--gold)}
+  .sub{color:var(--muted);font-size:13px}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;
+         font-weight:600;vertical-align:2px;margin-left:8px}
+  .badge.live{background:#12351f;color:var(--green);border:1px solid #1d5a32}
+  .badge.snap{background:#3a2c10;color:var(--gold2);border:1px solid #6b5117}
+  .badge.err{background:#3d1417;color:var(--red);border:1px solid #7a2a2e}
+  .wrap{padding:16px 22px 40px;max-width:1500px;margin:0 auto}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  .controls .group{display:flex;align-items:center;gap:6px;background:var(--panel);
+                   border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+  label{color:var(--muted);font-size:12.5px}
+  select,input[type=search]{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+        border-radius:7px;padding:5px 8px;font-size:13px;outline:none}
+  input[type=search]{width:210px}
+  input[type=range]{accent-color:var(--gold);width:150px}
+  input[type=range]:disabled{opacity:.35}
+  input[type=checkbox]{accent-color:var(--gold)}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+         border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--gold);color:var(--gold2)}
+  .presets{display:inline-flex;gap:4px}
+  .preset{padding:2px 7px;font-size:11.5px;border-radius:6px}
+  .preset.on{background:#33290e;border-color:var(--gold);color:var(--gold2)}
+  .chk{display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;
+       color:var(--muted);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:16px;
+        padding:4px 12px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+  .chip:hover{color:var(--text)}
+  .chip.on{background:#33290e;border-color:var(--gold);color:var(--gold2)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .stat .k{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+  .stat .v{font-size:17px;font-weight:600;margin-top:2px}
+  .stat .v small{color:var(--muted);font-weight:400;font-size:12px}
+  .panel{margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .panel>summary{font-size:12.5px;color:var(--text);font-weight:600;padding:2px 0}
+  .panel>summary .liq{margin-left:6px}
+  .insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:12px}
+  .insight-card{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .insight-title{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+  .insight-list{display:flex;flex-direction:column;gap:7px}
+  .insight-row{display:grid;grid-template-columns:minmax(110px,1.5fr) auto auto;gap:8px;align-items:center;font-size:12.5px}
+  .insight-row.clickable{cursor:pointer;border-radius:5px;padding:1px 3px;margin:-1px -3px}
+  .insight-row.clickable:hover{background:var(--panel)}
+  .insight-row .name{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .insight-row .name a{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .insight-row .name img{width:16px;height:16px;border-radius:3px;flex:none}
+  .insight-row .val{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:600;white-space:nowrap}
+  .insight-row .val.up{color:var(--green)} .insight-row .val.down{color:var(--red)}
+  .insight-row .sub{color:var(--muted);font-size:11.5px;white-space:nowrap;text-align:right}
+  #zoneRank .insight-row .sub,#movers .insight-row .sub{white-space:normal;line-height:1.25}
+  .insight-bar{grid-column:1/-1;height:4px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:-3px}
+  .insight-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);
+        border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  thead th{background:var(--panel2);color:var(--muted);font-size:12px;text-transform:uppercase;
+           letter-spacing:.5px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);
+           cursor:pointer;user-select:none;white-space:nowrap}
+  thead th:hover{color:var(--gold2)}
+  thead th .arr{color:var(--gold)}
+  tbody td{padding:9px 10px;border-bottom:1px solid #202835;vertical-align:top}
+  tbody tr:hover{background:#1a2130}
+  tbody tr.fav td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+  .mob{font-weight:600}
+  .mob a{color:var(--text);border-bottom:1px dotted var(--muted)}
+  .mob a:hover{color:var(--gold2);border-bottom-color:var(--gold2);text-decoration:none}
+  .star{background:transparent;border:none;padding:0 4px 0 0;margin:0;color:var(--muted);
+        font-size:14px;line-height:1;cursor:pointer;vertical-align:baseline}
+  .star:hover{color:var(--gold2)}
+  .star.on{color:var(--gold)}
+  .ah-label{color:var(--gold2);font-weight:600;font-size:13px}
+  .lvl{color:var(--muted);font-size:12px}
+  .zone{color:var(--text)}
+  .money{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .money.big{color:var(--gold2);font-weight:700;font-size:14.5px}
+  .lootbar{height:4px;border-radius:3px;background:var(--chip);margin-top:5px;overflow:hidden;max-width:100px}
+  .lootbar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px}
+  .up{color:var(--green)}
+  .down{color:var(--red)}
+  .drops{max-width:430px}
+  .drop{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border:1px solid var(--line);
+        border-radius:6px;padding:2px 7px;margin:2px 3px 2px 0;font-size:12px;white-space:nowrap}
+  .drop img{width:16px;height:16px;border-radius:3px}
+  .drop .pct{color:var(--muted)}
+  .drop.unv{border-style:dashed;border-color:#6b5117}
+  details{margin-top:4px}
+  summary{cursor:pointer;color:var(--muted);font-size:12px}
+  details table{background:transparent;border:none;margin-top:4px}
+  details td,details th{padding:3px 8px;font-size:12px;border-bottom:1px solid #202835}
+  .drops details{max-width:100%;overflow-x:auto}
+  .drops details::-webkit-scrollbar,.table-scroll::-webkit-scrollbar{height:8px}
+  .drops details::-webkit-scrollbar-thumb,.table-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .drops details::-webkit-scrollbar-track,.table-scroll::-webkit-scrollbar-track{background:var(--chip);border-radius:4px}
+  .spark{display:inline-block;vertical-align:middle}
+  .spark polyline{fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+  .spark.up polyline{stroke:var(--green)} .spark.down polyline{stroke:var(--red)}
+  .spk{margin-left:5px}
+  .table-scroll{overflow-x:auto;margin-top:10px}
+  .panel-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px}
+  #itemTbl thead th{cursor:default}
+  #itemTbl thead th:hover{color:var(--muted)}
+  #itemTbl tbody td{padding:7px 9px}
+  #itemTbl .item-name{font-weight:600;white-space:nowrap}
+  .liq{color:var(--muted);font-size:11.5px;white-space:nowrap}
+  .warn{color:var(--gold2);font-size:11.5px}
+  .note{color:var(--muted);font-size:12px;max-width:260px}
+  .rank{color:var(--muted);font-variant-numeric:tabular-nums}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:12.5px}
+  footer li{margin:3px 0}
+  .credit{margin-top:10px}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+  kbd{background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:11px;color:var(--text)}
+  #toast{position:fixed;right:20px;bottom:20px;background:var(--panel2);border:1px solid var(--gold);
+         color:var(--gold2);padding:8px 14px;border-radius:8px;font-size:13px;
+         box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);
+         transition:.2s;pointer-events:none;z-index:99}
+  #toast.show{opacity:1;transform:none}
+  body.light{
+    --bg:#f6f8fa; --panel:#ffffff; --panel2:#f0f3f7; --line:#d0d7de;
+    --text:#1f2328; --muted:#59636e; --gold:#b8860b; --gold2:#9a6700;
+    --green:#1a7f37; --red:#cf222e; --blue:#0969da; --chip:#eaeef2;
+  }
+  body.light header{background:linear-gradient(180deg,#ffffff,#f6f8fa)}
+  body.light tbody td,body.light details td,body.light details th{border-bottom-color:#e5e9ef}
+  body.light tbody tr:hover{background:#f3f6fa}
+  body.light .chip.on,body.light .preset.on{background:#fff8c5;border-color:#d4a72c;color:#7d4e00}
+  body.light .badge.live{background:#dafbe1;color:#1a7f37;border-color:#82d999}
+  body.light .badge.snap{background:#fff8c5;color:#7d4e00;border-color:#d4a72c}
+  body.light .badge.err{background:#ffebe9;color:#cf222e;border-color:#ff8182}
+  body.light .drop.unv{border-color:#bf8700}
+  body.light .warn{color:#9a6700}
+  body.light .lootbar,body.light .insight-bar{background:#e5e9ef}
+  body.light #toast{box-shadow:0 6px 20px rgba(0,0,0,.15)}
+  @media (max-width:1450px){ .drops{max-width:310px} .note{max-width:200px} }
+  @media (max-width:1300px){ .drops{max-width:260px} .note{max-width:170px} }
+  @media (max-width:900px){ .drops{max-width:250px} .note{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="g">⚔</span> WoW Forever — Level 60 Mob-Killing Gold Farms
+    <span class="badge snap" id="badge">loading…</span></h1>
+  <div class="sub">
+    Realm: <b id="realmLabel">EU RP-PvE (default)</b> · Set D · patch 1.60.1 ·
+    solo open-world spots, elites/raids excluded ·
+    <span id="asOf"></span> ·
+    <a href="https://umbralmarket.com/forever/gold/farming-spots" target="_blank" rel="noopener">source: Umbral Market farming spots</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="group">
+      <label>Auction house</label>
+      <span class="ah-label">Alliance AH</span>
+    </div>
+    <div class="group">
+      <label for="kph">Kills / hour</label>
+      <input type="range" id="kph" min="50" max="600" step="10" value="250">
+      <span id="kphVal" class="money">250</span>
+      <span class="presets">
+        <button class="preset" data-kph="150" title="Casual pace">150</button>
+        <button class="preset" data-kph="250" title="Standard pace">250</button>
+        <button class="preset" data-kph="400" title="Focused pace">400</button>
+      </span>
+      <label class="chk" title="Use expected kills/hour based on spawn density: dense 380, medium 250, sparse 150, unknown 200">
+        <input type="checkbox" id="autoKph"> auto
+      </label>
+    </div>
+    <div class="group">
+      <label for="q">Search</label>
+      <input type="search" id="q" placeholder="mob, zone or drop…">
+    </div>
+    <div class="group">
+      <label for="show">Show</label>
+      <select id="show">
+        <option value="all">All mobs</option>
+        <option value="starred">★ Starred only</option>
+        <option value="warnings">⚠ Has warnings</option>
+        <option value="clean">Clean markets only</option>
+        <option value="thin">Thin market warnings</option>
+        <option value="pressure">⚠ Supply pressure</option>
+        <option value="unverified">Unverified drops</option>
+      </select>
+    </div>
+    <button id="refresh" title="Re-fetch Alliance AH prices from the Umbral Market API (r)">↻ Refresh prices</button>
+    <button id="export" title="Export the current filtered view as CSV">⬇ Export CSV</button>
+    <button id="exportItems" title="Export the item market analysis for the current view as CSV">⬇ Items CSV</button>
+    <button id="themeBtn" title="Toggle dark / light theme (t)">☀ Light</button>
+    <button id="reset" title="Clear zone, search and display filters">↺ Reset filters</button>
+  </div>
+
+  <div class="chips" id="zoneChips"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Top mob (loot / kill)</div><div class="v" id="stTop">—</div></div>
+    <div class="stat"><div class="k">Top mob gold / hour</div><div class="v" id="stGph">—</div></div>
+    <div class="stat"><div class="k">Best zone (avg of listed mobs)</div><div class="v" id="stZone">—</div></div>
+    <div class="stat"><div class="k">View momentum (7d)</div><div class="v" id="stMom">—</div></div>
+    <div class="stat"><div class="k">Mobs in view</div><div class="v" id="stCount">—</div></div>
+    <div class="stat"><div class="k">Starred plan</div><div class="v" id="stFav">—</div></div>
+    <div class="stat"><div class="k">Alliance prices as of</div><div class="v" id="stTs">—</div></div>
+  </div>
+
+  <details class="panel" id="insights" open>
+    <summary>📊 Market insights <span class="liq" id="insightsSub"></span></summary>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-title">Top drops by gold / hour (current view)</div>
+        <div id="topDrops" class="insight-list"></div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-title">Zone ranking <span class="liq">· click a zone to filter</span></div>
+        <div id="zoneRank" class="insight-list"></div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-title">Biggest 7-day movers <span class="liq">· current view</span></div>
+        <div id="movers" class="insight-list"></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="table-scroll">
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th data-k="rank">#</th>
+        <th data-k="mob">Mob</th>
+        <th data-k="zone">Zone</th>
+        <th data-k="drops">Drops (chance · click item for price)</th>
+        <th data-k="loot" class="sorted">Loot / kill <span class="arr">▼</span></th>
+        <th data-k="gph">Gold / hour</th>
+        <th data-k="trend" title="Value-weighted 7-day price change of the drops, from Alliance AH daily history">7d trend</th>
+        <th data-k="liq" title="Sort by sales/day">Market (qty · sales/day)</th>
+        <th data-k="note">Notes</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  </div>
+  <div class="empty" id="empty" style="display:none">No mobs match the filter.</div>
+
+  <details class="panel" id="itemPanel" open>
+    <summary>🧪 Item market analysis <span class="liq" id="itemSub"></span></summary>
+    <div class="panel-tools">
+      <label for="itemSort">Sort items by</label>
+      <select id="itemSort">
+        <option value="gph">Gold/hour in current view</option>
+        <option value="mkt">Alliance market price</option>
+        <option value="chg7">7-day change</option>
+        <option value="chg30">30-day change</option>
+        <option value="sales">Sales/day (liquidity)</option>
+        <option value="pressure">Supply pressure</option>
+        <option value="vol">30-day volatility</option>
+        <option value="name">Item name</option>
+      </select>
+      <span class="liq">Δ and sparklines: Alliance AH daily history. Supply/h compares your current kill pace with TSM average daily sales. ↔ Scroll sideways for Gold/h, top source mob and 14d trend.</span>
+    </div>
+    <div class="table-scroll">
+      <table id="itemTbl">
+        <thead>
+          <tr>
+            <th>Item</th><th>Market</th><th>Unit after cut</th><th>24h Δ</th><th>7d Δ</th><th>30d Δ</th>
+            <th>30d range</th><th>Vol 30d</th><th>Liquidity (listed · sales/day · days)</th>
+            <th>Supply/h in view</th><th>Gold/h in view</th><th>Top source mob</th><th>14d trend</th>
+          </tr>
+        </thead>
+        <tbody id="itemTbody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <footer>
+    <b>How to read this</b>
+    <ul>
+      <li><b>Loot / kill</b> = Σ (drop chance × expected stack × unit price after the 5% AH cut) + grey coin. Gross value — repairs, food and travel are not deducted.</li>
+      <li><b>Gold / hour</b> = loot/kill × your kills/hour (slider or presets). Dense spots (40+ spawn points) realistically run 300–450 kph for a geared 60; sparse camps 100–200. Use <b>auto</b> to apply density-based kills/hour per mob.</li>
+      <li>Drop chances &amp; spawn counts: CMaNGOS ClassicDB via Umbral Market (Forever runs the Classic world). <b>Forever may have tuned drop tables</b> — treat values as estimates and verify in game.</li>
+      <li>All prices are from the <b>Alliance auction house</b> (no Horde or Blackwater substitutions). Items with no Alliance listing count as 0 and are flagged. Low “qty / sales per day” = thin market, price may not hold.</li>
+      <li><b>Star</b> mobs (☆) to build a personal farming plan; stars are saved in your browser. <b>24h Δ</b> is the API's 24-hour price change; <b>7d / 30d Δ</b>, sparklines, range and volatility come from daily Alliance AH price history.</li>
+      <li><b>7d trend</b> per mob is the value-weighted 7-day price change of its priced drops. <b>Top drop</b> warns when one item makes up ≥60% of item value. <b>Supply/h</b> compares the units you would farm per hour at the current kill pace with average daily sales: ≥25% of daily sales is flagged as supply pressure (thin market + high kill pace can crash a price).</li>
+      <li><b>Item market analysis</b> aggregates every drop in the current view: liquidity, stock days, history, supply pressure, gold/hour contribution and top source mob. Use <b>Items CSV</b> to export it.</li>
+      <li>Prices refresh live from the API when you open this page (Blizzard publishes each house about hourly). The embedded snapshot is a fallback for offline use; daily price history (<code>data/price_history.json</code>) is refreshed by <code>fetch_prices.py</code>.</li>
+      <li>Shortcuts: <kbd>/</kbd> search · <kbd>s</kbd> toggle starred-only · <kbd>r</kbd> refresh prices · <kbd>t</kbd> theme. Your slider, filters, sort, theme and stars persist locally.</li>
+      <li>To update the embedded snapshot and the Excel file: run <code>update_all.ps1</code> in the project folder (or <code>python scripts/fetch_prices.py</code> + <code>python scripts/build.py</code>).</li>
+    </ul>
+    <div class="credit">
+      Price data: <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>
+      (Blizzard Game Data API scans; sales figures by TradeSkillMaster). Item links go to each item's Umbral page.
+      WoW: Forever © Blizzard Entertainment. Fan tool, not affiliated with or endorsed by Blizzard.
+    </div>
+  </footer>
+</div>
+
+<script>
+const SNAPSHOT = {"meta":{"game":"World of Warcraft: Forever","patch":"1.60.1","region":"eu","set":"D","set_label":"Roleplay (RP-PvE)","realm_label":"EU RP-PvE (default)","houses":{"alliance":119,"horde":120,"neutral":121},"default_faction":"alliance","drop_source":"Umbral Market forever/gold/farming-spots (drop chances from CMaNGOS ClassicDB 1.12), retrieved 2026-12-21 ~03:00 UTC","price_source":"Umbral Market API https://umbralmarket.com/api/forever/v1 (Blizzard AH scans, published ~hourly)","credit":"Data by Umbral Market","credit_url":"https://umbralmarket.com/forever","spots_url":"https://umbralmarket.com/forever/gold/farming-spots","note":"ref = loot/kill shown by Umbral for EU PvE Alliance (set B) at retrieval, in copper. Local values are recomputed from set D prices. coin = grey coin drop listed by the source. spawns = recorded spawn points. qty = expected stack per drop event. Drops with rate null have no verified chance (Forever-only content)."},"farms":[{"id":"eastern-plaguelands","zone":"Eastern Plaguelands","continent":"Eastern Kingdoms","level_range":"53-60","umbral_zone_avg_c":450,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-eastern-plaguelands","notes":"Densest 55-60 mob content in the game. The Scourge-infested south (Noxious Glade, around Corin's Crossing and the Altar of Zanza) is the core farming belt.","mobs":[{"name":"Scourge Warder","wowhead":"https://www.wowhead.com/forever/npc=8525","lvl":"55-56","spawns":7,"coin":24,"ref":2649,"drops":[{"id":12808,"name":"Essence of Undeath","rate":0.853,"qty":1},{"id":14047,"name":"Runecloth","rate":0.229,"qty":1.5}]},{"name":"Blighted Horror","wowhead":"https://www.wowhead.com/forever/npc=8521","lvl":"56-57","spawns":8,"coin":null,"ref":2513,"drops":[{"id":7080,"name":"Essence of Water","rate":0.058,"qty":1},{"id":4791,"name":"Enchanted Water","rate":0.555,"qty":3}]},{"name":"Plague Monstrosity","wowhead":"https://www.wowhead.com/forever/npc=8522","lvl":"57-58","spawns":5,"coin":null,"ref":2095,"drops":[{"id":7080,"name":"Essence of Water","rate":0.048,"qty":1},{"id":4791,"name":"Enchanted Water","rate":0.532,"qty":3}]},{"name":"Rotting Behemoth","wowhead":"https://www.wowhead.com/forever/npc=1812","lvl":"55-56","spawns":15,"coin":46,"ref":1879,"drops":[{"id":12803,"name":"Living Essence","rate":0.023,"qty":1},{"id":13496,"name":"Recipe: Greater Nature Protection Potion","rate":0.019,"qty":1}]},{"name":"Plague Ravager","wowhead":"https://www.wowhead.com/forever/npc=8520","lvl":"55-56","spawns":11,"coin":null,"ref":1535,"drops":[{"id":7080,"name":"Essence of Water","rate":0.032,"qty":1},{"id":4791,"name":"Enchanted Water","rate":0.562,"qty":3}]},{"name":"Mossflayer Scout","wowhead":"https://www.wowhead.com/forever/npc=8560","lvl":"57-58","spawns":null,"coin":null,"ref":null,"note":"Mossflayer Village area, central-eastern EP. Spawn count not listed by source.","drops":[{"id":12804,"name":"Powerful Mojo","rate":0.05,"qty":1}]},{"name":"Mossflayer Shadowhunter","wowhead":"https://www.wowhead.com/forever/npc=8561","lvl":"58-59","spawns":null,"coin":null,"ref":null,"note":"Mossflayer Village area, central-eastern EP. Spawn count not listed by source.","drops":[{"id":12804,"name":"Powerful Mojo","rate":0.048,"qty":1}]},{"name":"Mossflayer Cannibal","wowhead":"https://www.wowhead.com/forever/npc=8562","lvl":"57-59","spawns":null,"coin":null,"ref":null,"note":"Mossflayer Village area, central-eastern EP. Spawn count not listed by source.","drops":[{"id":12804,"name":"Powerful Mojo","rate":0.04,"qty":1}]}]},{"id":"burning-steppes","zone":"Burning Steppes","continent":"Eastern Kingdoms","level_range":"50-58","umbral_zone_avg_c":680,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-burning-steppes","notes":"Best average zone by loot/kill (Umbral estimate, set B). Blackrock orcs around the Path of Corruption / Blackrock Stronghold; elementals east of Flamestone. Also dense Black Lotus nodes (gathering bonus, not counted here).","mobs":[{"name":"Greater Obsidian Elemental","wowhead":"https://www.wowhead.com/forever/npc=7032","lvl":"55-57","spawns":8,"coin":null,"ref":1079,"drops":[{"id":7076,"name":"Essence of Earth","rate":0.041,"qty":1},{"id":7067,"name":"Elemental Earth","rate":0.055,"qty":1}]},{"name":"Blackrock Slayer","wowhead":"https://www.wowhead.com/forever/npc=7027","lvl":"56-57","spawns":41,"coin":47,"ref":1067,"drops":[{"id":13476,"name":"Recipe: Mighty Rage Potion","rate":0.038,"qty":1},{"id":14047,"name":"Runecloth","rate":0.346,"qty":2}]},{"name":"Blackrock Battlemaster","wowhead":"https://www.wowhead.com/forever/npc=7029","lvl":"57-58","spawns":16,"coin":52,"ref":534,"drops":[{"id":14047,"name":"Runecloth","rate":0.357,"qty":2},{"id":15774,"name":"Pattern: Heavy Scorpid Shoulders","rate":0.01,"qty":1}]},{"name":"Thaurissan Firewalker","wowhead":"https://www.wowhead.com/forever/npc=7037","lvl":"53-55","spawns":7,"coin":34,"ref":457,"drops":[{"id":14047,"name":"Runecloth","rate":0.251,"qty":1.5},{"id":14490,"name":"Pattern: Cindercloth Pants","rate":0.02,"qty":1}]}]},{"id":"silithus","zone":"Silithus","continent":"Kalimdor","level_range":"55-60","umbral_zone_avg_c":638,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-silithus","notes":"Second-best zone average. Huge spider/elemental spawn counts around the scarab territories and Twilight's Hammer camps. No mail/flight path inside; bring the trap/rest plan or use a hunter.","mobs":[{"name":"Sand Skitterer","wowhead":"https://www.wowhead.com/forever/npc=11738","lvl":"55-56","spawns":76,"coin":null,"ref":1362,"drops":[{"id":14227,"name":"Ironweb Spider Silk","rate":0.134,"qty":1},{"id":4337,"name":"Thick Spider's Silk","rate":0.236,"qty":1}]},{"name":"Rock Stalker","wowhead":"https://www.wowhead.com/forever/npc=11739","lvl":"57-58","spawns":82,"coin":null,"ref":1330,"drops":[{"id":14227,"name":"Ironweb Spider Silk","rate":0.129,"qty":1},{"id":4337,"name":"Thick Spider's Silk","rate":0.231,"qty":1}]},{"name":"Cyclone Warrior","wowhead":"https://www.wowhead.com/forever/npc=11745","lvl":"57-59","spawns":5,"coin":null,"ref":1191,"drops":[{"id":7069,"name":"Elemental Air","rate":0.104,"qty":1},{"id":7082,"name":"Essence of Air","rate":0.112,"qty":1}]},{"name":"Dust Stormer","wowhead":"https://www.wowhead.com/forever/npc=11744","lvl":"55-57","spawns":53,"coin":null,"ref":1112,"drops":[{"id":7069,"name":"Elemental Air","rate":0.114,"qty":1},{"id":7082,"name":"Essence of Air","rate":0.072,"qty":1}]},{"name":"Desert Rumbler","wowhead":"https://www.wowhead.com/forever/npc=11746","lvl":"56-58","spawns":28,"coin":null,"ref":797,"drops":[{"id":7076,"name":"Essence of Earth","rate":0.025,"qty":1},{"id":7067,"name":"Elemental Earth","rate":0.05,"qty":1}]},{"name":"Dredge Striker","wowhead":"https://www.wowhead.com/forever/npc=11740","lvl":"55-56","spawns":null,"coin":null,"ref":null,"note":"Around the southern Silithus beaches. Spawn count not listed by source.","drops":[{"id":20424,"name":"Sandworm Meat","rate":0.39,"qty":1}]}]},{"id":"felwood","zone":"Felwood","continent":"Kalimdor","level_range":"48-55","umbral_zone_avg_c":488,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-felwood","notes":"Toxic Horrors are the single richest open-world mob in the game per kill (Essence of Water). Corrupted cats/elementals along the northern and eastern edges.","mobs":[{"name":"Toxic Horror","wowhead":"https://www.wowhead.com/forever/npc=7132","lvl":"53-54","spawns":12,"coin":null,"ref":2969,"drops":[{"id":7080,"name":"Essence of Water","rate":0.072,"qty":1},{"id":4791,"name":"Enchanted Water","rate":0.486,"qty":3}]},{"name":"Warpwood Shredder","wowhead":"https://www.wowhead.com/forever/npc=7101","lvl":"53-54","spawns":12,"coin":32,"ref":1066,"drops":[{"id":12803,"name":"Living Essence","rate":0.021,"qty":1},{"id":13446,"name":"Major Healing Potion","rate":0.028,"qty":1}]},{"name":"Entropic Beast","wowhead":"https://www.wowhead.com/forever/npc=9878","lvl":null,"spawns":null,"coin":null,"ref":null,"note":"Corrupted elementals, Felwood. Level/spawn count not listed by source; drop chance from Umbral 'drops that sell'.","drops":[{"id":7077,"name":"Heart of Fire","rate":0.077,"qty":1}]},{"name":"Jadefire Felsworn","wowhead":"https://www.wowhead.com/forever/npc=7109","lvl":"50-51","spawns":null,"coin":null,"ref":null,"note":"Jadefire set-ups, northern Felwood. Spawn count not listed by source.","drops":[{"id":14256,"name":"Felcloth","rate":0.035,"qty":1}]}]},{"id":"western-plaguelands","zone":"Western Plaguelands","continent":"Eastern Kingdoms","level_range":"50-58","umbral_zone_avg_c":471,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-western-plaguelands","notes":"Spider mobs drop Ironweb Spider Silk (the zone's money drop); ghouls and Scarlet casters in the eastern half. High spawn counts across several belts — pick the one with the fewest competitors on your realm.","mobs":[{"name":"Plague Lurker","wowhead":"https://www.wowhead.com/forever/npc=1824","lvl":"54-55","spawns":75,"coin":null,"ref":1425,"drops":[{"id":14227,"name":"Ironweb Spider Silk","rate":0.139,"qty":1},{"id":4337,"name":"Thick Spider's Silk","rate":0.258,"qty":1}]},{"name":"Venom Mist Lurker","wowhead":"https://www.wowhead.com/forever/npc=1822","lvl":"50-51","spawns":22,"coin":null,"ref":1274,"drops":[{"id":14227,"name":"Ironweb Spider Silk","rate":0.119,"qty":1},{"id":4337,"name":"Thick Spider's Silk","rate":0.24,"qty":1}]},{"name":"Carrion Lurker","wowhead":"https://www.wowhead.com/forever/npc=1821","lvl":"52-53","spawns":63,"coin":null,"ref":131,"drops":[{"id":14227,"name":"Ironweb Spider Silk","rate":0.123,"qty":1},{"id":10285,"name":"Shadow Silk","rate":0.191,"qty":1}]},{"name":"Scarlet Spellbinder","wowhead":"https://www.wowhead.com/forever/npc=4494","lvl":"57-58","spawns":9,"coin":24,"ref":576,"drops":[{"id":14047,"name":"Runecloth","rate":0.346,"qty":2},{"id":13444,"name":"Major Mana Potion","rate":0.014,"qty":1}]},{"name":"Slavering Ghoul","wowhead":"https://www.wowhead.com/forever/npc=1791","lvl":"50-52","spawns":45,"coin":22,"ref":322,"drops":[{"id":14047,"name":"Runecloth","rate":0.235,"qty":1.5},{"id":13446,"name":"Major Healing Potion","rate":0.027,"qty":1}]}]},{"id":"winterspring","zone":"Winterspring","continent":"Kalimdor","level_range":"52-60","umbral_zone_avg_c":270,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-winterspring","notes":"Winterfall furbolgs around Winterfall Village (north-east) and the Timbermaw/Highborne camps on the western edge. Some border spawns also appear in Felwood's table.","mobs":[{"name":"Timbermaw Mystic","wowhead":"https://www.wowhead.com/forever/npc=11552","lvl":"52-54","spawns":5,"coin":83,"ref":2023,"note":"Timbermaw Hold area, border of Felwood/Winterspring. Rare Libram of Voracity drop is volatile (0.5%).","drops":[{"id":11737,"name":"Libram of Voracity","rate":0.005,"qty":1},{"id":14047,"name":"Runecloth","rate":0.261,"qty":1.5}]},{"name":"Winterfall Ursa","wowhead":"https://www.wowhead.com/forever/npc=7438","lvl":"57-58","spawns":16,"coin":48,"ref":1159,"drops":[{"id":12820,"name":"Winterfall Firewater","rate":0.044,"qty":1},{"id":14047,"name":"Runecloth","rate":0.341,"qty":2}]},{"name":"Winterfall Shaman","wowhead":"https://www.wowhead.com/forever/npc=7439","lvl":"56-57","spawns":17,"coin":30,"ref":874,"drops":[{"id":12820,"name":"Winterfall Firewater","rate":0.046,"qty":1},{"id":14047,"name":"Runecloth","rate":0.341,"qty":2}]},{"name":"Winterfall Den Watcher","wowhead":"https://www.wowhead.com/forever/npc=7440","lvl":"55-56","spawns":19,"coin":44,"ref":839,"drops":[{"id":12820,"name":"Winterfall Firewater","rate":0.046,"qty":1},{"id":15747,"name":"Pattern: Frostsaber Leggings","rate":0.038,"qty":1}]},{"name":"Winterfall Totemic","wowhead":"https://www.wowhead.com/forever/npc=7441","lvl":"54-55","spawns":15,"coin":18,"ref":95,"note":"Listed under Felwood's table by the source (border spawns).","drops":[{"id":12820,"name":"Winterfall Firewater","rate":0.047,"qty":1},{"id":15761,"name":"Pattern: Frostsaber Gloves","rate":0.04,"qty":1}]},{"name":"Anguished Highborne","wowhead":"https://www.wowhead.com/forever/npc=7524","lvl":"55-56","spawns":16,"coin":26,"ref":720,"drops":[{"id":16223,"name":"Formula: Enchant Weapon - Icy Chill","rate":0.009,"qty":1},{"id":14047,"name":"Runecloth","rate":0.234,"qty":1.5}]}]},{"id":"azshara","zone":"Azshara","continent":"Kalimdor","level_range":"45-55","umbral_zone_avg_c":196,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-azshara","notes":"Legashi satyrs on the temple platforms (north) drop Felcloth. Also the entrance zone to the Forever-only Blackmaw Hold dungeon (see separate entry).","mobs":[{"name":"Legashi Rogue","wowhead":"https://www.wowhead.com/forever/npc=6201","lvl":"51-53","spawns":17,"coin":27,"ref":919,"drops":[{"id":14256,"name":"Felcloth","rate":0.05,"qty":1},{"id":13491,"name":"Recipe: Elixir of the Mongoose","rate":0.036,"qty":1}]},{"name":"Legashi Satyr","wowhead":"https://www.wowhead.com/forever/npc=6200","lvl":"51-52","spawns":16,"coin":8,"ref":57,"drops":[{"id":14256,"name":"Felcloth","rate":0.038,"qty":1},{"id":14047,"name":"Runecloth","rate":0.247,"qty":1.5}]},{"name":"Legashi Hellcaller","wowhead":"https://www.wowhead.com/forever/npc=6202","lvl":"52-53","spawns":15,"coin":6,"ref":54,"drops":[{"id":14256,"name":"Felcloth","rate":0.038,"qty":1},{"id":14047,"name":"Runecloth","rate":0.244,"qty":1.5}]}]},{"id":"deadwind-pass","zone":"Deadwind Pass","continent":"Eastern Kingdoms","level_range":"55-60","umbral_zone_avg_c":383,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-deadwind-pass","notes":"Karazhan approaches and the road southwest. Warlocks in the vortex camps; buzzards on the cliffs. Quiet lane, few competitors.","mobs":[{"name":"Deadwind Warlock","wowhead":"https://www.wowhead.com/forever/npc=7372","lvl":"57-58","spawns":5,"coin":24,"ref":539,"drops":[{"id":14047,"name":"Runecloth","rate":0.353,"qty":2},{"id":13444,"name":"Major Mana Potion","rate":0.01,"qty":1}]},{"name":"Sky Shadow","wowhead":"https://www.wowhead.com/forever/npc=7376","lvl":"55-56","spawns":13,"coin":null,"ref":544,"drops":[{"id":3404,"name":"Buzzard Wing","rate":0.42,"qty":1.5},{"id":15420,"name":"Ironfeather","rate":0.495,"qty":2}]},{"name":"Wailing Spectre","wowhead":"https://www.wowhead.com/forever/npc=12377","lvl":"58-60","spawns":19,"coin":272,"ref":231,"drops":[{"id":13444,"name":"Major Mana Potion","rate":0.013,"qty":1},{"id":13446,"name":"Major Healing Potion","rate":0.029,"qty":1}]}]},{"id":"ungoro-crater","zone":"Un'Goro Crater","continent":"Kalimdor","level_range":"48-55","umbral_zone_avg_c":332,"umbral_url":"https://umbralmarket.com/forever/gold/farming-spots#z-ungoro-crater","notes":"Tar elementals in the west/nest with Living Essence; fire elementals around the northern scorching lava. Devilsaur/raptor meat and skins add more if you skin.","mobs":[{"name":"Tar Lurker","wowhead":"https://www.wowhead.com/forever/npc=6518","lvl":"52-54","spawns":16,"coin":30,"ref":1046,"drops":[{"id":12803,"name":"Living Essence","rate":0.02,"qty":1},{"id":13446,"name":"Major Healing Potion","rate":0.028,"qty":1}]},{"name":"Tar Lord","wowhead":"https://www.wowhead.com/forever/npc=6519","lvl":"53-54","spawns":16,"coin":17,"ref":940,"drops":[{"id":12803,"name":"Living Essence","rate":0.017,"qty":1},{"id":13446,"name":"Major Healing Potion","rate":0.027,"qty":1}]},{"name":"Scorching Elemental","wowhead":"https://www.wowhead.com/forever/npc=6520","lvl":"53-54","spawns":12,"coin":null,"ref":750,"drops":[{"id":7077,"name":"Heart of Fire","rate":0.069,"qty":1},{"id":7078,"name":"Essence of Fire","rate":0.032,"qty":1}]},{"name":"Living Blaze","wowhead":"https://www.wowhead.com/forever/npc=6521","lvl":"54-55","spawns":22,"coin":null,"ref":730,"drops":[{"id":7077,"name":"Heart of Fire","rate":0.067,"qty":1},{"id":7078,"name":"Essence of Fire","rate":0.031,"qty":1}]}]},{"id":"blackmaw-hold","zone":"Blackmaw Hold (dungeon, Azshara)","continent":"Kalimdor","level_range":"55-60","umbral_zone_avg_c":null,"umbral_url":"https://umbralmarket.com/forever/gold#blackmaw-hold-gold-farm","notes":"Forever-only dungeon (not in ClassicDB, so no verified drop rates or per-kill value). Blackmaw furbolgs inside AND the Blackmaw enemies outside at the Ruins of Eldarath drop the Blackmaw Pouch: no bind, sells on the AH. Ekkal (Ruins of Eldarath) takes 5 pouches per turn-in for Timbermaw Hold rep. Other dungeon loot is not priced by the source.","special":true,"mobs":[{"name":"Blackmaw Furbolgs (dungeon + outside)","wowhead":"https://www.wowhead.com/forever/search?q=Blackmaw+Furbolg","lvl":"55-60","spawns":null,"coin":null,"ref":null,"note":"Drop rate not published by the source; value per kill cannot be computed. Pouch price is live.","drops":[{"id":273050,"name":"Blackmaw Pouch","rate":null,"qty":1}]}]}],"prices":{"retrieved_utc":"2026-12-22T05:22:52Z","region":"eu","set":"D","set_label":"Roleplay","houses_meta":{"houses":{"alliance":119,"horde":120,"neutral":121},"updated":1797915600,"scanned":1797915750,"listings":{"alliance":41047,"horde":25803,"neutral":1689},"n_items":{"alliance":5408,"horde":4209,"neutral":587}},"credit":"Data by Umbral Market","home":"https://umbralmarket.com/forever","factions":{"alliance":{"house":119,"ts":1797915600,"scanned":1797915743,"rows_total":7817,"items":{"3404":{"name":"Buzzard Wing","icon":"inv_misc_monsterscales_02","q":1,"minp":370,"mkt":370,"med":380,"qty":205,"n":58,"chg24":19.4,"sold_per_day":440.631,"sale_rate":0.849,"avg_sale":331},"4337":{"name":"Thick Spider's Silk","icon":"spell_nature_web","q":1,"minp":750,"mkt":750,"med":750,"qty":300,"n":159,"chg24":-1.3,"sold_per_day":786.803,"sale_rate":0.605,"avg_sale":747},"4791":{"name":"Enchanted Water","icon":"inv_potion_17","q":1,"minp":133,"mkt":133,"med":133,"qty":178,"n":12,"chg24":0.0,"sold_per_day":443.3,"sale_rate":0.55,"avg_sale":131},"7067":{"name":"Elemental Earth","icon":"inv_ore_iron_01","q":1,"minp":3097,"mkt":4057,"med":5500,"qty":101,"n":54,"chg24":37.2,"sold_per_day":632.349,"sale_rate":0.703,"avg_sale":5197},"7069":{"name":"Elemental Air","icon":"spell_nature_tranquility","q":1,"minp":9500,"mkt":9500,"med":9500,"qty":17,"n":5,"chg24":-3.1,"sold_per_day":123.872,"sale_rate":0.553,"avg_sale":7088},"7076":{"name":"Essence of Earth","icon":"spell_nature_strengthofearthtotem02","q":2,"minp":19987,"mkt":19987,"med":19999,"qty":117,"n":43,"chg24":-39.4,"sold_per_day":214.724,"sale_rate":0.557,"avg_sale":23222},"7077":{"name":"Heart of Fire","icon":"spell_fire_lavaspawn","q":1,"minp":9069,"mkt":9069,"med":9076,"qty":83,"n":50,"chg24":2.5,"sold_per_day":411.858,"sale_rate":0.789,"avg_sale":6984},"7078":{"name":"Essence of Fire","icon":"spell_fire_volcano","q":2,"minp":5796,"mkt":5796,"med":6999,"qty":223,"n":102,"chg24":-25.4,"sold_per_day":313.499,"sale_rate":0.511,"avg_sale":7471},"7080":{"name":"Essence of Water","icon":"spell_nature_acid_01","q":2,"minp":29000,"mkt":29738,"med":34431,"qty":278,"n":83,"chg24":21.4,"sold_per_day":479.88,"sale_rate":0.72,"avg_sale":39880},"7082":{"name":"Essence of Air","icon":"spell_nature_earthbind","q":2,"minp":9997,"mkt":9997,"med":10995,"qty":77,"n":26,"chg24":6.4,"sold_per_day":225.806,"sale_rate":0.417,"avg_sale":12302},"10285":{"name":"Shadow Silk","icon":"spell_nature_web","q":1,"minp":1000,"mkt":1000,"med":1000,"qty":319,"n":141,"chg24":-9.0,"sold_per_day":409.331,"sale_rate":0.598,"avg_sale":1000},"11737":{"name":"Libram of Voracity","icon":"inv_misc_book_10","q":2,"minp":179998,"mkt":179998,"med":179999,"qty":9,"n":9,"chg24":-0.0,"sold_per_day":13.898,"sale_rate":0.545,"avg_sale":339999},"12803":{"name":"Living Essence","icon":"spell_nature_abolishmagic","q":2,"minp":21497,"mkt":21497,"med":21499,"qty":49,"n":23,"chg24":-19.3,"sold_per_day":204.96,"sale_rate":0.732,"avg_sale":38000},"12804":{"name":"Powerful Mojo","icon":"spell_nature_astralrecalgroup","q":1,"minp":6082,"mkt":7202,"med":7482,"qty":67,"n":19,"chg24":108.9,"sold_per_day":161.634,"sale_rate":0.474,"avg_sale":6680},"12808":{"name":"Essence of Undeath","icon":"spell_shadow_shadetruesight","q":2,"minp":3488,"mkt":3488,"med":3998,"qty":78,"n":58,"chg24":12.6,"sold_per_day":292.924,"sale_rate":0.536,"avg_sale":3592},"12820":{"name":"Winterfall Firewater","icon":"inv_potion_92","q":1,"minp":4900,"mkt":4916,"med":6000,"qty":199,"n":26,"chg24":-29.1,"sold_per_day":662.142,"sale_rate":0.653,"avg_sale":8197},"13444":{"name":"Major Mana Potion","icon":"inv_potion_76","q":1,"minp":8450,"mkt":8450,"med":8500,"qty":236,"n":70,"chg24":8.6,"sold_per_day":1812.805,"sale_rate":0.767,"avg_sale":18912},"13446":{"name":"Major Healing Potion","icon":"inv_potion_54","q":1,"minp":3999,"mkt":3999,"med":4000,"qty":150,"n":30,"chg24":60.0,"sold_per_day":1303.764,"sale_rate":0.748,"avg_sale":3256},"13476":{"name":"Recipe: Mighty Rage Potion","icon":"inv_scroll_06","q":2,"minp":10000,"mkt":10000,"med":10000,"qty":6,"n":6,"chg24":-42.9,"sold_per_day":12.292,"sale_rate":0.439,"avg_sale":15048},"13491":{"name":"Recipe: Elixir of the Mongoose","icon":"inv_scroll_06","q":2,"minp":30000,"mkt":33600,"med":34900,"qty":24,"n":24,"chg24":-59.3,"sold_per_day":16.288,"sale_rate":0.509,"avg_sale":5605},"13496":{"name":"Recipe: Greater Nature Protection Potion","icon":"inv_scroll_06","q":2,"minp":459999,"mkt":459999,"med":459999,"qty":5,"n":5,"chg24":-8.0,"sold_per_day":4.185,"sale_rate":0.279,"avg_sale":162212},"14047":{"name":"Runecloth","icon":"inv_fabric_purplefire_01","q":1,"minp":506,"mkt":508,"med":529,"qty":3678,"n":75,"chg24":0.6,"sold_per_day":13255.35,"sale_rate":0.95,"avg_sale":475},"14227":{"name":"Ironweb Spider Silk","icon":"spell_nature_web","q":1,"minp":10000,"mkt":12152,"med":12399,"qty":262,"n":63,"chg24":33.6,"sold_per_day":382.888,"sale_rate":0.836,"avg_sale":7010},"14256":{"name":"Felcloth","icon":"inv_fabric_felrag","q":1,"minp":6369,"mkt":6563,"med":6598,"qty":135,"n":24,"chg24":-10.1,"sold_per_day":392.352,"sale_rate":0.732,"avg_sale":6097},"15420":{"name":"Ironfeather","icon":"inv_feather_05","q":1,"minp":258,"mkt":259,"med":270,"qty":1092,"n":76,"chg24":-65.2,"sold_per_day":1640.52,"sale_rate":0.651,"avg_sale":182},"15747":{"name":"Pattern: Frostsaber Leggings","icon":"inv_scroll_06","q":2,"minp":5000,"mkt":5000,"med":5000,"qty":4,"n":4,"chg24":0.0,"sold_per_day":9.12,"sale_rate":0.192,"avg_sale":4990},"15761":{"name":"Pattern: Frostsaber Gloves","icon":"inv_scroll_06","q":2,"minp":20000,"mkt":20000,"med":20000,"qty":3,"n":3,"chg24":212.5,"sold_per_day":8.67,"sale_rate":0.255,"avg_sale":6246},"20424":{"name":"Sandworm Meat","icon":"inv_misc_food_51","q":1,"minp":2199,"mkt":2199,"med":2200,"qty":40,"n":9,"chg24":2.9,"sold_per_day":444.989,"sale_rate":0.589,"avg_sale":1842},"273050":{"name":"Blackmaw Pouch","icon":"inv_misc_bag_03","q":1,"minp":7500,"mkt":7500,"med":7500,"qty":45,"n":8,"chg24":7.1,"sold_per_day":263.024,"sale_rate":0.544,"avg_sale":4275}}},"horde":{"house":120,"ts":1797915600,"scanned":1797915743,"rows_total":5418,"items":{"3404":{"name":"Buzzard Wing","icon":"inv_misc_monsterscales_02","q":1,"minp":300,"mkt":300,"med":300,"qty":48,"n":11,"chg24":0.7,"sold_per_day":440.631,"sale_rate":0.849,"avg_sale":331},"4337":{"name":"Thick Spider's Silk","icon":"spell_nature_web","q":1,"minp":750,"mkt":750,"med":750,"qty":144,"n":59,"chg24":-0.9,"sold_per_day":786.803,"sale_rate":0.605,"avg_sale":747},"4791":{"name":"Enchanted Water","icon":"inv_potion_17","q":1,"minp":181,"mkt":181,"med":185,"qty":107,"n":9,"chg24":-4.2,"sold_per_day":443.3,"sale_rate":0.55,"avg_sale":131},"7067":{"name":"Elemental Earth","icon":"inv_ore_iron_01","q":1,"minp":4800,"mkt":4800,"med":4800,"qty":28,"n":15,"chg24":-49.5,"sold_per_day":632.349,"sale_rate":0.703,"avg_sale":5197},"7069":{"name":"Elemental Air","icon":"spell_nature_tranquility","q":1,"minp":6399,"mkt":6399,"med":7000,"qty":20,"n":13,"chg24":-24.7,"sold_per_day":123.872,"sale_rate":0.553,"avg_sale":7088},"7076":{"name":"Essence of Earth","icon":"spell_nature_strengthofearthtotem02","q":2,"minp":14500,"mkt":14500,"med":17400,"qty":43,"n":18,"chg24":-12.1,"sold_per_day":214.724,"sale_rate":0.557,"avg_sale":23222},"7077":{"name":"Heart of Fire","icon":"spell_fire_lavaspawn","q":1,"minp":9800,"mkt":9833,"med":9900,"qty":17,"n":15,"chg24":15.2,"sold_per_day":411.858,"sale_rate":0.789,"avg_sale":6984},"7078":{"name":"Essence of Fire","icon":"spell_fire_volcano","q":2,"minp":2968,"mkt":2968,"med":4424,"qty":138,"n":51,"chg24":-36.9,"sold_per_day":313.499,"sale_rate":0.511,"avg_sale":7471},"7080":{"name":"Essence of Water","icon":"spell_nature_acid_01","q":2,"minp":31449,"mkt":31452,"med":31999,"qty":192,"n":60,"chg24":-14.5,"sold_per_day":479.88,"sale_rate":0.72,"avg_sale":39880},"7082":{"name":"Essence of Air","icon":"spell_nature_earthbind","q":2,"minp":7402,"mkt":7402,"med":7402,"qty":63,"n":20,"chg24":-75.3,"sold_per_day":225.806,"sale_rate":0.417,"avg_sale":12302},"10285":{"name":"Shadow Silk","icon":"spell_nature_web","q":1,"minp":1000,"mkt":1000,"med":1010,"qty":126,"n":51,"chg24":-1.9,"sold_per_day":409.331,"sale_rate":0.598,"avg_sale":1000},"11737":{"name":"Libram of Voracity","icon":"inv_misc_book_10","q":2,"minp":159999,"mkt":159999,"med":229999,"qty":5,"n":5,"chg24":-38.5,"sold_per_day":13.898,"sale_rate":0.545,"avg_sale":339999},"12803":{"name":"Living Essence","icon":"spell_nature_abolishmagic","q":2,"minp":32588,"mkt":32592,"med":59925,"qty":73,"n":52,"chg24":46.7,"sold_per_day":204.96,"sale_rate":0.732,"avg_sale":38000},"12804":{"name":"Powerful Mojo","icon":"spell_nature_astralrecalgroup","q":1,"minp":4900,"mkt":4900,"med":4999,"qty":18,"n":15,"chg24":-30.0,"sold_per_day":161.634,"sale_rate":0.474,"avg_sale":6680},"12808":{"name":"Essence of Undeath","icon":"spell_shadow_shadetruesight","q":2,"minp":4357,"mkt":4357,"med":4357,"qty":51,"n":40,"chg24":-33.0,"sold_per_day":292.924,"sale_rate":0.536,"avg_sale":3592},"12820":{"name":"Winterfall Firewater","icon":"inv_potion_92","q":1,"minp":3530,"mkt":3530,"med":3534,"qty":112,"n":19,"chg24":-28.0,"sold_per_day":662.142,"sale_rate":0.653,"avg_sale":8197},"13444":{"name":"Major Mana Potion","icon":"inv_potion_76","q":1,"minp":10500,"mkt":10500,"med":11000,"qty":264,"n":52,"chg24":40.0,"sold_per_day":1812.805,"sale_rate":0.767,"avg_sale":18912},"13446":{"name":"Major Healing Potion","icon":"inv_potion_54","q":1,"minp":2999,"mkt":2999,"med":3500,"qty":87,"n":12,"chg24":0.0,"sold_per_day":1303.764,"sale_rate":0.748,"avg_sale":3256},"13476":{"name":"Recipe: Mighty Rage Potion","icon":"inv_scroll_06","q":2,"minp":40000,"mkt":40000,"med":40000,"qty":1,"n":1,"chg24":null,"sold_per_day":12.292,"sale_rate":0.439,"avg_sale":15048},"13491":{"name":"Recipe: Elixir of the Mongoose","icon":"inv_scroll_06","q":2,"minp":9901,"mkt":9901,"med":11001,"qty":10,"n":10,"chg24":-10.8,"sold_per_day":16.288,"sale_rate":0.509,"avg_sale":5605},"14047":{"name":"Runecloth","icon":"inv_fabric_purplefire_01","q":1,"minp":449,"mkt":547,"med":613,"qty":1364,"n":34,"chg24":9.6,"sold_per_day":13255.35,"sale_rate":0.95,"avg_sale":475},"14227":{"name":"Ironweb Spider Silk","icon":"spell_nature_web","q":1,"minp":6998,"mkt":6998,"med":6998,"qty":20,"n":5,"chg24":-5.7,"sold_per_day":382.888,"sale_rate":0.836,"avg_sale":7010},"14256":{"name":"Felcloth","icon":"inv_fabric_felrag","q":1,"minp":9552,"mkt":9552,"med":10152,"qty":149,"n":53,"chg24":-13.9,"sold_per_day":392.352,"sale_rate":0.732,"avg_sale":6097},"14490":{"name":"Pattern: Cindercloth Pants","icon":"inv_scroll_06","q":2,"minp":50000,"mkt":50000,"med":50000,"qty":2,"n":2,"chg24":null,"sold_per_day":0.758,"sale_rate":0.303,"avg_sale":23205},"15420":{"name":"Ironfeather","icon":"inv_feather_05","q":1,"minp":500,"mkt":500,"med":567,"qty":943,"n":51,"chg24":176.2,"sold_per_day":1640.52,"sale_rate":0.651,"avg_sale":182},"15747":{"name":"Pattern: Frostsaber Leggings","icon":"inv_scroll_06","q":2,"minp":5000,"mkt":5000,"med":5000,"qty":8,"n":8,"chg24":-17.9,"sold_per_day":9.12,"sale_rate":0.192,"avg_sale":4990},"15761":{"name":"Pattern: Frostsaber Gloves","icon":"inv_scroll_06","q":2,"minp":9399,"mkt":9399,"med":9399,"qty":3,"n":3,"chg24":25.3,"sold_per_day":8.67,"sale_rate":0.255,"avg_sale":6246},"20424":{"name":"Sandworm Meat","icon":"inv_misc_food_51","q":1,"minp":1400,"mkt":1457,"med":1723,"qty":140,"n":21,"chg24":0.8,"sold_per_day":444.989,"sale_rate":0.589,"avg_sale":1842},"273050":{"name":"Blackmaw Pouch","icon":"inv_misc_bag_03","q":1,"minp":4999,"mkt":4999,"med":4999,"qty":1,"n":1,"chg24":-49.5,"sold_per_day":263.024,"sale_rate":0.544,"avg_sale":4275}}},"neutral":{"house":121,"ts":1797915600,"scanned":1797915742,"rows_total":589,"items":{"4337":{"name":"Thick Spider's Silk","icon":"spell_nature_web","q":1,"minp":1200,"mkt":1200,"med":1200,"qty":5,"n":4,"chg24":0.0,"sold_per_day":786.803,"sale_rate":0.605,"avg_sale":747},"7067":{"name":"Elemental Earth","icon":"inv_ore_iron_01","q":1,"minp":6800,"mkt":6800,"med":6800,"qty":1,"n":1,"chg24":-1.4,"sold_per_day":632.349,"sale_rate":0.703,"avg_sale":5197},"7069":{"name":"Elemental Air","icon":"spell_nature_tranquility","q":1,"minp":7000,"mkt":7000,"med":7000,"qty":1,"n":1,"chg24":-30.0,"sold_per_day":123.872,"sale_rate":0.553,"avg_sale":7088},"7078":{"name":"Essence of Fire","icon":"spell_fire_volcano","q":2,"minp":6096,"mkt":6096,"med":6096,"qty":64,"n":4,"chg24":-84.6,"sold_per_day":313.499,"sale_rate":0.511,"avg_sale":7471},"7082":{"name":"Essence of Air","icon":"spell_nature_earthbind","q":2,"minp":30400,"mkt":30400,"med":30400,"qty":3,"n":2,"chg24":null,"sold_per_day":225.806,"sale_rate":0.417,"avg_sale":12302},"10285":{"name":"Shadow Silk","icon":"spell_nature_web","q":1,"minp":1600,"mkt":1600,"med":1600,"qty":13,"n":4,"chg24":0.0,"sold_per_day":409.331,"sale_rate":0.598,"avg_sale":1000},"12803":{"name":"Living Essence","icon":"spell_nature_abolishmagic","q":2,"minp":46700,"mkt":46700,"med":50000,"qty":4,"n":3,"chg24":-22.2,"sold_per_day":204.96,"sale_rate":0.732,"avg_sale":38000},"12808":{"name":"Essence of Undeath","icon":"spell_shadow_shadetruesight","q":2,"minp":9500,"mkt":9500,"med":9500,"qty":1,"n":1,"chg24":null,"sold_per_day":292.924,"sale_rate":0.536,"avg_sale":3592},"13444":{"name":"Major Mana Potion","icon":"inv_potion_76","q":1,"minp":12300,"mkt":12300,"med":12300,"qty":5,"n":1,"chg24":null,"sold_per_day":1812.805,"sale_rate":0.767,"avg_sale":18912},"13446":{"name":"Major Healing Potion","icon":"inv_potion_54","q":1,"minp":10000,"mkt":10000,"med":10000,"qty":7,"n":1,"chg24":null,"sold_per_day":1303.764,"sale_rate":0.748,"avg_sale":3256},"14047":{"name":"Runecloth","icon":"inv_fabric_purplefire_01","q":1,"minp":639,"mkt":639,"med":639,"qty":253,"n":14,"chg24":0.0,"sold_per_day":13255.35,"sale_rate":0.95,"avg_sale":475},"14256":{"name":"Felcloth","icon":"inv_fabric_felrag","q":1,"minp":12000,"mkt":12000,"med":12000,"qty":48,"n":3,"chg24":null,"sold_per_day":392.352,"sale_rate":0.732,"avg_sale":6097},"15420":{"name":"Ironfeather","icon":"inv_feather_05","q":1,"minp":900,"mkt":900,"med":900,"qty":91,"n":5,"chg24":-10.0,"sold_per_day":1640.52,"sale_rate":0.651,"avg_sale":182},"15747":{"name":"Pattern: Frostsaber Leggings","icon":"inv_scroll_06","q":2,"minp":5000,"mkt":5000,"med":15000,"qty":3,"n":3,"chg24":null,"sold_per_day":9.12,"sale_rate":0.192,"avg_sale":4990},"15761":{"name":"Pattern: Frostsaber Gloves","icon":"inv_scroll_06","q":2,"minp":9400,"mkt":9400,"med":9400,"qty":1,"n":1,"chg24":null,"sold_per_day":8.67,"sale_rate":0.255,"avg_sale":6246}}}}},"trackedIds":[3404,4337,4791,7067,7069,7076,7077,7078,7080,7082,10285,11737,12803,12804,12808,12820,13444,13446,13476,13491,13496,14047,14227,14256,14490,15420,15747,15761,15774,16223,20424,273050],"history":{"retrieved_utc":"2026-12-22T05:22:56Z","region":"eu","set":"D","faction":"alliance","house":119,"res":"1d","ts":1797915600,"days":[1794268800,1794355200,1794441600,1794528000,1794614400,1794700800,1794787200,1794873600,1794960000,1795046400,1795132800,1795219200,1795305600,1795392000,1795478400,1795564800,1795651200,1795737600,1795824000,1795910400,1795996800,1796083200,1796169600,1796256000,1796342400,1796428800,1796515200,1796601600,1796688000,1796774400,1796860800,1796947200,1797033600,1797120000,1797206400,1797292800,1797379200,1797465600,1797552000,1797638400,1797724800,1797811200,1797897600],"fields":["minp","mkt","med","qty"],"items":{"12808":[[101600,101600,101600,1],null,null,[91600,91600,91600,1],[91600,91600,91600,2],[51500,53262,53266,6],[41200,41937,43454,16],[23497,31963,34399,23],[4534,9996,13718,37],[3353,8380,9205,22],[12966,18106,20399,31],[3900,9071,10072,69],[1580,2472,3341,72],[1580,6318,6465,49],[2400,4542,6185,94],[1525,2208,2416,76],[1400,1633,1725,82],[1400,8056,8456,73],[1899,4651,5907,169],[1690,2116,2640,88],[1532,3040,3426,90],[2299,4596,5132,99],[2900,5787,6587,148],[1500,2122,2589,156],[1688,3447,3950,92],[1200,3050,3391,185],[1299,1561,1872,108],[1200,4027,4665,65],[2200,3271,4478,173],[1492,4745,5260,139],[2399,4895,5512,120],[2595,3861,4288,103],[3275,4479,4591,53],[2298,5158,5843,84],[1250,3441,4968,97],[3000,13954,18035,91],[2599,3752,7102,107],[2299,2860,3244,71],[1690,4679,5414,88],[3990,10579,12105,196],[2040,3074,4134,145],[2199,6512,7595,80],[3488,3786,5186,106]],"14047":[[5000,5000,5000,59],[5000,5000,5000,152],[1866,2177,2528,565],[1400,1759,1847,888],[911,1193,1246,1407],[575,873,941,1659],[500,1033,1079,1645],[500,804,1013,2413],[455,679,766,2574],[400,656,737,1945],[500,644,734,4135],[350,504,533,2549],[424,597,620,2961],[480,561,597,5095],[480,524,544,2658],[320,652,710,7637],[292,550,573,6023],[399,842,950,4085],[455,516,557,5048],[495,505,516,3802],[475,646,820,4037],[485,533,590,5581],[444,505,530,3721],[485,510,528,2662],[2,618,679,6280],[508,556,582,4907],[489,517,539,5122],[495,509,531,5395],[489,508,532,5105],[449,517,559,3830],[487,572,695,3922],[429,495,500,3132],[487,557,582,4897],[410,561,619,6301],[490,541,559,4969],[420,523,566,3548],[126,957,991,4216],[480,513,550,4256],[444,592,692,4896],[490,571,637,7183],[466,524,586,7523],[477,512,536,4743],[499,503,529,4821]],"7080":[null,null,[10700,10700,10700,1],[10700,20488,20622,2],[25000,37500,37500,1],[100700,100700,100700,3],[20700,80383,98983,12],[60098,78626,84128,30],[35598,57719,59933,38],[31700,53177,54404,46],[35500,47674,49433,56],[30000,37529,39620,51],[25000,33034,33402,49],[28800,41712,43226,63],[32500,39392,40737,115],[19000,26275,29021,56],[31599,77971,87474,52],[34900,42306,43999,54],[31495,34784,36318,109],[25000,29540,30728,81],[24555,46599,56169,77],[30099,39251,40691,73],[29999,36419,37917,58],[28999,32851,33876,59],[30000,37593,39831,76],[38500,42225,42620,63],[39000,46703,47949,41],[44000,54380,56178,196],[39900,42924,46093,135],[38000,40771,42100,64],[30000,37928,39092,150],[30000,35159,36356,93],[21089,31370,33560,184],[20000,29556,31516,155],[29999,32493,33036,115],[30999,47836,50524,214],[23093,34201,41117,200],[22098,28558,29966,91],[23275,27362,28247,89],[23380,39855,43254,203],[25043,31459,39042,290],[23000,29075,30897,148],[29000,32911,34431,316]],"4791":[[199,199,200,57],[192,198,199,92],[192,196,198,52],[196,199,199,46],[190,196,197,87],[190,194,195,161],[180,184,185,187],[150,176,180,119],[159,177,180,135],[134,149,154,230],[133,160,162,126],[197,198,198,182],[133,171,180,263],[133,141,147,155],[140,146,147,101],[165,196,197,192],[135,179,189,290],[135,173,181,237],[139,159,164,417],[130,143,149,280],[158,176,186,325],[130,154,156,468],[143,147,150,401],[135,141,143,264],[120,135,137,201],[133,142,143,108],[142,166,166,281],[134,136,139,334],[133,134,135,149],[132,134,134,141],[135,158,158,200],[150,170,180,438],[137,144,147,410],[136,137,138,228],[137,137,137,88],[136,136,137,106],[137,150,159,73],[140,178,186,285],[135,138,139,174],[134,134,135,356],[133,133,137,256],[133,133,133,240],[133,133,133,209]],"12803":[null,[10800,10800,10800,7],[7700,10254,10575,7],[5000,6713,7317,9],[2800,3976,4287,26],[1797,2340,2549,33],[500,1092,1321,39],[700,5311,6224,31],[3790,7126,7266,37],[4900,9220,11775,53],[5555,6629,7310,70],[1749,3102,4117,104],[1550,2363,2736,61],[1505,7462,7927,102],[2093,5501,6786,196],[2979,4318,4530,105],[1009,6757,8306,147],[1105,1954,2279,130],[805,1195,1398,86],[1129,3822,4996,72],[1647,2302,2610,146],[1399,3603,4951,128],[2199,7747,7942,102],[2750,12946,16574,153],[1900,3842,4933,126],[4097,7766,10716,121],[4399,9799,10928,205],[2900,6216,7373,168],[2000,9681,12156,153],[5500,7795,8198,111],[8725,14396,15535,168],[6900,8447,9876,137],[7620,14811,16182,249],[5246,8306,9249,272],[5069,8564,9843,204],[6899,9951,10968,232],[7299,10880,11347,104],[9500,21707,23528,107],[10100,16730,18861,120],[9400,13338,15110,114],[10098,25744,30320,141],[15599,23297,27177,178],[19099,21050,22180,46]],"13496":[null,null,null,null,null,null,null,null,null,null,[299999,299999,299999,1],[199999,371427,371427,1],[499999,499999,499999,1],[499999,499999,499999,1],[350000,384209,384209,1],[249999,265908,265908,1],[199999,216665,216665,1],[199999,199999,199999,1],[199999,199999,199999,1],[199999,199999,199999,1],[199999,199999,199999,1],[175500,175500,175500,2],[79999,135912,147021,4],[109100,124008,124008,1],[149999,337730,337730,1],[199999,1436333,1681637,2],[199999,397274,817428,3],[199999,863332,1958331,3],[199999,958946,959472,2],[199999,1533477,1533477,2],[499999,1243477,1291303,2],[399799,466615,483315,2],[199999,461562,590289,3],[498999,763704,763704,2],[379100,1322824,1322824,1],[499100,911234,911234,1],[399999,411657,411657,1],[399999,2005541,2005541,1],[750000,2842961,3249099,2],[750000,1692965,1974098,3],[239999,493366,751878,4],[399999,456665,479999,3],[459999,459999,459999,5]],"12804":[null,null,null,[10000,10000,10000,1],[9900,9981,10000,3],[5400,8604,9016,3],[5099,5215,5295,11],[3000,5018,5065,10],[2899,2994,2999,7],[2699,2744,2786,8],[2500,2624,2653,13],[2276,2397,2441,22],[2272,2275,2282,21],[2200,7001,7329,12],[4992,7118,7561,44],[2900,3065,3091,21],[2200,2620,2750,40],[2199,14504,16452,16],[7898,22347,30953,29],[9899,19419,23163,44],[9800,17760,20731,58],[7950,35343,40005,60],[17497,55511,67427,81],[10000,30170,42649,151],[8999,12358,13199,141],[4000,6971,7770,161],[3333,7184,8303,142],[5000,5962,6670,101],[5300,8527,9050,79],[8098,12243,13089,181],[4500,6716,7427,151],[3000,4031,5061,129],[2500,6126,7125,136],[2388,4596,5227,216],[2000,2697,3420,126],[2300,2403,2452,63],[2374,10172,12544,74],[6785,8192,8636,107],[4099,5797,6063,138],[3600,4114,4198,75],[3599,5498,6016,58],[3398,5232,6200,78],[6082,7246,7485,41]],"7076":[null,null,null,null,[3000,4066,4066,1],[3000,47030,47030,1],[60000,76666,76666,2],[30000,38095,40000,4],[32500,73071,74889,6],[37700,46008,54583,6],[30000,44415,49569,5],[700,32778,32778,6],[99899,99945,99949,17],[79888,98191,99063,45],[60000,71228,74491,52],[50000,56784,58630,44],[48500,54357,55062,44],[25000,35379,39779,81],[20000,24413,25266,50],[19998,29895,31830,20],[44900,47465,47915,25],[42049,46493,47058,37],[39997,45534,46528,93],[24999,32067,35440,66],[22099,26814,27997,23],[23000,37813,40646,35],[29977,32511,33484,31],[29777,31116,31799,24],[34998,44057,48601,29],[28000,36856,41325,50],[27500,35166,37754,47],[20099,32461,34048,43],[20500,26217,27870,49],[17850,21029,22423,46],[14999,20141,21935,41],[19750,21352,22413,34],[21976,31627,34208,73],[13900,20211,21447,88],[17699,28783,31966,118],[15900,23591,26014,102],[21997,30550,32275,122],[14399,28135,30160,184],[19987,19989,21331,142]],"7067":[[2587,2849,2866,27],[1979,2054,2189,33],[1800,7302,8983,37],[2799,4618,6067,87],[2090,2799,3326,55],[2054,4029,4542,73],[1900,2542,2736,129],[2100,2384,2486,100],[700,2456,2609,107],[2497,3481,3729,185],[2000,2361,2522,176],[1800,2063,2178,78],[1780,1975,2431,81],[1500,6184,6648,180],[1849,3060,3719,198],[1500,4664,5566,182],[2021,2959,3249,212],[1742,2120,2379,188],[1997,2566,2684,76],[2198,6184,7275,147],[2089,3143,3933,163],[2500,4980,5730,167],[2500,3435,3874,323],[2086,2520,2690,252],[2100,3352,3634,147],[3000,4318,4636,256],[2500,3302,3497,202],[2300,4068,5238,225],[2500,3393,3885,171],[2500,3872,4403,123],[3799,4840,5960,305],[2300,3426,3703,271],[2590,4534,5487,277],[2000,3177,3656,281],[2300,3462,4354,149],[2988,3796,4085,219],[2500,3159,3472,163],[2998,5029,5730,236],[2749,3846,4375,139],[2500,3627,3909,175],[2516,3230,3493,109],[2500,4511,4834,189],[3097,4757,5840,130]],"13476":[null,null,null,null,null,[24600,60133,60133,1],[149900,149900,149900,1],[50000,104133,106216,2],[30000,40625,41250,1],[24600,34866,34866,1],[54600,54600,54600,2],[4600,50395,50760,3],[38754,41364,42537,4],[27794,47210,49127,4],[30794,40078,42351,2],[24494,28776,30328,4],[24494,43471,44835,3],[39900,58968,60020,2],[33900,41489,43470,9],[25000,28291,28583,7],[22200,23929,24100,8],[16600,20595,21225,9],[18000,21550,23034,8],[20000,21527,22012,6],[21900,21981,22000,6],[12700,16408,17367,4],[19999,21124,21249,3],[13841,23308,23308,2],[49500,273940,313087,5],[99900,181880,219495,10],[39900,73190,100477,12],[29999,43553,50557,11],[20000,25756,26590,8],[11100,17639,19317,12],[12000,22124,23229,7],[32969,47764,49798,6],[39967,42456,43244,9],[30000,39367,41055,8],[24999,27749,30410,9],[13900,22803,23411,6],[14500,21341,21699,6],[7700,13342,15520,16],[10000,10000,10000,7]],"14227":[[3000,3035,3178,12],[3000,3000,3000,13],[2900,2972,2983,15],[2500,2771,2865,49],[2400,2664,2666,41],[3500,4711,5058,66],[2500,3494,3499,82],[2900,3166,3255,68],[2899,3915,4786,40],[3549,6383,7310,62],[5900,10105,11240,79],[3099,4531,5174,213],[3000,3730,3833,95],[3757,7702,7983,61],[7000,8711,10666,177],[4858,7116,8178,190],[3774,6141,6498,129],[5588,7335,7665,95],[8000,11385,12389,165],[6068,8844,9779,148],[6499,7348,7586,125],[6800,7221,7323,127],[7000,13205,14529,100],[9000,13929,19260,355],[7095,8709,9793,181],[7597,20375,25664,364],[5827,8136,9373,285],[8450,9713,10279,131],[6522,8207,9458,233],[7799,12962,14764,216],[7000,9801,10616,232],[6038,8748,9145,264],[7500,9735,10120,336],[5090,8346,9066,298],[3800,10603,13200,178],[8949,11192,12432,467],[6900,8165,8475,307],[7536,13374,14904,295],[7900,9016,9662,243],[6996,9760,10229,163],[8500,9705,10240,197],[8800,10699,11459,128],[10000,11929,12650,326]],"4337":[[985,2016,2068,19],[1597,1777,1843,61],[1099,1428,1521,63],[998,1049,1061,81],[790,964,984,83],[790,944,987,52],[784,805,830,105],[700,783,788,52],[777,1675,1798,124],[750,1141,1322,245],[750,771,781,179],[750,752,753,68],[739,749,750,98],[750,2735,3430,208],[767,878,1007,332],[700,818,833,160],[778,801,811,149],[764,784,791,122],[750,861,909,117],[754,814,841,228],[750,908,970,252],[770,807,846,220],[700,1630,2253,217],[750,845,1031,305],[750,764,771,187],[749,759,761,258],[725,749,751,246],[700,947,1330,244],[569,765,857,234],[749,884,942,177],[750,874,1009,378],[700,766,823,335],[725,752,756,168],[740,752,754,183],[699,748,750,167],[749,749,750,206],[700,826,865,245],[700,782,796,261],[669,762,772,299],[740,749,750,314],[725,821,842,333],[749,756,766,387],[750,750,750,360]],"7069":[[5550,16939,19400,35],[2400,6745,8812,50],[1590,1939,2183,34],[799,1516,1598,35],[1290,1485,1563,21],[1195,5015,5310,11],[9500,14513,16645,39],[2600,6746,8056,50],[2000,2688,2825,66],[1255,3774,4578,43],[690,2748,4048,56],[2590,3329,3454,32],[2999,9392,10068,64],[4300,6395,8273,104],[2999,3882,4286,64],[2983,3319,3592,49],[1525,5687,5823,36],[3400,7133,7810,80],[3569,4292,5084,76],[2597,3577,3755,40],[2090,4327,4419,25],[15099,23514,24649,78],[9000,11311,14946,177],[4050,8199,9259,140],[3900,4943,5511,175],[3400,3904,3945,90],[3598,7986,8334,121],[3900,6291,7278,168],[3389,7038,7586,117],[6589,7578,7927,161],[5544,6289,6661,129],[5996,6233,6347,72],[5500,7321,7760,61],[5500,6516,6717,92],[4488,5810,6453,83],[3275,8727,9115,55],[8079,11130,12068,109],[7300,8762,9441,101],[6000,7173,7892,81],[5500,6643,6865,49],[9800,10424,11816,102],[7992,9533,9994,59],[9499,9499,9750,19]],"7082":[null,null,null,[700,36940,36940,1],[60700,61116,61116,1],[60700,60820,60820,4],[34568,57834,57834,4],[34568,47771,47771,3],[21168,42085,43105,4],[40700,54384,58068,4],[32423,54118,54987,7],[30023,40132,41415,15],[56600,57077,57141,44],[56000,56414,56508,44],[45000,51858,53337,46],[24400,32186,34856,54],[24400,89741,92091,30],[49700,68272,71274,65],[19900,40157,43764,140],[15090,23594,29821,106],[24577,27595,28615,67],[20000,22809,24293,62],[17999,20504,20799,112],[15499,38113,41384,91],[18900,23523,24741,120],[14500,16424,16946,119],[10000,13781,14073,96],[9700,11181,11670,81],[9800,21485,22909,92],[12200,19881,22195,110],[9998,14646,15264,88],[12380,19755,20669,96],[15499,21893,23838,191],[11499,14404,16198,192],[10000,10702,11202,161],[10205,21827,26276,160],[7275,12518,15098,184],[5979,8657,8878,114],[6800,7700,7792,129],[4900,6163,6455,117],[5000,5357,5782,134],[5090,17480,18534,162],[9997,9998,10729,149]],"20424":[null,null,null,null,[300,4560,4560,1],[5867,6116,6116,7],[4000,4933,5089,17],[1800,2333,3125,29],[1600,1756,1791,36],[1300,1550,1600,46],[1300,1300,1341,47],[1200,1260,1270,31],[1000,1166,1191,24],[1000,1151,1170,29],[300,1103,1103,32],[300,1265,1266,36],[1100,1289,1304,37],[1195,1198,1198,63],[1090,1168,1184,91],[1000,1093,1097,54],[1400,2377,2499,30],[1499,2200,2358,62],[1298,1694,1832,64],[1099,2281,2500,107],[1398,2021,2191,180],[1300,1653,1685,104],[2500,4263,4391,104],[1600,2392,3141,143],[1900,3112,3269,123],[2300,2769,3263,263],[2000,2711,2821,172],[1500,1847,2017,179],[1399,1733,1856,174],[500,1451,1583,144],[1299,1378,2049,155],[1593,2202,2269,115],[300,1817,1946,122],[1599,1877,1941,85],[1380,1595,1859,87],[997,1293,1379,95],[2205,3260,3467,125],[1234,1910,2249,95],[2199,2199,2200,56]],"13446":[null,null,null,[6000,6000,6000,1],[6000,7820,7820,3],[8000,9201,9632,21],[4798,6291,7607,36],[4700,5511,5748,33],[2999,4308,4899,66],[3500,3817,3895,47],[4700,4949,4986,75],[4100,4713,4834,126],[3200,3512,4016,127],[1000,3164,3187,87],[2799,2961,2995,154],[2099,2634,2712,98],[1899,5687,5899,120],[2500,4328,5082,278],[2695,3296,3620,294],[2381,2567,2720,253],[2200,2455,2476,156],[1600,2149,2292,109],[1600,3403,3564,58],[2500,3228,3408,419],[2500,2928,2983,266],[2400,2755,2915,165],[2000,2957,2986,127],[2520,2926,3094,268],[2199,2456,2553,181],[2200,3790,4880,155],[1600,4027,5021,221],[2900,6029,11757,250],[3489,5637,7171,508],[3149,3663,3968,290],[2799,4820,5739,248],[2699,3474,4317,289],[2955,3319,3618,184],[3000,3800,3973,182],[2500,3288,3386,139],[2473,3455,3949,836],[2000,2337,2451,355],[2300,3119,3574,163],[3399,3989,4583,323]],"7077":[null,[9999,9999,9999,2],[5000,8804,8808,2],[4997,4999,4999,12],[4997,4997,4997,36],[2296,3195,3496,29],[3094,3966,4519,16],[2595,5565,5714,19],[4900,10542,11240,40],[8877,73963,81973,74],[4999,18433,23585,162],[4800,7521,9138,114],[4900,14346,21300,120],[7936,11028,15952,117],[5500,7838,8592,94],[700,10272,11033,62],[6900,20962,25481,100],[4000,8057,10238,139],[3600,6933,7910,63],[5000,15189,19683,100],[4001,8867,12324,106],[3599,8410,9180,53],[7500,11608,13282,76],[6999,10617,11169,79],[6955,9119,9897,58],[7500,11465,16478,49],[10000,17478,23625,69],[700,13074,13994,87],[9000,13876,15716,72],[8000,10325,11373,88],[9800,10610,10942,50],[7500,27797,33319,74],[9225,14434,18498,165],[8028,9953,10621,129],[6499,8545,10176,141],[7999,13833,17697,112],[8087,10544,11495,72],[7999,12078,13106,68],[7700,10790,11608,82],[8538,11696,14620,72],[8942,11371,19897,161],[6661,9664,10514,86],[9069,9190,10125,81]],"14256":[[49900,52033,52033,2],[10000,20881,20881,7],[9500,9979,9979,8],[7499,9013,9239,18],[6400,7187,7295,83],[2000,4926,5533,93],[2750,7284,9695,89],[5000,7555,11040,128],[5200,5968,6290,116],[3800,4621,4849,119],[3781,10785,12787,92],[2950,5147,5832,207],[2200,6580,7304,236],[4500,8891,11187,188],[5000,6588,7490,318],[4500,5868,6263,305],[3900,5410,5663,237],[3999,5871,6510,201],[6280,7867,8903,207],[5000,5967,6400,260],[4500,5189,5378,177],[3949,5061,5415,102],[6500,7931,8676,245],[4900,6157,6549,121],[4965,5910,6074,116],[5000,8393,9591,201],[5499,10070,11186,229],[5534,7897,9196,404],[5595,6411,6534,251],[5097,5738,6018,291],[5599,6425,6619,168],[5939,6791,6923,225],[5162,6150,6422,275],[4999,5555,5764,286],[5122,6431,6697,259],[5000,5613,6006,198],[4999,6065,6886,181],[5050,5613,5743,166],[4098,6211,7069,255],[4898,7053,7558,188],[6998,8074,8952,271],[5710,7071,7383,193],[6363,6487,6704,213]],"10285":[[1000,2826,2878,38],[1479,2147,2429,82],[1000,1236,1333,65],[999,1010,1027,50],[1000,2137,2287,71],[1199,1721,2176,128],[1669,2734,2917,106],[1300,2630,3198,199],[1009,1107,1198,156],[1006,1007,1007,126],[1000,3211,3629,186],[1000,1165,1437,283],[999,1002,1009,160],[999,1248,1590,126],[1015,1336,1396,160],[1050,2157,2541,298],[1000,1072,1265,256],[1050,1793,2047,228],[1000,1102,1171,176],[1000,1061,1102,192],[1000,1203,1275,238],[987,1069,1210,238],[900,1121,1310,164],[998,1115,1184,266],[980,999,1011,186],[999,1315,1521,171],[950,1048,1161,310],[999,1120,1206,162],[999,1359,1483,319],[1000,1121,1188,261],[900,1077,1123,280],[999,1007,1027,241],[1000,1621,1855,345],[1000,1233,1755,501],[1067,1558,1731,578],[990,1006,1082,603],[1000,1295,1409,348],[999,1058,1156,336],[999,1002,1013,203],[950,1274,1336,211],[999,1173,1423,417],[999,1029,1071,306],[900,999,1000,360]],"13444":[null,null,null,null,[10000,20000,30000,4],[4999,8958,20000,7],[4000,5208,6375,7],[9998,9999,10000,8],[6999,9502,9725,16],[5598,9207,9832,14],[7000,10820,12283,46],[5400,6529,6734,31],[5994,8808,9641,40],[8800,9761,9882,102],[4584,7727,8752,113],[4594,7670,7993,92],[6000,6621,6830,84],[2300,8210,8812,67],[6000,8201,8709,126],[5445,9108,9813,110],[5900,9507,10957,175],[4099,6717,7054,77],[7788,10217,10419,60],[7000,8373,8692,59],[7000,9699,10416,80],[8587,10620,11276,120],[7500,9719,10631,86],[9000,11075,12041,100],[9999,15522,18223,104],[10000,19453,22881,288],[13000,18555,20916,211],[13900,17737,19314,186],[10798,12690,15267,302],[9995,12787,13445,189],[11380,14006,16514,345],[10000,12451,15764,250],[11000,13681,14563,186],[11559,15244,16378,199],[7999,10000,11365,327],[7000,9170,11814,308],[5900,8800,10566,354],[7000,8462,9722,279],[7798,8415,9579,303]],"11737":[null,null,null,[290100,290100,290100,1],[220100,240100,240100,2],[29000,81213,85269,2],[20000,62177,67511,1],[50100,108416,108416,2],[400000,486869,499900,3],[259000,350508,405595,6],[86969,188337,214238,9],[78890,87597,97887,12],[52000,65069,70427,16],[25000,44506,51352,9],[40000,46958,49041,8],[20000,37386,39126,4],[79800,159837,164029,3],[42500,71160,75295,3],[5000,193782,205869,5],[59900,94420,100495,6],[39900,65333,68650,8],[59900,192458,209870,10],[75000,319769,382525,10],[49999,70520,94762,11],[60000,97765,115000,10],[99800,148716,153966,7],[89988,113765,166711,14],[120000,153510,202253,8],[129999,243407,283991,8],[199999,248521,298304,8],[200000,264444,300678,16],[159999,215223,237083,23],[75000,132630,193937,16],[120000,181182,197795,11],[100099,172398,260157,17],[105000,128432,154841,20],[100000,158887,187908,13],[159900,197571,220174,11],[190000,216186,230000,11],[188888,229361,264166,9],[200000,239400,276770,15],[140000,175622,210664,16],[179998,179998,179999,8]],"12820":[null,null,[6000,6000,6000,6],[6000,14216,14216,13],[9900,10316,10533,21],[4999,7086,7870,33],[1099,3525,4273,64],[3900,4205,4414,69],[3897,4162,4285,66],[2599,3824,4229,85],[1999,2393,2557,108],[1999,2621,2708,82],[1580,3303,3835,183],[1340,2164,2628,194],[1900,1982,2206,223],[1075,1791,1900,185],[1256,3677,4684,149],[2500,3782,4285,136],[1890,2912,3321,239],[1289,1695,1790,154],[1248,3680,4814,99],[1149,2116,2437,151],[1800,5662,8364,135],[2050,4326,15564,183],[2297,3086,3520,174],[2000,2386,2612,113],[3000,4658,5056,120],[3200,4141,4479,93],[3200,8386,9774,234],[4047,6792,7471,362],[4000,4232,4828,294],[3740,5729,6792,235],[4970,7291,8295,444],[4000,6046,6248,479],[3000,4593,5056,385],[2500,5649,6104,205],[4200,7131,8639,473],[2545,4121,4601,346],[2799,4720,5068,131],[2999,4889,6310,323],[3907,5303,5492,77],[6000,7150,7876,293],[4500,5391,6416,213]],"15747":[null,null,null,null,[40000,47777,47777,1],[40000,40000,40000,2],[30000,36666,37916,3],[25000,28333,28958,6],[8999,15262,17234,10],[5000,5770,7041,6],[5000,5000,5000,5],[5000,5000,5000,5],[5000,5000,5000,6],[5000,5000,5000,6],[5000,9624,10146,8],[7700,7856,8430,11],[7500,7679,7700,9],[6500,7149,7323,15],[5000,6089,6250,14],[5000,5449,5498,16],[5000,5000,5020,10],[4950,4998,5000,7],[5000,5000,5000,2],[5000,5000,5000,4],[5000,9156,9166,9],[6574,17443,20327,21],[5898,6246,8593,18],[4999,5734,5828,15],[5443,5472,5478,16],[5443,5443,5443,12],[5298,5351,5368,13],[5298,5298,5298,14],[5297,5297,5297,12],[5293,5294,5295,21],[5230,5280,5291,20],[5199,5224,5234,12],[5199,5199,5199,14],[5100,5185,5199,14],[5000,5002,5069,16],[5000,5000,5000,15],[5000,5000,5000,10],[4500,4989,5000,10],[5000,5000,5000,6]],"15761":[null,null,null,null,null,[49400,49400,49400,1],[13000,23733,23733,1],[13000,13000,13000,1],[12800,12891,12908,3],[12200,12575,12700,4],[12200,12200,12200,4],[7500,10116,10683,5],[7500,7500,7600,8],[7500,7500,7500,8],[7500,7500,7500,7],[7500,7500,7500,7],[7500,7500,7500,7],[7400,7483,7500,6],[6995,7299,7387,7],[6892,6942,6967,7],[6800,6880,6892,8],[6596,6770,6795,7],[6700,10704,11817,7],[8999,9291,9541,9],[7899,8642,8707,9],[7500,7649,7774,11],[6998,7395,7479,12],[6900,6992,6997,10],[6898,6898,6919,12],[6800,6889,6898,6],[6800,6880,6898,4],[6797,6855,6880,8],[6793,6796,6796,7],[6790,6792,6793,6],[6779,6787,6789,7],[6767,6774,6776,6],[6499,6693,6731,7],[6400,6466,6496,7],[6400,6400,6400,8],[6400,6400,6400,6],[6400,6400,6400,3],[6400,18365,19843,5],[20000,20000,20000,5]],"13491":[null,[990000,995000,995000,1],[199999,660832,693749,2],[199099,199842,199999,4],[149099,183265,190574,6],[125000,133012,135541,7],[75090,101362,109765,9],[40000,59232,65343,9],[40000,44770,46524,10],[24900,34520,38445,10],[21099,24274,26049,7],[24269,30153,30381,6],[32050,41836,43061,8],[22450,31859,32833,16],[19999,28491,29829,15],[19900,21184,21795,18],[15000,19711,19872,21],[9801,12553,14890,22],[5000,9795,9889,16],[7500,9444,9729,11],[6550,9029,9395,5],[6600,7067,7288,9],[6599,8785,8805,5],[7500,8374,8437,6],[9000,22792,31962,15],[9594,15872,17053,20],[4500,7687,8890,19],[4300,6793,7587,15],[5998,9640,13624,17],[4900,5293,5297,14],[3999,33871,41521,17],[9466,14753,16993,35],[5000,7319,8357,21],[4950,27734,34867,9],[39500,50408,51415,33],[7500,29185,37155,44],[4000,7140,8522,20],[6900,16317,17608,12],[10000,27055,36044,21],[6900,9080,12539,25],[6900,41600,129095,11],[34900,65210,76677,22],[30000,34245,34933,25]],"3404":[[800,924,935,64],[498,565,639,121],[299,382,410,189],[296,298,298,105],[200,290,295,68],[199,233,256,59],[199,1289,1461,169],[200,316,384,257],[197,251,261,152],[199,260,304,133],[200,396,603,107],[161,276,300,186],[249,558,626,152],[325,471,575,391],[220,340,369,221],[225,450,463,114],[350,474,502,519],[200,315,359,315],[245,323,347,218],[249,320,335,101],[248,435,485,245],[296,390,441,254],[246,347,392,193],[213,374,388,97],[252,433,532,184],[233,351,432,277],[297,347,365,159],[299,398,426,177],[280,355,370,176],[220,389,427,141],[200,396,472,302],[200,324,356,128],[250,374,408,149],[200,342,365,125],[254,339,372,119],[200,1187,1653,281],[260,331,364,252],[200,530,568,175],[341,465,539,525],[250,327,355,351],[250,357,404,221],[249,336,372,148],[370,371,386,251]],"15420":[null,[5500,5500,5500,2],[5500,5500,5500,11],[2800,4355,4560,64],[2380,2399,2517,213],[1067,1095,1226,388],[122,342,549,468],[120,183,192,295],[109,112,115,327],[100,106,108,287],[108,171,184,195],[108,108,115,294],[105,107,108,181],[105,105,106,269],[100,103,104,271],[101,568,611,580],[100,376,541,1465],[99,130,152,993],[109,117,120,830],[100,494,663,688],[169,304,433,1014],[120,144,154,1116],[100,129,136,624],[138,451,534,1104],[175,253,306,1380],[100,188,219,728],[280,552,565,486],[158,692,935,2016],[100,178,238,1065],[113,121,138,961],[106,109,111,660],[105,143,150,414],[169,190,193,1083],[100,245,260,1022],[120,396,477,1017],[136,1084,1240,1141],[229,483,702,2010],[169,287,313,591],[110,155,164,593],[100,161,167,767],[167,1006,1261,943],[163,568,774,1439],[225,262,270,1008]],"7078":[null,null,[20000,37777,37777,1],[29203,31260,31260,1],[40000,40669,40700,7],[20000,20531,20649,8],[6000,8695,11240,9],[6943,31954,34612,27],[26166,32134,33671,28],[20000,22315,25488,34],[19000,70832,78620,78],[10000,21066,24958,66],[10400,15893,17355,76],[8000,15093,16169,81],[14900,27433,34687,112],[7099,10978,12530,87],[7825,16419,18306,110],[10000,24139,29465,87],[8500,10657,15159,98],[6900,9117,9433,96],[6898,8123,8315,108],[6500,6912,7206,84],[5074,13654,17843,184],[7099,8161,9091,126],[4940,6287,6685,111],[3000,5984,7106,143],[3950,4953,5245,113],[3950,8126,8554,150],[5000,7074,8090,188],[3880,5998,6610,169],[3558,7897,9008,209],[3599,5741,8140,347],[3379,5913,7272,243],[4900,6003,6518,264],[3799,4431,4580,171],[3599,5790,5947,221],[4099,6556,6863,319],[2400,3667,3944,329],[1581,6227,8304,262],[3056,4372,4655,338],[1549,2099,2661,246],[6000,11403,12245,248],[5796,5830,7249,255]],"273050":[null,null,null,null,null,null,[400,3466,3466,3],[5000,18750,18750,5],[10000,18606,19790,10],[19999,19999,19999,8],[19999,19999,19999,16],[7326,14327,15999,34],[6534,6916,7256,21],[6500,7190,7633,22],[6000,17855,20909,12],[4000,7639,8626,54],[2297,3325,3552,60],[1900,4929,5013,41],[400,7749,9370,26],[6000,8279,9178,47],[7000,8554,9255,54],[3500,5731,6106,85],[2582,3886,4118,81],[3000,6968,7550,57],[3000,4101,4504,89],[3997,5338,5867,60],[4635,9382,10139,105],[6164,7178,8397,138],[3900,5140,5733,114],[4496,6546,6917,89],[6977,7625,7686,75],[5099,7175,7496,64],[1000,7597,7680,36],[6649,8557,8973,79],[4267,6781,7330,85],[4197,5417,6466,83],[2499,3335,3931,99],[800,2850,3320,97],[3888,6870,7356,126],[2500,4457,4664,158],[3500,8150,9145,133],[3500,5140,5437,103],[7500,7500,7500,40]]},"credit":"Data by Umbral Market","home":"https://umbralmarket.com/forever"}};
+
+const API = 'https://umbralmarket.com/api/forever/v1';
+const ITEM_URL = id => `https://umbralmarket.com/forever/item/${id}`;
+const ICON_URL = ic => `https://wow.zamimg.com/images/wow/icons/small/${ic}.jpg`;
+const QCOLOR = ['#9d9d9d','#ffffff','#1eff00','#0070dd','#a335ee','#ff8000','#e5cc80','#e5cc80'];
+const LS_KEY = 'wowForeverGold.v1';
+const SHOW_VALUES = ['all','starred','warnings','clean','thin','pressure','unverified'];
+const SORT_VALUES = ['loot','gph','zone','mob','lvl','spawns','liq','trend'];
+const ITEM_SORT_VALUES = ['gph','mkt','chg7','chg30','sales','pressure','vol','name'];
+
+const state = {
+  kph: 250,
+  zone: 'all',
+  q: '',
+  show: 'all',
+  sortK: 'loot',
+  sortDir: -1,
+  itemSort: 'gph',
+  autoKph: false,
+  theme: 'dark',
+  favs: new Set(),     // "farmId|mobName"
+  live: null,          // {alliance:{...}} filled by fetch
+  prices: null,        // Alliance price map: {id: row}
+  liveStatus: 'snapshot'
+};
+
+function loadState(){
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    if (Number.isFinite(s.kph)) state.kph = Math.min(600, Math.max(50, Math.round(s.kph / 10) * 10));
+    if (typeof s.zone === 'string' && (s.zone === 'all' || SNAPSHOT.farms.some(f => f.id === s.zone))) state.zone = s.zone;
+    if (typeof s.q === 'string') state.q = s.q;
+    if (SORT_VALUES.includes(s.sortK)){ state.sortK = s.sortK; state.sortDir = s.sortDir === -1 ? -1 : 1; }
+    if (SHOW_VALUES.includes(s.show)) state.show = s.show;
+    if (ITEM_SORT_VALUES.includes(s.itemSort)) state.itemSort = s.itemSort;
+    state.autoKph = !!s.autoKph;
+    if (s.theme === 'light') state.theme = 'light';
+    if (Array.isArray(s.favs)) state.favs = new Set(s.favs);
+  } catch(e){}
+}
+function saveState(){
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      kph: state.kph, zone: state.zone, q: state.q, show: state.show,
+      sortK: state.sortK, sortDir: state.sortDir, itemSort: state.itemSort,
+      autoKph: state.autoKph, theme: state.theme, favs: [...state.favs]
+    }));
+  } catch(e){}
+}
+
+// ---------- money ----------
+function fmtC(c){ // copper -> "1g 23s 4c" compact
+  c = Math.round(c);
+  const g = Math.floor(c/10000), s = Math.floor((c%10000)/100), cu = c%100;
+  if (g > 0) return s > 0 ? `${g}g ${s}s` : `${g}g`;
+  if (s > 0) return cu > 0 ? `${s}s ${cu}c` : `${s}s`;
+  return `${cu}c`;
+}
+function fmtG(c){ return (c/10000).toFixed(2).replace(/\.?0+$/,'') + 'g'; }
+function fmtGold(g){ return (g >= 100 ? String(Math.round(g)) : g.toFixed(1).replace(/\.0$/,'')) + 'g'; }
+function fmtSignedPct(v){
+  if (v == null || !Number.isFinite(+v)) return '—';
+  const n = +v;
+  return (n > 0 ? '▲ +' : n < 0 ? '▼ ' : '') + n.toFixed(1) + '%';
+}
+function pctCls(v){ return v == null || !Number.isFinite(+v) ? '' : (+v > 0 ? 'up' : +v < 0 ? 'down' : ''); }
+function fmtUnits(v){ return v >= 10 ? String(Math.round(v)) : (+v).toFixed(1).replace(/\.0$/,''); }
+
+// ---------- price history (Alliance AH only) ----------
+let _histCache = new Map();
+function histFor(id){
+  const H = SNAPSHOT.history;
+  if (!H || !H.items) return null;
+  const raw = H.items[String(id)];
+  if (!raw) return null;
+  const fields = H.fields || ['minp','mkt','med','qty'];
+  const mi = fields.indexOf('mkt');
+  const idx = mi >= 0 ? mi : 1;
+  const vals = raw.map(row => (row && row[idx] != null) ? row[idx] : null);
+  return { days: H.days || [], vals };
+}
+function _histChange(vals, daysBack, current){
+  if (!vals || vals.length <= daysBack) return null;
+  let latest = current;
+  if (latest == null){
+    for (let i = vals.length - 1; i >= 0; i--){ if (vals[i] != null){ latest = vals[i]; break; } }
+  }
+  if (latest == null || !(+latest > 0)) return null;
+  const exact = vals.length - 1 - daysBack;
+  let old = null;
+  for (let i = exact; i >= Math.max(0, exact - 5); i--){
+    if (vals[i] != null){ old = vals[i]; break; }
+  }
+  if (!old) return null;
+  return (+latest - old) / old * 100;
+}
+function histStats(id, current){
+  const key = String(id) + '|' + (current ?? '');
+  if (_histCache.has(key)) return _histCache.get(key);
+  const h = histFor(id);
+  const out = { chg7:null, chg30:null, low30:null, high30:null, vol30:null, spark:[] };
+  if (h){
+    const vals = h.vals;
+    out.chg7 = _histChange(vals, 7, current);
+    out.chg30 = _histChange(vals, 30, current);
+    const last30 = vals.slice(-30).filter(v => v != null);
+    if (last30.length){
+      out.low30 = Math.min(...last30);
+      out.high30 = Math.max(...last30);
+      if (last30.length > 1){
+        const mean = last30.reduce((a,b)=>a+b, 0) / last30.length;
+        const sd = Math.sqrt(last30.reduce((s,v)=>s+(v-mean)*(v-mean), 0) / last30.length);
+        if (mean > 0) out.vol30 = sd / mean * 100;
+      }
+    }
+    out.spark = vals.slice(-14);
+  }
+  _histCache.set(key, out);
+  return out;
+}
+function sparkline(vals, w = 76, h = 22){
+  if (!vals || !vals.length) return '';
+  const pts = [];
+  vals.forEach((v,i)=>{ if (v != null) pts.push([i, +v]); });
+  if (pts.length < 2) return '<span class="liq">—</span>';
+  const ys = pts.map(p => p[1]);
+  const min = Math.min(...ys), max = Math.max(...ys), span = (max - min) || 1;
+  const n = vals.length;
+  const coords = pts.map(([i,v]) =>
+    `${(1 + i / Math.max(1, n - 1) * (w - 2)).toFixed(1)},${(h - 2 - (v - min) / span * (h - 4) + 1).toFixed(1)}`
+  ).join(' ');
+  const up = pts[pts.length - 1][1] >= pts[0][1];
+  const title = `14d Alliance mkt: ${fmtC(pts[0][1])} → ${fmtC(pts[pts.length - 1][1])}`;
+  return `<svg class="spark ${up ? 'up' : 'down'}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">` +
+    `<title>${esc(title)}</title><polyline points="${coords}"/></svg>`;
+}
+
+// ---------- pricing ----------
+function unitPrice(it){
+  if (!it) return null;
+  let base = (it.mkt != null) ? it.mkt : (it.med != null ? it.med : it.avg_sale);
+  if (base == null) return null;
+  return Math.round(base * 0.95);
+}
+function alliancePrices(){
+  return (state.live && state.live.alliance) || SNAPSHOT.prices.factions.alliance;
+}
+function priceMap(){
+  const src = alliancePrices();
+  return src ? src.items : {};
+}
+function mobCalc(mob, pm){
+  let total = mob.coin || 0;
+  const parts = [], missing = [];
+  for (const d of mob.drops){
+    const it = pm[String(d.id)];
+    if (d.rate == null){ parts.push({...d, it, unit:null, contrib:0, unverified:true}); continue; }
+    const u = unitPrice(it);
+    if (u == null){ missing.push(d.name); parts.push({...d, it, unit:null, contrib:0}); continue; }
+    const qty = d.qty || 1;
+    const contrib = d.rate * qty * u;
+    total += contrib;
+    parts.push({...d, it, unit:u, contrib});
+  }
+  return { total: Math.round(total), parts, missing };
+}
+function density(spawns){
+  if (spawns == null) return {label:'?', cls:'unknown', title:'spawn count not listed', kph:200};
+  if (spawns >= 40) return {label:'dense', cls:'dense', title:`${spawns} spawn points — expect ~300–450 kph`, kph:380};
+  if (spawns >= 15) return {label:'medium', cls:'medium', title:`${spawns} spawn points — expect ~200–300 kph`, kph:250};
+  return {label:'sparse', cls:'sparse', title:`${spawns} spawn points — expect ~100–200 kph`, kph:150};
+}
+function thinParts(r){
+  return r.calc.parts.filter(p => p.it && p.contrib > 0 &&
+    ((p.it.qty != null && p.it.qty < 5) || (p.it.sold_per_day != null && p.it.sold_per_day < 3)));
+}
+function hasUnverified(r){ return r.calc.parts.some(p => p.unverified); }
+function pressurePct(p, r){
+  if (!p.it || p.unverified || p.rate == null || !(p.it.sold_per_day > 0)) return null;
+  const unitsHr = p.rate * (p.qty || 1) * r.kph;
+  return unitsHr / p.it.sold_per_day * 100;
+}
+function supplyIssues(r){
+  const out = [];
+  for (const p of r.calc.parts){
+    const pct = pressurePct(p, r);
+    if (pct != null && pct >= 25) out.push({ part: p, pct });
+  }
+  return out.sort((a,b)=>b.pct - a.pct);
+}
+function isWarn(r){
+  return r.calc.missing.length > 0 || hasUnverified(r) || thinParts(r).length > 0 || supplyIssues(r).length > 0;
+}
+function topShare(r){
+  const priced = r.calc.parts.filter(p => p.it && !p.unverified && p.contrib > 0);
+  const sum = priced.reduce((s,p)=>s+p.contrib, 0);
+  if (!priced.length || !(sum > 0)) return null;
+  const top = [...priced].sort((a,b)=>b.contrib - a.contrib)[0];
+  return { part: top, share: top.contrib / sum, count: priced.length };
+}
+function mobTrend(r){
+  let s24 = 0, w24 = 0, s7 = 0, w7 = 0;
+  for (const p of r.calc.parts){
+    if (!p.it || p.unverified || !(p.contrib > 0)) continue;
+    const w = p.contrib;
+    if (p.it.chg24 != null && Number.isFinite(+p.it.chg24)){ s24 += w * +p.it.chg24; w24 += w; }
+    const hs = histStats(p.id, p.it.mkt);
+    if (hs.chg7 != null){ s7 += w * hs.chg7; w7 += w; }
+  }
+  return { chg24: w24 ? s24 / w24 : null, chg7: w7 ? s7 / w7 : null };
+}
+function favKey(r){ return r.farm.id + '|' + r.mob.name; }
+
+// ---------- rendering ----------
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function mobLink(m){
+  const n = esc(m.name);
+  return m.wowhead ? `<a href="${esc(m.wowhead)}" target="_blank" rel="noopener" title="View ${n} on Wowhead">${n}</a>` : n;
+}
+
+function rows(){
+  const pm = state.prices;
+  const out = [];
+  for (const farm of SNAPSHOT.farms){
+    for (const mob of farm.mobs){
+      const calc = mobCalc(mob, pm);
+      const d = density(mob.spawns);
+      const kph = state.autoKph ? d.kph : state.kph;
+      const r = {farm, mob, calc, kph, gph: calc.total * kph / 10000};
+      r.trend = mobTrend(r);
+      out.push(r);
+    }
+  }
+  return out;
+}
+
+function matches(r){
+  if (state.zone !== 'all' && r.farm.id !== state.zone) return false;
+  if (state.q){
+    const hay = (r.mob.name + ' ' + r.farm.zone + ' ' + r.mob.drops.map(d=>d.name).join(' ')).toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  switch (state.show){
+    case 'starred':    return state.favs.has(favKey(r));
+    case 'warnings':   return isWarn(r);
+    case 'clean':      return !isWarn(r);
+    case 'thin':       return thinParts(r).length > 0;
+    case 'pressure':   return supplyIssues(r).length > 0;
+    case 'unverified': return hasUnverified(r);
+    default:           return true;
+  }
+}
+
+function sortRows(list){
+  const k = state.sortK, dir = state.sortDir;
+  const val = r => {
+    switch(k){
+      case 'loot': return r.calc.total;
+      case 'gph': return r.gph;
+      case 'zone': return r.farm.zone;
+      case 'mob': return r.mob.name;
+      case 'lvl': return parseInt(r.mob.lvl ? r.mob.lvl.split('-')[1] || r.mob.lvl : '0', 10);
+      case 'spawns': return r.mob.spawns == null ? -1 : r.mob.spawns;
+      case 'liq': return r.calc.parts.reduce((s,p)=>s + (p.it && p.it.sold_per_day != null ? p.it.sold_per_day : 0), 0);
+      case 'trend': return r.trend && r.trend.chg7 != null ? r.trend.chg7 : -1e9;
+      default: return r.calc.total;
+    }
+  };
+  return list.sort((a,b)=>{
+    const x = val(a), y = val(b);
+    if (typeof x === 'string') return dir * x.localeCompare(y);
+    return dir * (x - y);
+  });
+}
+
+function dropChips(parts){
+  return parts.map(p=>{
+    const pct = p.rate == null ? 'rate ?' : (p.rate*100).toFixed(1).replace(/\.0$/,'') + '%';
+    const qty = p.qty && p.qty !== 1 ? ` ×${p.qty}` : '';
+    const color = p.it && QCOLOR[p.it.q] ? QCOLOR[p.it.q] : 'inherit';
+    const icon = p.it && p.it.icon ? `<img src="${ICON_URL(p.it.icon)}" alt="" loading="lazy">` : '';
+    const cls = p.unverified ? 'drop unv' : 'drop';
+    let title;
+    if (p.unit != null){
+      const hs = histStats(p.id, p.it.mkt);
+      const trend = p.it && p.it.chg24 != null ? ` · 24h ${fmtSignedPct(p.it.chg24)}` : '';
+      const trend7 = hs.chg7 != null ? ` · 7d ${fmtSignedPct(hs.chg7)}` : '';
+      const depth = p.it ? ` · ${p.it.qty} listed · ${Math.round(p.it.sold_per_day ?? 0)}/day` : '';
+      title = `${fmtC(p.it.mkt ?? p.it.med ?? p.it.avg_sale)} market · ${fmtC(p.unit)} each after cut · ${fmtC(p.contrib)} per kill on average${trend}${trend7}${depth}`;
+    } else {
+      title = p.unverified ? 'drop rate not published — verify in game' : 'not listed on Alliance AH right now';
+    }
+    return `<span class="${cls}" title="${esc(title)}">${icon}` +
+      `<a href="${ITEM_URL(p.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(p.name)}</a>` +
+      `<span class="pct">${pct}${qty}</span></span>`;
+  }).join('');
+}
+
+function breakdown(r){
+  const lines = r.calc.parts.map(p=>{
+    const unit = p.unit != null ? fmtC(p.unit) : '—';
+    const contrib = p.contrib > 0 ? fmtC(p.contrib) : '—';
+    const mkt = p.it && p.it.mkt != null ? fmtC(p.it.mkt) : '—';
+    const chg = p.it && p.it.chg24 != null ? p.it.chg24 : null;
+    const hs = histStats(p.id, p.it ? p.it.mkt : null);
+    const spark = p.it ? sparkline(hs.spark, 58, 15) : '';
+    const pct = pressurePct(p, r);
+    const unitsHr = p.rate != null ? p.rate * (p.qty || 1) * r.kph : null;
+    const supply = pct == null
+      ? (p.unverified ? '<span class="liq">—</span>' : '<span class="liq">no sales data</span>')
+      : `<span class="money ${pct >= 25 ? 'warn' : ''}">${fmtUnits(unitsHr)}/h</span>` +
+        `<div class="liq ${pct >= 25 ? 'warn' : ''}">${pct.toFixed(0)}% of daily sales</div>`;
+    return `<tr><td><a href="${ITEM_URL(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a>${spark ? `<span class="spk">${spark}</span>` : ''}</td>` +
+      `<td>${p.rate==null?'—':(p.rate*100).toFixed(1)+'%'}</td><td>${p.qty||1}</td>` +
+      `<td class="money">${mkt}</td><td class="money">${unit}</td>` +
+      `<td class="money ${pctCls(chg)}">${fmtSignedPct(chg)}</td>` +
+      `<td class="money ${pctCls(hs.chg7)}">${fmtSignedPct(hs.chg7)}</td>` +
+      `<td class="money">${contrib}</td><td>${supply}</td></tr>`;
+  }).join('');
+  const coin = r.mob.coin
+    ? `<tr><td>Grey coin</td><td>100%</td><td>1</td><td class="money">—</td><td class="money">${fmtC(r.mob.coin)}</td><td>—</td><td>—</td><td class="money">${fmtC(r.mob.coin)}</td><td>—</td></tr>`
+    : '';
+  return `<details><summary>breakdown · market · 24h &amp; 7d Δ · supply pressure · ↔ scroll</summary><table>
+    <tr><th>Drop</th><th>Chance</th><th>Qty</th><th>Market</th><th>Unit (after cut)</th><th>24h Δ</th><th>7d Δ</th><th>Per kill</th><th>Your supply/h</th></tr>
+    ${lines}${coin}</table></details>`;
+}
+
+// ---------- item market analysis ----------
+function itemRows(list){
+  const agg = {};
+  for (const r of list){
+    for (const p of r.calc.parts){
+      const k = String(p.id);
+      const it = p.it || (state.prices && state.prices[k]) || null;
+      const a = agg[k] || (agg[k] = {
+        id: p.id, name: p.name, it, gph: 0, unitsHr: 0, pricedSources: 0, top: null, hasRate: false
+      });
+      if (it) a.it = it;
+      if (p.rate != null){
+        a.hasRate = true;
+        a.unitsHr += p.rate * (p.qty || 1) * r.kph;
+      }
+      if (p.contrib > 0 && p.unit != null){
+        const g = p.contrib * r.kph / 10000;
+        a.gph += g; a.pricedSources += 1;
+        if (!a.top || g > a.top.g) a.top = { g, row: r };
+      }
+    }
+  }
+  const out = Object.values(agg);
+  for (const a of out){
+    const it = a.it;
+    a.q = it ? it.q : null;
+    a.icon = it ? it.icon : null;
+    a.market = it && it.mkt != null ? it.mkt : null;
+    a.med = it && it.med != null ? it.med : null;
+    a.unit = unitPrice(it);
+    a.chg24 = it && it.chg24 != null ? it.chg24 : null;
+    a.sold = it && it.sold_per_day != null ? it.sold_per_day : null;
+    a.qty = it && it.qty != null ? it.qty : null;
+    a.daysSupply = (a.sold > 0 && a.qty != null) ? a.qty / a.sold : null;
+    a.hs = histStats(a.id, a.market);
+    a.pressure = (a.sold > 0) ? a.unitsHr / a.sold * 100 : null;
+  }
+  return out;
+}
+function sortItems(items){
+  const s = state.itemSort;
+  const nv = v => v == null ? -1e15 : +v;
+  return items.sort((a,b)=>{
+    switch (s){
+      case 'mkt': return nv(b.market) - nv(a.market);
+      case 'chg7': return nv(b.hs.chg7) - nv(a.hs.chg7);
+      case 'chg30': return nv(b.hs.chg30) - nv(a.hs.chg30);
+      case 'sales': return nv(b.sold) - nv(a.sold);
+      case 'pressure': return nv(b.pressure) - nv(a.pressure);
+      case 'vol': return nv(b.hs.vol30) - nv(a.hs.vol30);
+      case 'name': return a.name.localeCompare(b.name);
+      default: return b.gph - a.gph;
+    }
+  });
+}
+function renderItemPanel(list, items){
+  const sorted = sortItems(items);
+  document.getElementById('itemSub').textContent =
+    `${sorted.length} item${sorted.length===1?'':'s'} in current view · ${list.length} mob${list.length===1?'':'s'} · ` +
+    `${state.autoKph ? 'auto kph' : state.kph + ' kph'} · click a mob name to open Wowhead`;
+  const tb = document.getElementById('itemTbody');
+  if (!sorted.length){
+    tb.innerHTML = '<tr><td colspan="13" class="empty">No drops in this view.</td></tr>';
+    return;
+  }
+  tb.innerHTML = sorted.map(a=>{
+    const it = a.it;
+    const color = it && QCOLOR[it.q] ? QCOLOR[it.q] : 'inherit';
+    const icon = it && it.icon
+      ? `<img src="${ICON_URL(it.icon)}" alt="" loading="lazy" style="width:18px;height:18px;border-radius:3px;vertical-align:-3px;margin-right:5px">`
+      : '';
+    let subNote = '';
+    if (!it) subNote = '<div class="warn">not listed on Alliance AH</div>';
+    else if (!a.hasRate) subNote = '<div class="liq">drop rate not published</div>';
+    const nameCell = `<td class="item-name">${icon}<a href="${ITEM_URL(a.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(a.name)}</a>${subNote}</td>`;
+    const mktCell = `<td class="money">${a.market != null ? fmtC(a.market) : '—'}` +
+      (a.med != null && a.market != null ? `<div class="liq">med ${fmtC(a.med)}</div>` : '') + '</td>';
+    const unitCell = `<td class="money">${a.unit != null ? fmtC(a.unit) : '—'}</td>`;
+    const c24 = `<td class="money ${pctCls(a.chg24)}">${fmtSignedPct(a.chg24)}</td>`;
+    const c7 = `<td class="money ${pctCls(a.hs.chg7)}">${fmtSignedPct(a.hs.chg7)}</td>`;
+    const c30 = `<td class="money ${pctCls(a.hs.chg30)}">${fmtSignedPct(a.hs.chg30)}</td>`;
+    const range = a.hs.low30 != null ? `${fmtC(a.hs.low30)} – ${fmtC(a.hs.high30)}` : '—';
+    const rangeCell = `<td class="money">${range}</td>`;
+    const volCell = `<td class="money">${a.hs.vol30 != null ? a.hs.vol30.toFixed(1) + '%' : '—'}</td>`;
+    const thin = (a.qty != null && a.qty < 5) || (a.sold != null && a.sold < 3);
+    const liqCell = it
+      ? `<td class="liq">${a.qty ?? '—'} listed · ${a.sold != null ? Math.round(a.sold) : '—'}/day` +
+        `<div class="${thin ? 'warn' : 'liq'}">${a.daysSupply != null ? '≈ ' + (a.daysSupply < 1 ? a.daysSupply.toFixed(1) : Math.round(a.daysSupply)) + 'd stock' : 'stock —'}</div></td>`
+      : '<td class="liq">—</td>';
+    let supplyCell;
+    if (!a.hasRate){
+      supplyCell = `<td class="liq">${a.pricedSources || it ? 'rate ?' : '—'}</td>`;
+    } else {
+      const hot = a.pressure != null && a.pressure >= 25;
+      supplyCell = `<td><span class="money ${hot ? 'warn' : ''}">${fmtUnits(a.unitsHr)}/h</span>` +
+        `<div class="liq ${hot ? 'warn' : ''}">${a.pressure != null ? a.pressure.toFixed(0) + '% of daily sales' : 'sales data missing'}</div></td>`;
+    }
+    const gphCell = a.gph > 0
+      ? `<td><span class="money">${fmtGold(a.gph)}/h</span><div class="liq">${a.pricedSources} priced mob${a.pricedSources===1?'':'s'}</div></td>`
+      : '<td class="liq">—</td>';
+    const srcCell = a.top
+      ? `<td><div class="mob">${mobLink(a.top.row.mob)}</div><div class="liq">${fmtGold(a.top.g)}/h · ${esc(a.top.row.farm.zone)}</div></td>`
+      : '<td class="liq">—</td>';
+    const spark = sparkline(a.hs.spark, 86, 22) || '<span class="liq">—</span>';
+    const title = `${a.name} · Alliance AH only` +
+      (a.hs.chg7 != null ? ` · 7d ${fmtSignedPct(a.hs.chg7)}` : '') +
+      (a.hs.chg30 != null ? ` · 30d ${fmtSignedPct(a.hs.chg30)}` : '') +
+      (a.pressure != null ? ` · 1h farming at current pace ≈ ${a.pressure.toFixed(0)}% of daily sales` : '');
+    return `<tr title="${esc(title)}">${nameCell}${mktCell}${unitCell}${c24}${c7}${c30}${rangeCell}${volCell}${liqCell}${supplyCell}${gphCell}${srcCell}<td>${spark}</td></tr>`;
+  }).join('');
+}
+
+function renderInsights(list, scored, items){
+  const sub = document.getElementById('insightsSub');
+  sub.textContent = `${list.length} mob${list.length===1?'':'s'} in view · ${state.autoKph ? 'auto kph' : state.kph + ' kph'}`;
+
+  // top drops aggregated by gold/hour
+  const agg = {};
+  for (const r of list){
+    for (const p of r.calc.parts){
+      if (!p.it || p.unverified || !(p.contrib > 0)) continue;
+      const key = String(p.id);
+      const a = agg[key] || (agg[key] = {
+        id: p.id, name: p.name, icon: p.it.icon, q: p.it.q, unit: p.unit, gph: 0, count: 0
+      });
+      a.gph += p.contrib * r.kph / 10000;
+      a.count += 1;
+    }
+  }
+  const topDrops = Object.values(agg).sort((a,b)=>b.gph-a.gph).slice(0,8);
+  const maxDrop = topDrops.length ? Math.max(...topDrops.map(d=>d.gph)) : 1;
+  document.getElementById('topDrops').innerHTML = topDrops.length
+    ? topDrops.map(d=>{
+        const w = Math.max(2, Math.round(d.gph / maxDrop * 100));
+        const color = QCOLOR[d.q] || 'inherit';
+        const icon = d.icon ? `<img src="${ICON_URL(d.icon)}" alt="" loading="lazy">` : '';
+        return `<div class="insight-row" title="${esc(d.name)} · ${fmtC(d.unit)} after cut · appears on ${d.count} mob${d.count===1?'':'s'}">` +
+          `<div class="name">${icon}<a href="${ITEM_URL(d.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(d.name)}</a></div>` +
+          `<div class="val">${fmtGold(d.gph)}/h</div>` +
+          `<div class="sub">${fmtC(d.unit)} ea · ${d.count} mob${d.count===1?'':'s'}</div>` +
+          `<div class="insight-bar"><span style="width:${w}%"></span></div></div>`;
+      }).join('')
+    : '<div class="liq">No priced drops in this view.</div>';
+
+  // zone ranking
+  const zones = {};
+  for (const r of scored){
+    const z = zones[r.farm.id] || (zones[r.farm.id] = { id: r.farm.id, zone: r.farm.zone, sum: 0, count: 0, best: null, gph: 0 });
+    z.sum += r.calc.total; z.count += 1; z.gph += r.gph;
+    if (!z.best || r.calc.total > z.best.calc.total) z.best = r;
+  }
+  const zoneRows = Object.values(zones)
+    .map(z=>({...z, avg: z.sum / z.count}))
+    .sort((a,b)=>b.avg-a.avg).slice(0,8);
+  const maxAvg = zoneRows.length ? Math.max(...zoneRows.map(z=>z.avg)) : 1;
+  document.getElementById('zoneRank').innerHTML = zoneRows.length
+    ? zoneRows.map(z=>{
+        const w = Math.max(2, Math.round(z.avg / maxAvg * 100));
+        return `<div class="insight-row clickable" data-zone="${esc(z.id)}" title="Click to filter ${esc(z.zone)}">` +
+          `<div class="name">${esc(z.zone)}</div>` +
+          `<div class="val">${fmtC(z.avg)}/kill</div>` +
+          `<div class="sub">${z.count} mob${z.count===1?'':'s'} · best ${esc(z.best.mob.name)} (${fmtGold(z.best.gph)}/h)</div>` +
+          `<div class="insight-bar"><span style="width:${w}%"></span></div></div>`;
+      }).join('')
+    : '<div class="liq">No scored mobs in this view.</div>';
+
+  // biggest 7-day item movers (value-independent, current view)
+  const movers = items.filter(a => a.it && a.hs.chg7 != null)
+    .sort((a,b)=>Math.abs(b.hs.chg7) - Math.abs(a.hs.chg7))
+    .slice(0, 7);
+  const maxMove = movers.length ? Math.max(1, ...movers.map(a=>Math.abs(a.hs.chg7))) : 1;
+  document.getElementById('movers').innerHTML = movers.length
+    ? movers.map(a=>{
+        const w = Math.max(3, Math.round(Math.abs(a.hs.chg7) / maxMove * 100));
+        const color = QCOLOR[a.q] || 'inherit';
+        const icon = a.icon ? `<img src="${ICON_URL(a.icon)}" alt="" loading="lazy">` : '';
+        const hot = a.pressure != null && a.pressure >= 25;
+        return `<div class="insight-row" title="${esc(a.name)} · 7d ${fmtSignedPct(a.hs.chg7)} · 30d ${fmtSignedPct(a.hs.chg30)}` +
+          (a.pressure != null ? ` · supply ${a.pressure.toFixed(0)}% of daily sales` : '') + `">` +
+          `<div class="name">${icon}<a href="${ITEM_URL(a.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(a.name)}</a></div>` +
+          `<div class="val ${pctCls(a.hs.chg7)}">${fmtSignedPct(a.hs.chg7)}</div>` +
+          `<div class="sub">${fmtC(a.market)}${hot ? ' · ⚠ supply' : ''}${a.hs.chg30 != null ? ' · 30d ' + fmtSignedPct(a.hs.chg30) : ''}</div>` +
+          `<div class="insight-bar"><span style="width:${w}%;background:${a.hs.chg7 >= 0 ? 'var(--green)' : 'var(--red)'}"></span></div></div>`;
+      }).join('')
+    : '<div class="liq">No 7-day price history for items in this view.</div>';
+}
+
+function updatePriceAge(){
+  const el = document.getElementById('stAge');
+  if (!el) return;
+  const src = alliancePrices();
+  if (!src || !src.ts){ el.textContent = ''; return; }
+  const mins = Math.max(0, Math.round((Date.now() / 1000 - src.ts) / 60));
+  el.textContent = mins < 2 ? 'just now' : (mins < 120 ? `${mins}m ago` : `${Math.round(mins/60)}h ago`);
+}
+
+function render(){
+  _histCache = new Map();
+  const pm = priceMap();
+  state.prices = pm;
+  const allRows = rows();
+  const list = sortRows(allRows.filter(matches));
+  const items = itemRows(list);
+
+  // rank by loot/kill desc for the # column, then apply sort for display order
+  const byLoot = [...list].sort((a,b)=>b.calc.total-a.calc.total);
+  const rankOf = new Map(byLoot.map((r,i)=>[r,i+1]));
+  const scored = byLoot.filter(r=>!hasUnverified(r));
+  const maxTotal = Math.max(1, ...scored.map(r=>r.calc.total));
+
+  const tb = document.getElementById('tbody');
+  tb.innerHTML = list.map(r=>{
+    const d = density(r.mob.spawns);
+    const fav = state.favs.has(favKey(r));
+    const unv = hasUnverified(r);
+    const thin = thinParts(r);
+    const sup = supplyIssues(r);
+    const ts = topShare(r);
+    const tr = r.trend || {};
+    const liq = r.calc.parts.filter(p=>p.it).map(p=>`${p.it.qty}·${Math.round(p.it.sold_per_day??0)}/d`).slice(0,2).join(' · ') || '—';
+    const concHtml = ts && ts.count > 1 && ts.share >= 0.6
+      ? `<div class="liq">Top drop: ${esc(ts.part.name)} = ${Math.round(ts.share * 100)}% of item value</div>` : '';
+    const warn = r.calc.missing.length ? `<div class="warn">⚠ not listed on Alliance AH: ${esc(r.calc.missing.join(', '))}</div>` : '';
+    const unvHtml = unv ? `<div class="warn">⚠ drop rate unverified (Forever-only content)</div>` : '';
+    const thinHtml = thin.length ? `<div class="warn">⚠ thin/low-liq market: ` +
+      thin.map(p=>`${esc(p.name)} (${p.it.qty} listed, ${Math.round(p.it.sold_per_day??0)}/day)`).join('; ') + '</div>' : '';
+    const supHtml = sup.length ? `<div class="warn">⚠ supply pressure: ` +
+      sup.slice(0,2).map(s=>`${esc(s.part.name)} — ${fmtUnits(s.part.rate * (s.part.qty || 1) * r.kph)}/h ≈ ${s.pct.toFixed(0)}% of daily sales`).join('; ') + '</div>' : '';
+    const barW = Math.max(2, Math.round(r.calc.total / maxTotal * 100));
+    const lootCell = unv
+      ? '<span class="money big" title="cannot be computed — drop rate unknown">—</span>'
+      : `<span class="money big">${fmtC(r.calc.total)}</span>` +
+        `<div class="lootbar" title="${barW}% of the best loot/kill in this view"><span style="width:${barW}%"></span></div>`;
+    const trendCell = unv
+      ? '<td class="liq">—</td>'
+      : `<td><span class="money ${pctCls(tr.chg24)}">${fmtSignedPct(tr.chg24)}</span>` +
+        `<div class="liq">7d <span class="${pctCls(tr.chg7)}">${fmtSignedPct(tr.chg7)}</span></div></td>`;
+    return `<tr class="${fav?'fav':''}">
+      <td class="rank">${rankOf.get(r)}</td>
+      <td><div class="mob"><button class="star ${fav?'on':''}" data-fav="${esc(favKey(r))}" title="${fav?'Remove from starred':'Star this mob for your farming plan'}">${fav?'★':'☆'}</button>${mobLink(r.mob)}</div>
+          <div class="lvl">Lv ${esc(r.mob.lvl||'?')} · <span title="${esc(d.title)}">${r.mob.spawns==null?'spawns ?':r.mob.spawns+' spawns'} (${d.label})</span></div></td>
+      <td class="zone">${esc(r.farm.zone)}<div class="lvl">${esc(r.farm.continent)}</div></td>
+      <td class="drops">${dropChips(r.calc.parts)}${breakdown(r)}</td>
+      <td>${lootCell}</td>
+      <td><span class="money">${unv?'—':fmtGold(r.gph)+'/h'}</span><div class="liq">@ ${r.kph} kph${state.autoKph?' auto':''}</div></td>
+      ${trendCell}
+      <td class="liq">${liq}</td>
+      <td class="note">${esc(r.mob.note||r.farm.notes||'')}${concHtml}${warn}${unvHtml}${thinHtml}${supHtml}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+
+  renderInsights(list, scored, items);
+  renderItemPanel(list, items);
+
+  // stats
+  if (scored.length){
+    const top = scored[0];
+    const topG = [...scored].sort((a,b)=>b.gph-a.gph)[0];
+    document.getElementById('stTop').innerHTML = `<span class="mob">${mobLink(top.mob)}</span> <small>· ${esc(top.farm.zone)}</small>`;
+    document.getElementById('stGph').innerHTML = `${fmtGold(topG.gph)}/h <small>· ${esc(topG.mob.name)} @ ${topG.kph} kph</small>`;
+    const byZone = {};
+    for (const r of scored){ (byZone[r.farm.zone] ||= []).push(r.calc.total); }
+    const zBest = Object.entries(byZone)
+      .map(([z,v])=>[z, v.reduce((a,b)=>a+b,0)/v.length])
+      .sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById('stZone').innerHTML = `${esc(zBest[0])} <small>· avg ${fmtC(zBest[1])}/kill</small>`;
+  } else {
+    document.getElementById('stTop').textContent = '—';
+    document.getElementById('stGph').textContent = '—';
+    document.getElementById('stZone').textContent = '—';
+  }
+  {
+    let mS = 0, mW = 0;
+    for (const r of scored){
+      for (const p of r.calc.parts){
+        if (!p.it || p.unverified || !(p.contrib > 0)) continue;
+        const hs = histStats(p.id, p.it.mkt);
+        if (hs.chg7 != null){
+          const w = p.contrib * r.kph;
+          mS += w * hs.chg7; mW += w;
+        }
+      }
+    }
+    const mom = mW ? mS / mW : null;
+    document.getElementById('stMom').innerHTML = mom == null
+      ? '—'
+      : `<span class="${pctCls(mom)}">${fmtSignedPct(mom)}</span> <small>· value-weighted</small>`;
+  }
+  if (list.length){
+    const avg = scored.length ? scored.reduce((s,r)=>s+r.calc.total,0) / scored.length : null;
+    document.getElementById('stCount').innerHTML = `${list.length} <small>mob${list.length===1?'':'s'}${avg != null ? ' · avg ' + fmtC(avg) + '/kill' : ''}</small>`;
+  } else {
+    document.getElementById('stCount').textContent = '0';
+  }
+  const favRows = allRows.filter(r=>state.favs.has(favKey(r)) && !hasUnverified(r));
+  document.getElementById('stFav').innerHTML = favRows.length
+    ? `${favRows.length} ★ <small>· ${fmtGold(favRows.reduce((s,r)=>s+r.gph,0))}/h · avg ${fmtC(favRows.reduce((s,r)=>s+r.calc.total,0)/favRows.length)}/kill</small>`
+    : '<small>star mobs (☆) to build your plan</small>';
+
+  const src = alliancePrices();
+  const ts = src && src.ts ? new Date(src.ts*1000) : null;
+  document.getElementById('stTs').innerHTML = ts
+    ? `${ts.toISOString().replace('T',' ').slice(0,16)} UTC <small id="stAge"></small>`
+    : 'unknown';
+  updatePriceAge();
+  document.getElementById('asOf').textContent = ts ? `Alliance AH prices: Blizzard scan ${ts.toISOString().slice(0,16).replace('T',' ')} UTC` : '';
+
+  // sync control states
+  document.getElementById('show').value = state.show;
+  document.getElementById('itemSort').value = state.itemSort;
+  document.getElementById('autoKph').checked = state.autoKph;
+  document.getElementById('kph').disabled = state.autoKph;
+  document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('on', !state.autoKph && +b.dataset.kph === state.kph));
+
+  // sort arrows
+  document.querySelectorAll('#tbl thead th').forEach(th=>{
+    const a = th.querySelector('.arr'); if (a) a.remove();
+    if (th.dataset.k === state.sortK){
+      const s = document.createElement('span'); s.className='arr'; s.textContent = state.sortDir<0?' ▼':' ▲';
+      th.appendChild(s);
+    }
+  });
+}
+
+function setBadge(cls, text){
+  const b = document.getElementById('badge');
+  b.className = 'badge ' + cls; b.textContent = text;
+}
+
+let toastTimer = null;
+function toast(msg){
+  let el = document.getElementById('toast');
+  if (!el){ el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+function applyTheme(){
+  document.body.classList.toggle('light', state.theme === 'light');
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = state.theme === 'light' ? '🌙 Dark' : '☀ Light';
+}
+function toggleTheme(){
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  applyTheme(); saveState();
+}
+
+// ---------- export ----------
+function csvCell(v){
+  v = String(v ?? '');
+  return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+}
+function downloadCsv(lines, filename, label){
+  const csv = '\ufeff' + lines.map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  toast(label);
+}
+function exportCsv(){
+  state.prices = priceMap();
+  _histCache = new Map();
+  const list = sortRows(rows().filter(matches));
+  const byLoot = [...list].sort((a,b)=>b.calc.total-a.calc.total);
+  const rankOf = new Map(byLoot.map((r,i)=>[r,i+1]));
+  const headers = ['Rank','Mob','Wowhead','Zone','Continent','Level','Spawns','Density','Kills per hour',
+    'Loot per kill (copper)','Gold per hour','24h trend %','7d trend %','Top drop share %',
+    'Supply pressure warnings','Drops','Starred','Missing on Alliance AH','Notes'];
+  const lines = [headers];
+  for (const r of list){
+    const unv = hasUnverified(r);
+    const tr = r.trend || {};
+    const ts = topShare(r);
+    const sup = supplyIssues(r);
+    const drops = r.calc.parts.map(p=>{
+      const rate = p.rate == null ? '?' : (p.rate*100).toFixed(1) + '%';
+      const unit = p.unit != null ? fmtC(p.unit) : '—';
+      const contrib = p.contrib > 0 ? fmtC(p.contrib) : '—';
+      return `${p.name} ${rate} x${p.qty||1} @${unit} = ${contrib}`;
+    }).join('; ');
+    const supTxt = sup.map(s=>`${s.part.name} ${fmtUnits(s.part.rate * (s.part.qty || 1) * r.kph)}/h (~${s.pct.toFixed(0)}% of daily sales)`).join('; ');
+    lines.push([
+      rankOf.get(r), r.mob.name, r.mob.wowhead || '', r.farm.zone, r.farm.continent,
+      r.mob.lvl || '', r.mob.spawns ?? '', density(r.mob.spawns).label, r.kph,
+      unv ? '' : r.calc.total, unv ? '' : r.gph.toFixed(2),
+      tr.chg24 != null ? tr.chg24.toFixed(2) : '', tr.chg7 != null ? tr.chg7.toFixed(2) : '',
+      ts ? (ts.share * 100).toFixed(1) : '', supTxt,
+      drops, state.favs.has(favKey(r)) ? 'yes' : '', r.calc.missing.join('; '),
+      (r.mob.note || r.farm.notes || '').replace(/\s+/g,' ')
+    ]);
+  }
+  downloadCsv(lines, 'wow-forever-farms-' + new Date().toISOString().slice(0,10) + '.csv',
+    `Exported ${list.length} mob${list.length===1?'':'s'} to CSV`);
+}
+function exportItemsCsv(){
+  state.prices = priceMap();
+  _histCache = new Map();
+  const list = sortRows(rows().filter(matches));
+  const items = sortItems(itemRows(list));
+  const headers = ['Item','Item ID','Market (copper)','Unit after cut (copper)','24h %','7d %','30d %',
+    '30d low (copper)','30d high (copper)','30d volatility %','Listings','Sales/day','Days of stock',
+    'Units/hr in view','Supply pressure % of daily sales','Gold/hr in view','Top source mob','Top source zone',
+    'Priced source mobs','Drop rate known'];
+  const lines = [headers];
+  for (const a of items){
+    lines.push([
+      a.name, a.id, a.market ?? '', a.unit ?? '',
+      a.chg24 != null ? a.chg24.toFixed(2) : '',
+      a.hs.chg7 != null ? a.hs.chg7.toFixed(2) : '',
+      a.hs.chg30 != null ? a.hs.chg30.toFixed(2) : '',
+      a.hs.low30 ?? '', a.hs.high30 ?? '',
+      a.hs.vol30 != null ? a.hs.vol30.toFixed(2) : '',
+      a.qty ?? '', a.sold != null ? a.sold.toFixed(1) : '',
+      a.daysSupply != null ? a.daysSupply.toFixed(2) : '',
+      a.hasRate ? a.unitsHr.toFixed(2) : '',
+      a.pressure != null ? a.pressure.toFixed(2) : '',
+      a.gph.toFixed(2),
+      a.top ? a.top.row.mob.name : '', a.top ? a.top.row.farm.zone : '',
+      a.pricedSources, a.hasRate ? 'yes' : (a.pricedSources || a.it ? 'no' : 'n/a')
+    ]);
+  }
+  downloadCsv(lines, 'wow-forever-items-' + new Date().toISOString().slice(0,10) + '.csv',
+    `Exported ${items.length} item${items.length===1?'':'s'} to CSV`);
+}
+
+// ---------- live fetch ----------
+async function fetchFaction(fac){
+  const r = await fetch(`${API}/items?region=eu&set=D&faction=${fac}`, {accept:'application/json'});
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const j = await r.json();
+  const idx = {}; j.fields.forEach((f,i)=>idx[f]=i);
+  const items = {};
+  for (const row of j.rows){
+    if (row[idx.bkey] !== '' || row[idx.sfx] !== '') continue;
+    const id = row[idx.id];
+    if (SNAPSHOT.trackedIds.includes(id)){
+      items[String(id)] = {
+        name: row[idx.name], icon: row[idx.icon], q: row[idx.q],
+        minp: row[idx.minp], mkt: row[idx.mkt], med: row[idx.med],
+        qty: row[idx.qty], n: row[idx.n], chg24: row[idx.chg24],
+        sold_per_day: row[idx.sold_per_day], sale_rate: row[idx.sale_rate], avg_sale: row[idx.avg_sale]
+      };
+    }
+  }
+  return { house: j.house, ts: j.ts, scanned: j.scanned, items };
+}
+
+async function refreshLive(){
+  setBadge('live', 'fetching…');
+  try {
+    const res = await fetchFaction('alliance');
+    state.live = { alliance: res };
+    state.liveStatus = 'live';
+    const ts = res.ts || 0;
+    setBadge('live', 'LIVE · Alliance AH · scan ' + new Date(ts*1000).toISOString().slice(5,16).replace('T',' ') + ' UTC');
+    toast('Alliance AH prices updated');
+  } catch(e){
+    state.liveStatus = 'snapshot';
+    const snapTs = SNAPSHOT.prices.retrieved_utc;
+    setBadge('snap', 'SNAPSHOT ' + snapTs.slice(0,16).replace('T',' ') + ' UTC · live fetch failed (' + e.message + ')');
+    toast('Live fetch failed — using embedded snapshot');
+  }
+  render();
+}
+
+// ---------- zones ----------
+const zoneBox = document.getElementById('zoneChips');
+function setZone(id){
+  state.zone = id;
+  zoneBox.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.dataset.id === id));
+  saveState(); render();
+}
+function buildZoneChips(){
+  zoneBox.innerHTML = '';
+  const mk = (id,label)=>{
+    const c = document.createElement('span');
+    c.className = 'chip' + (id === state.zone ? ' on' : '');
+    c.textContent = label; c.dataset.id = id;
+    c.addEventListener('click', ()=>setZone(id));
+    zoneBox.appendChild(c);
+  };
+  mk('all','All zones');
+  for (const f of SNAPSHOT.farms) mk(f.id, f.zone.replace(' (dungeon, Azshara)',''));
+}
+
+// ---------- events ----------
+document.getElementById('kph').addEventListener('input', e=>{
+  state.kph = +e.target.value; state.autoKph = false;
+  document.getElementById('kphVal').textContent = state.kph;
+  saveState(); render();
+});
+document.querySelectorAll('.preset').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    state.kph = +b.dataset.kph; state.autoKph = false;
+    document.getElementById('kph').value = state.kph;
+    document.getElementById('kphVal').textContent = state.kph;
+    saveState(); render();
+  });
+});
+document.getElementById('autoKph').addEventListener('change', e=>{
+  state.autoKph = e.target.checked; saveState(); render();
+});
+document.getElementById('q').addEventListener('input', e=>{
+  state.q = e.target.value.trim(); saveState(); render();
+});
+document.getElementById('show').addEventListener('change', e=>{
+  state.show = e.target.value; saveState(); render();
+});
+document.getElementById('itemSort').addEventListener('change', e=>{
+  state.itemSort = e.target.value; saveState(); render();
+});
+document.getElementById('refresh').addEventListener('click', refreshLive);
+document.getElementById('export').addEventListener('click', exportCsv);
+document.getElementById('exportItems').addEventListener('click', exportItemsCsv);
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.getElementById('reset').addEventListener('click', ()=>{
+  state.q = ''; state.zone = 'all'; state.show = 'all'; state.autoKph = false;
+  document.getElementById('q').value = '';
+  zoneBox.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.dataset.id === 'all'));
+  saveState(); render();
+  toast('Filters reset');
+});
+document.querySelectorAll('#tbl thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const k = th.dataset.k;
+    if (!k || k==='rank' || k==='drops' || k==='note') return;
+    if (state.sortK === k) state.sortDir *= -1;
+    else { state.sortK = k; state.sortDir = (k==='zone'||k==='mob') ? 1 : -1; }
+    saveState(); render();
+  });
+});
+document.getElementById('tbody').addEventListener('click', e=>{
+  const btn = e.target.closest('.star');
+  if (!btn) return;
+  const k = btn.dataset.fav;
+  if (state.favs.has(k)) state.favs.delete(k); else state.favs.add(k);
+  saveState(); render();
+});
+document.getElementById('zoneRank').addEventListener('click', e=>{
+  const row = e.target.closest('.clickable');
+  if (!row || !row.dataset.zone) return;
+  setZone(row.dataset.zone);
+});
+document.addEventListener('keydown', e=>{
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag==='input' || tag==='select' || tag==='textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '/'){ e.preventDefault(); document.getElementById('q').focus(); }
+  else if (e.key === 'r' || e.key === 'R'){ refreshLive(); }
+  else if (e.key === 't' || e.key === 'T'){ toggleTheme(); }
+  else if (e.key === 's' || e.key === 'S'){
+    state.show = state.show === 'starred' ? 'all' : 'starred';
+    saveState(); render();
+    toast(state.show === 'starred' ? 'Showing starred mobs only' : 'Showing all mobs');
+  }
+});
+
+// ---------- init ----------
+loadState();
+document.getElementById('realmLabel').textContent = SNAPSHOT.meta.realm_label;
+if (SNAPSHOT.trackedIds.length === 0){
+  // fallback: derive tracked ids from farms
+  SNAPSHOT.trackedIds = [...new Set(SNAPSHOT.farms.flatMap(f=>f.mobs.flatMap(m=>m.drops.map(d=>d.id))))];
+}
+document.getElementById('kph').value = state.kph;
+document.getElementById('kphVal').textContent = state.kph;
+document.getElementById('q').value = state.q;
+document.getElementById('show').value = state.show;
+document.getElementById('autoKph').checked = state.autoKph;
+applyTheme();
+buildZoneChips();
+render();
+refreshLive();
+setInterval(updatePriceAge, 60000);
+</script>
+</body>
+</html>
