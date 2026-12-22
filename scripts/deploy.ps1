@@ -44,8 +44,12 @@ New-Item -ItemType Directory -Path (Join-Path $siteDir 'data') | Out-Null
 Copy-Item (Join-Path $root 'data\price_history.json') (Join-Path $siteDir 'data\price_history.json')
 
 Write-Host '== Ensuring Pages project exists ==' -ForegroundColor Cyan
+# Wrangler exits non-zero (writing to stderr) when the project already exists;
+# that is fine, so don't let ErrorActionPreference=Stop turn it into a failure.
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
 & node $wrangler pages project create $project --production-branch main 2>&1 | Out-Null
-# (errors are fine when the project already exists)
+$ErrorActionPreference = $prevEap
 
 Write-Host "== Deploying to Cloudflare Pages ($project) ==" -ForegroundColor Cyan
 $deployArgs = @($wrangler, 'pages', 'deploy', $siteDir, '--project-name', $project, '--branch', 'main')
