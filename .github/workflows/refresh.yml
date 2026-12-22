@@ -51,3 +51,14 @@ jobs:
             git commit -m "chore: refresh prices and rebuild dashboard"
             git push
           fi
+
+      - name: Deploy to Cloudflare Pages
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm ci
+          mkdir -p site
+          cp index.html dashboard.html WoW_Forever_Gold_Farms.xlsx site/
+          npx wrangler pages deploy site --project-name wow-forever-gold --branch main --commit-dirty=true

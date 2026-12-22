@@ -41,16 +41,30 @@ gathering-only and crafting routes are excluded by design — every entry is a m
   # → http://127.0.0.1:8765/dashboard.html
   ```
 
-### Hosting / GitHub Pages
+### Hosting
 
-Live site: **https://arthurvarakuta.github.io/wow-forever-gold-farms/**
+Live sites:
+- **Cloudflare Pages (primary):** https://wow-forever-gold.pages.dev
+- **GitHub Pages (mirror):** https://arthurvarakuta.github.io/wow-forever-gold-farms/
 
 The repo is set up for GitHub Pages from the default branch root. `scripts/build.py` writes the
 dashboard to both `dashboard.html` and `index.html`, so the site root works.
 
 The dashboard itself live-fetches current Alliance AH prices when opened, so the hosted page is
 current even between builds. The scheduled GitHub Action refreshes the embedded snapshot, price
-history, Excel workbook and tests every 6 hours (or run **Actions → Refresh prices and rebuild site** manually):
+history, Excel workbook, runs the tests and redeploys Cloudflare Pages every 6 hours
+(or run **Actions → Refresh prices and rebuild site** manually).
+
+Manual Cloudflare deploy (from your machine):
+
+```powershell
+.\scripts\deploy.ps1              # fetch + build + test + deploy
+.\scripts\deploy.ps1 -SkipFetch   # skip the price fetch
+```
+
+The action-based auto-deploy needs two repository secrets
+(`CLOUDFLARE_API_TOKEN` with *Account → Cloudflare Pages → Edit* permission, and
+`CLOUDFLARE_ACCOUNT_ID`); without them the deploy step is skipped gracefully.
 
 ```powershell
 .\update_all.ps1
