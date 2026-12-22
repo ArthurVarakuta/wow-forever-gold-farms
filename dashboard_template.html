@@ -137,6 +137,27 @@
          box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);
          transition:.2s;pointer-events:none;z-index:99}
   #toast.show{opacity:1;transform:none}
+  /* item farming guide modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;overflow:auto;
+           display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px}
+  .overlay[hidden]{display:none}
+  .guide{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:100%;
+         max-width:940px;padding:18px 20px;position:relative;box-shadow:0 14px 44px rgba(0,0,0,.5)}
+  .guide h2{margin:0 34px 4px 0;font-size:18px;display:flex;align-items:center}
+  .guide .close{position:absolute;top:12px;right:12px;padding:3px 10px;font-size:15px;line-height:1}
+  .guide .price-line{color:var(--muted);font-size:13px;margin:6px 0}
+  .guide .price-line b{color:var(--gold2)}
+  .guide .summary{background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+                  padding:10px 12px;margin:10px 0;font-size:13.5px}
+  .guide table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  .guide th{color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;
+            border-bottom:1px solid var(--line);white-space:nowrap}
+  .guide td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .guide tr.best td{background:rgba(240,178,50,.08)}
+  .guide .best-tag{color:var(--gold2);font-weight:700;font-size:10.5px;white-space:nowrap}
+  .guide .foot-note{color:var(--muted);font-size:11.5px;margin-top:8px}
+  .guide-btn{padding:2px 8px;font-size:11.5px;border-radius:6px;white-space:nowrap}
+  body.light .guide{box-shadow:0 14px 44px rgba(0,0,0,.18)}
   body.light{
     --bg:#f6f8fa; --panel:#ffffff; --panel2:#f0f3f7; --line:#d0d7de;
     --text:#1f2328; --muted:#59636e; --gold:#b8860b; --gold2:#9a6700;
@@ -276,7 +297,7 @@
         <option value="vol">30-day volatility</option>
         <option value="name">Item name</option>
       </select>
-      <span class="liq">Δ and sparklines: Alliance AH daily history. Supply/h compares your current kill pace with TSM average daily sales. ↔ Scroll sideways for Gold/h, top source mob and 14d trend.</span>
+      <span class="liq">Δ and sparklines: Alliance AH daily history. Supply/h compares your current kill pace with TSM average daily sales. ↔ Scroll sideways for Gold/h, top source mob and 14d trend. Click <b>🎯 guide</b> on any item to open its farming window.</span>
     </div>
     <div class="table-scroll">
       <table id="itemTbl">
@@ -303,7 +324,7 @@
       <li><b>7d trend</b> per mob is the value-weighted 7-day price change of its priced drops. <b>Top drop</b> warns when one item makes up ≥60% of item value. <b>Supply/h</b> compares the units you would farm per hour at the current kill pace with average daily sales: ≥25% of daily sales is flagged as supply pressure (thin market + high kill pace can crash a price).</li>
       <li><b>Item market analysis</b> aggregates every drop in the current view: liquidity, stock days, history, supply pressure, gold/hour contribution and top source mob. Use <b>Items CSV</b> to export it.</li>
       <li>Prices refresh live from the API when you open this page (Blizzard publishes each house about hourly). The embedded snapshot is a fallback for offline use; daily price history (<code>data/price_history.json</code>) is refreshed by <code>fetch_prices.py</code>.</li>
-      <li>Shortcuts: <kbd>/</kbd> search · <kbd>s</kbd> toggle starred-only · <kbd>r</kbd> refresh prices · <kbd>t</kbd> theme. Your slider, filters, sort, theme and stars persist locally.</li>
+      <li>Shortcuts: <kbd>/</kbd> search · <kbd>s</kbd> toggle starred-only · <kbd>r</kbd> refresh prices · <kbd>t</kbd> theme · <kbd>Esc</kbd> close the farming guide. Your slider, filters, sort, theme and stars persist locally.</li>
       <li>To update the embedded snapshot and the Excel file: run <code>update_all.ps1</code> in the project folder (or <code>python scripts/fetch_prices.py</code> + <code>python scripts/build.py</code>).</li>
     </ul>
     <div class="credit">
@@ -312,6 +333,13 @@
       WoW: Forever © Blizzard Entertainment. Fan tool, not affiliated with or endorsed by Blizzard.
     </div>
   </footer>
+</div>
+
+<div id="guideOverlay" class="overlay" hidden>
+  <div class="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <button class="close" id="guideClose" title="Close (Esc)" aria-label="Close farming guide">✕</button>
+    <div id="guideBody"></div>
+  </div>
 </div>
 
 <script>
@@ -632,7 +660,7 @@ function breakdown(r){
       ? (p.unverified ? '<span class="liq">—</span>' : '<span class="liq">no sales data</span>')
       : `<span class="money ${pct >= 25 ? 'warn' : ''}">${fmtUnits(unitsHr)}/h</span>` +
         `<div class="liq ${pct >= 25 ? 'warn' : ''}">${pct.toFixed(0)}% of daily sales</div>`;
-    return `<tr><td><a href="${ITEM_URL(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a>${spark ? `<span class="spk">${spark}</span>` : ''}</td>` +
+    return `<tr><td><a href="${ITEM_URL(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a> <button class="guide-btn" data-guide="${p.id}" title="Open the farming guide for this item">🎯 guide</button>${spark ? `<span class="spk">${spark}</span>` : ''}</td>` +
       `<td>${p.rate==null?'—':(p.rate*100).toFixed(1)+'%'}</td><td>${p.qty||1}</td>` +
       `<td class="money">${mkt}</td><td class="money">${unit}</td>` +
       `<td class="money ${pctCls(chg)}">${fmtSignedPct(chg)}</td>` +
@@ -748,9 +776,10 @@ function renderItemPanel(list, items){
     const gphCell = a.gph > 0
       ? `<td><span class="money">${fmtGold(a.gph)}/h</span><div class="liq">${a.pricedSources} priced mob${a.pricedSources===1?'':'s'}</div></td>`
       : '<td class="liq">—</td>';
+    const guideBtn = `<button class="guide-btn" data-guide="${a.id}" title="Open the farming guide — every mob that drops this item, ranked by drops/hour">🎯 guide</button>`;
     const srcCell = a.top
-      ? `<td><div class="mob">${mobLink(a.top.row.mob)}</div><div class="liq">${fmtGold(a.top.g)}/h · ${esc(a.top.row.farm.zone)}</div></td>`
-      : '<td class="liq">—</td>';
+      ? `<td><div class="mob">${mobLink(a.top.row.mob)} ${guideBtn}</div><div class="liq">${fmtGold(a.top.g)}/h · ${esc(a.top.row.farm.zone)}</div></td>`
+      : `<td class="liq">${guideBtn}</td>`;
     const spark = sparkline(a.hs.spark, 86, 22) || '<span class="liq">—</span>';
     const title = `${a.name} · Alliance AH only` +
       (a.hs.chg7 != null ? ` · 7d ${fmtSignedPct(a.hs.chg7)}` : '') +
@@ -758,6 +787,119 @@ function renderItemPanel(list, items){
       (a.pressure != null ? ` · 1h farming at current pace ≈ ${a.pressure.toFixed(0)}% of daily sales` : '');
     return `<tr title="${esc(title)}">${nameCell}${mktCell}${unitCell}${c24}${c7}${c30}${rangeCell}${volCell}${liqCell}${supplyCell}${gphCell}${srcCell}<td>${spark}</td></tr>`;
   }).join('');
+}
+
+// ---------- item farming guide (modal) ----------
+function farmingGuideRows(itemId){
+  const pm = priceMap();
+  const out = [];
+  for (const farm of SNAPSHOT.farms){
+    for (const mob of farm.mobs){
+      for (const d of mob.drops){
+        if (d.id !== itemId) continue;
+        const dn = density(mob.spawns);
+        const kph = state.autoKph ? dn.kph : state.kph;
+        const it = pm[String(d.id)] || null;
+        const unit = unitPrice(it);
+        const qty = d.qty || 1;
+        const perH = d.rate != null ? d.rate * qty * kph : null;
+        const gph = perH != null && unit != null ? perH * unit / 10000 : null;
+        const sold = it && it.sold_per_day != null ? it.sold_per_day : null;
+        const pressure = perH != null && sold > 0 ? perH / sold * 100 : null;
+        out.push({ farm, mob, d, dn, kph, it, unit, qty, perH, gph, pressure });
+      }
+    }
+  }
+  return out.sort((a, b) => (b.perH ?? -1) - (a.perH ?? -1));
+}
+
+function openFarmingGuide(itemId){
+  const pm = priceMap();
+  const it = pm[String(itemId)] || null;
+  const list = farmingGuideRows(itemId);
+  if (!list.length){
+    document.getElementById('guideBody').innerHTML =
+      `<h2 id="guideTitle">Farming guide</h2>` +
+      `<div class="liq">No mob in the current dataset drops item ${Number.isInteger(itemId) ? itemId : esc(itemId)}.</div>`;
+    document.getElementById('guideOverlay').hidden = false;
+    return;
+  }
+  const name = list[0].d.name;
+  const iconUrl = it && it.icon ? ICON_URL(it.icon) : '';
+  const icon = iconUrl
+    ? `<img src="${iconUrl}" alt="" style="width:26px;height:26px;border-radius:4px;vertical-align:-7px;margin-right:7px">`
+    : '';
+  const color = it && QCOLOR[it.q] ? QCOLOR[it.q] : 'inherit';
+  const unit = unitPrice(it);
+  const hs = histStats(itemId, it && it.mkt != null ? it.mkt : null);
+
+  let priceLine = '<div class="price-line">';
+  if (it){
+    priceLine += `Alliance AH market <b>${fmtC(it.mkt)}</b> · after 5% cut <b>${fmtC(unit)}</b>` +
+      (it.chg24 != null ? ` · 24h <span class="${pctCls(it.chg24)}">${fmtSignedPct(it.chg24)}</span>` : '') +
+      (hs.chg7 != null ? ` · 7d <span class="${pctCls(hs.chg7)}">${fmtSignedPct(hs.chg7)}</span>` : '') +
+      (it.sold_per_day != null ? ` · ~${Math.round(it.sold_per_day)} sold/day` : '');
+    if (it.qty != null && it.qty < 5) priceLine += ` · <span class="warn">thin market: only ${it.qty} listed</span>`;
+  } else {
+    priceLine += '<span class="warn">Not listed on the Alliance AH right now — yields below are rate-based estimates only.</span>';
+  }
+  priceLine += '</div>';
+
+  const zones = new Set(list.map(r => r.farm.zone));
+  const head = `<h2 id="guideTitle">${icon}<span style="color:${color}">${esc(name)}</span>&nbsp;— farming guide</h2>` +
+    `<div class="liq">${list.length} mob${list.length === 1 ? '' : 's'} drop this across ${zones.size} zone${zones.size === 1 ? '' : 's'} · ranked by expected drops/hour at your pace (${state.autoKph ? 'auto density kills/h' : state.kph + ' kills/h'})</div>` +
+    priceLine;
+
+  const best = list[0];
+  let summary = '';
+  if (best.perH != null){
+    const gphTxt = best.gph != null ? ` ≈ <b>${fmtGold(best.gph)}/h</b> item value` : '';
+    const press = best.pressure != null
+      ? ` That is ≈ ${best.pressure.toFixed(0)}% of the AH's average daily ${esc(name)} sales — at this pace you could pressure the price.`
+      : '';
+    summary = `<div class="summary">🎯 <b>Best spot:</b> ${mobLink(best.mob)} in ${esc(best.farm.zone)} — ` +
+      `~${fmtUnits(best.perH)} drops/h${gphTxt}.${press} Use ☆ to add any mob to your farming plan.</div>`;
+  } else {
+    summary = '<div class="summary">Drop rates are not published for these mobs — treat everything below as unverified.</div>';
+  }
+
+  const trs = list.map((r, i) => {
+    const key = r.farm.id + '|' + r.mob.name;
+    const isFav = state.favs.has(key);
+    const isBest = i === 0 && r.perH != null;
+    const rateCell = r.d.rate != null
+      ? (r.d.rate * 100).toFixed(1) + '%' + (r.qty > 1 ? ` <span class="liq">×${r.qty}</span>` : '')
+      : '<span class="liq">unverified</span>';
+    const perHCell = r.perH != null ? `<span class="money">${fmtUnits(r.perH)}/h</span>` : '<span class="liq">—</span>';
+    const gphCell = r.gph != null ? `<span class="money">${fmtGold(r.gph)}/h</span>` : '<span class="liq">—</span>';
+    const pressCell = r.pressure != null
+      ? `<span class="${r.pressure >= 25 ? 'warn' : 'liq'}">${r.pressure.toFixed(0)}%</span>`
+      : '<span class="liq">—</span>';
+    return `<tr class="${isBest ? 'best' : ''}">` +
+      `<td class="rank">${i + 1}${isBest ? ' <span class="best-tag">BEST</span>' : ''}</td>` +
+      `<td><button class="star ${isFav ? 'on' : ''}" data-guidefav="${esc(key)}" title="${isFav ? 'Remove from farming plan' : 'Add to farming plan'}">${isFav ? '★' : '☆'}</button> ${mobLink(r.mob)}</td>` +
+      `<td>${esc(r.farm.zone)}</td>` +
+      `<td class="liq">${esc(r.mob.lvl || '?')}</td>` +
+      `<td class="liq" title="${esc(r.dn.title)}">${r.dn.label}${r.mob.spawns != null ? ' · ' + r.mob.spawns : ''}</td>` +
+      `<td class="liq">${r.kph}</td>` +
+      `<td>${rateCell}</td>` +
+      `<td>${perHCell}</td><td>${gphCell}</td><td>${pressCell}</td></tr>`;
+  }).join('');
+
+  document.getElementById('guideBody').innerHTML = head + summary +
+    `<div class="table-scroll"><table><thead><tr>` +
+    `<th>#</th><th>Mob (link → Wowhead)</th><th>Zone</th><th>Lvl</th><th>Density</th><th>Kills/h</th>` +
+    `<th>Drop chance</th><th>Drops/h</th><th>Item gold/h</th><th>Supply %</th>` +
+    `</tr></thead><tbody>${trs}</tbody></table></div>` +
+    `<div class="foot-note">Drop chances: CMaNGOS ClassicDB estimates — Forever may have tuned drop tables, verify in game. ` +
+    `Prices: Alliance AH only, after the 5% AH cut. Supply % = your drops/hour vs the AH's average daily sales. ` +
+    `Kills/h follows your slider${state.autoKph ? ' (auto = density-based per mob)' : ''}.</div>`;
+  document.getElementById('guideOverlay').hidden = false;
+  document.getElementById('guideClose').focus();
+}
+
+function closeFarmingGuide(){
+  document.getElementById('guideOverlay').hidden = true;
 }
 
 function renderInsights(list, scored, items){
@@ -1191,11 +1333,31 @@ document.querySelectorAll('#tbl thead th').forEach(th=>{
   });
 });
 document.getElementById('tbody').addEventListener('click', e=>{
+  const g = e.target.closest('[data-guide]');
+  if (g){ openFarmingGuide(+g.dataset.guide); return; }
   const btn = e.target.closest('.star');
   if (!btn) return;
   const k = btn.dataset.fav;
   if (state.favs.has(k)) state.favs.delete(k); else state.favs.add(k);
   saveState(); render();
+});
+document.getElementById('itemTbody').addEventListener('click', e=>{
+  const g = e.target.closest('[data-guide]');
+  if (g) openFarmingGuide(+g.dataset.guide);
+});
+document.getElementById('guideClose').addEventListener('click', closeFarmingGuide);
+document.getElementById('guideOverlay').addEventListener('click', e=>{
+  if (e.target === e.currentTarget){ closeFarmingGuide(); return; }
+  const b = e.target.closest('[data-guidefav]');
+  if (!b) return;
+  const k = b.dataset.guidefav;
+  if (state.favs.has(k)) state.favs.delete(k); else state.favs.add(k);
+  saveState(); render();
+  const on = state.favs.has(k);
+  b.classList.toggle('on', on);
+  b.textContent = on ? '★' : '☆';
+  b.title = on ? 'Remove from farming plan' : 'Add to farming plan';
+  toast(on ? 'Added to your farming plan (press s to see it)' : 'Removed from your farming plan');
 });
 document.getElementById('zoneRank').addEventListener('click', e=>{
   const row = e.target.closest('.clickable');
@@ -1203,6 +1365,7 @@ document.getElementById('zoneRank').addEventListener('click', e=>{
   setZone(row.dataset.zone);
 });
 document.addEventListener('keydown', e=>{
+  if (e.key === 'Escape'){ closeFarmingGuide(); return; }
   const tag = (e.target.tagName || '').toLowerCase();
   if (tag==='input' || tag==='select' || tag==='textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === '/'){ e.preventDefault(); document.getElementById('q').focus(); }

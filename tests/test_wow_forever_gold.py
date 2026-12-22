@@ -480,5 +480,85 @@ console.log(JSON.stringify(cases.map(csvCell)));
         self.assertIn("price_history.json", wf)
 
 
+class FarmingGuideTests(unittest.TestCase):
+    """Per-item farming guide modal (🎯 guide): markup, wiring, and ranking logic."""
+
+    TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
+
+    def test_guide_ui_wired(self):
+        tpl = self.TEMPLATE
+        self.assertIn('id="guideOverlay"', tpl)
+        self.assertIn('id="guideBody"', tpl)
+        self.assertIn("function openFarmingGuide(itemId)", tpl)
+        self.assertIn("function farmingGuideRows(itemId)", tpl)
+        self.assertIn("function closeFarmingGuide()", tpl)
+        # trigger buttons in the item panel and the per-mob breakdown table
+        self.assertIn('data-guide="${a.id}"', tpl)
+        self.assertIn('data-guide="${p.id}"', tpl)
+        # star sync inside the guide reuses farming-plan favorites
+        self.assertIn("data-guidefav", tpl)
+        # Esc closes the guide; overlay click-away closes it
+        self.assertIn("e.key === 'Escape'", tpl)
+        self.assertIn("closeFarmingGuide()", tpl)
+        # built artifacts ship the feature too
+        dash = (ROOT / "dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("function openFarmingGuide(itemId)", dash)
+        self.assertIn('id="guideOverlay"', dash)
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("function openFarmingGuide(itemId)", index)
+
+    @unittest.skipUnless(shutil.which("node"), "node not available")
+    def test_farming_guide_rows_ranking(self):
+        m = re.search(r"function farmingGuideRows\(itemId\)\{.*?\n\}", self.TEMPLATE, re.S)
+        self.assertIsNotNone(m, "farmingGuideRows not found in template")
+        script = """
+const SNAPSHOT = {farms:[
+  {id:'z1', zone:'Zone One', mobs:[
+    {name:'Mob A', lvl:'55-56', spawns:40, coin:10, wowhead:'https://x/npc=1',
+     drops:[{id:14047, name:'Runecloth', rate:0.3, qty:2}]},
+    {name:'Mob B', lvl:'50-52', spawns:5, coin:0, wowhead:'',
+     drops:[{id:14047, name:'Runecloth', rate:0.2, qty:1}, {id:999, name:'Other', rate:0.5, qty:1}]}
+  ]},
+  {id:'z2', zone:'Zone Two', mobs:[
+    {name:'Mob C', lvl:'57-58', spawns:16, coin:0, wowhead:'',
+     drops:[{id:14047, name:'Runecloth', rate:0.35, qty:2}]}
+  ]}
+]};
+const state = {kph:250, autoKph:false};
+const PRICES = {items:{'14047':{mkt:1000, sold_per_day:200}}};
+function priceMap(){ return PRICES.items; }
+function density(spawns){
+  if (spawns == null) return {label:'?', cls:'unknown', title:'x', kph:200};
+  if (spawns >= 40) return {label:'dense', cls:'dense', title:'x', kph:380};
+  if (spawns >= 15) return {label:'medium', cls:'medium', title:'x', kph:250};
+  return {label:'sparse', cls:'sparse', title:'x', kph:150};
+}
+function unitPrice(it){
+  if (!it) return null;
+  let base = (it.mkt != null) ? it.mkt : (it.med != null ? it.med : it.avg_sale);
+  if (base == null) return null;
+  return Math.round(base * 0.95);
+}
+""" + m.group(0) + """
+const fixed = farmingGuideRows(14047).map(x => ({mob:x.mob.name, perH:x.perH, gph:x.gph, zone:x.farm.zone, pressure:x.pressure}));
+state.autoKph = true;
+const auto = farmingGuideRows(14047).map(x => ({mob:x.mob.name, kph:x.kph, perH:x.perH}));
+console.log(JSON.stringify({fixed, auto, missing:farmingGuideRows(555).length}));
+"""
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        r = json.loads(out.stdout)
+        # fixed 250 kph: C 0.35*2*250=175 > A 0.3*2*250=150 > B 0.2*1*250=50
+        self.assertEqual([x["mob"] for x in r["fixed"]], ["Mob C", "Mob A", "Mob B"])
+        self.assertAlmostEqual(r["fixed"][0]["perH"], 175)
+        self.assertAlmostEqual(r["fixed"][0]["gph"], 175 * 950 / 10000)
+        self.assertAlmostEqual(r["fixed"][0]["pressure"], 175 / 200 * 100)
+        self.assertEqual(r["fixed"][0]["zone"], "Zone Two")
+        self.assertEqual(r["missing"], 0)
+        # auto density kph: A dense(380) 0.3*2*380=228 > C medium(250) 175 > B sparse(150) 30
+        self.assertEqual([x["mob"] for x in r["auto"]], ["Mob A", "Mob C", "Mob B"])
+        self.assertEqual([x["kph"] for x in r["auto"]], [380, 250, 150])
+
+
 if __name__ == "__main__":
     unittest.main()
