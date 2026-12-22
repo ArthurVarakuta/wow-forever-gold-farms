@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-12-22T05:59:34Z",
+ "retrieved_utc": "2026-12-22T06:29:04Z",
  "region": "eu",
  "set": "D",
  "set_label": "Roleplay",
@@ -9,17 +9,17 @@
    "horde": 120,
    "neutral": 121
   },
-  "updated": 1797915600,
-  "scanned": 1797915750,
+  "updated": 1797919200,
+  "scanned": 1797919350,
   "listings": {
-   "alliance": 41047,
-   "horde": 25803,
-   "neutral": 1689
+   "alliance": 38191,
+   "horde": 24220,
+   "neutral": 1591
   },
   "n_items": {
-   "alliance": 5408,
-   "horde": 4209,
-   "neutral": 587
+   "alliance": 5328,
+   "horde": 4138,
+   "neutral": 566
   }
  },
  "credit": "Data by Umbral Market",
@@ -27,9 +27,9 @@
  "factions": {
   "alliance": {
    "house": 119,
-   "ts": 1797915600,
-   "scanned": 1797915743,
-   "rows_total": 7817,
+   "ts": 1797919200,
+   "scanned": 1797919343,
+   "rows_total": 7504,
    "items": {
     "3404": {
      "name": "Buzzard Wing",
@@ -37,13 +37,13 @@
      "q": 1,
      "minp": 370,
      "mkt": 370,
-     "med": 380,
-     "qty": 205,
-     "n": 58,
-     "chg24": 19.4,
-     "sold_per_day": 440.631,
-     "sale_rate": 0.849,
-     "avg_sale": 331
+     "med": 372,
+     "qty": 193,
+     "n": 55,
+     "chg24": 5.7,
+     "sold_per_day": 369.325,
+     "sale_rate": 0.85,
+     "avg_sale": 332
     },
     "4337": {
      "name": "Thick Spider's Silk",
@@ -52,11 +52,11 @@
      "minp": 750,
      "mkt": 750,
      "med": 750,
-     "qty": 300,
-     "n": 159,
-     "chg24": -1.3,
-     "sold_per_day": 786.803,
-     "sale_rate": 0.605,
+     "qty": 282,
+     "n": 151,
+     "chg24": -0.7,
+     "sold_per_day": 501.768,
+     "sale_rate": 0.606,
      "avg_sale": 747
     },
     "4791": {
@@ -66,10 +66,10 @@
      "minp": 133,
      "mkt": 133,
      "med": 133,
-     "qty": 178,
-     "n": 12,
+     "qty": 175,
+     "n": 11,
      "chg24": 0.0,
-     "sold_per_day": 443.3,
+     "sold_per_day": 421.575,
      "sale_rate": 0.55,
      "avg_sale": 131
     },
@@ -77,14 +77,14 @@
      "name": "Elemental Earth",
      "icon": "inv_ore_iron_01",
      "q": 1,
-     "minp": 3097,
-     "mkt": 4057,
-     "med": 5500,
-     "qty": 101,
-     "n": 54,
-     "chg24": 37.2,
-     "sold_per_day": 632.349,
-     "sale_rate": 0.703,
+     "minp": 4897,
+     "mkt": 4897,
+     "med": 4897,
+     "qty": 110,
+     "n": 44,
+     "chg24": 68.9,
+     "sold_per_day": 661.635,
+     "sale_rate": 0.702,
      "avg_sale": 5197
     },
     "7069": {
@@ -94,12 +94,12 @@
      "minp": 9500,
      "mkt": 9500,
      "med": 9500,
-     "qty": 17,
+     "qty": 12,
      "n": 5,
      "chg24": -3.1,
-     "sold_per_day": 123.872,
-     "sale_rate": 0.553,
-     "avg_sale": 7088
+     "sold_per_day": 147.63,
+     "sale_rate": 0.555,
+     "avg_sale": 7124
     },
     "7076": {
      "name": "Essence of Earth",
@@ -108,25 +108,25 @@
      "minp": 19987,
      "mkt": 19987,
      "med": 19999,
-     "qty": 117,
-     "n": 43,
+     "qty": 76,
+     "n": 39,
      "chg24": -39.4,
-     "sold_per_day": 214.724,
-     "sale_rate": 0.557,
-     "avg_sale": 23222
+     "sold_per_day": 214.698,
+     "sale_rate": 0.547,
+     "avg_sale": 16728
     },
     "7077": {
      "name": "Heart of Fire",
      "icon": "spell_fire_lavaspawn",
      "q": 1,
-     "minp": 9069,
-     "mkt": 9069,
+     "minp": 9065,
+     "mkt": 9067,
      "med": 9076,
-     "qty": 83,
-     "n": 50,
-     "chg24": 2.5,
-     "sold_per_day": 411.858,
-     "sale_rate": 0.789,
+     "qty": 86,
+     "n": 51,
+     "chg24": 14.2,
+     "sold_per_day": 470.028,
+     "sale_rate": 0.786,
      "avg_sale": 6984
     },
     "7078": {
@@ -135,27 +135,27 @@
      "q": 2,
      "minp": 5796,
      "mkt": 5796,
-     "med": 6999,
-     "qty": 223,
-     "n": 102,
-     "chg24": -25.4,
-     "sold_per_day": 313.499,
-     "sale_rate": 0.511,
-     "avg_sale": 7471
+     "med": 6950,
+     "qty": 197,
+     "n": 93,
+     "chg24": -23.7,
+     "sold_per_day": 230.265,
+     "sale_rate": 0.51,
+     "avg_sale": 6900
     },
     "7080": {
      "name": "Essence of Water",
      "icon": "spell_nature_acid_01",
      "q": 2,
-     "minp": 29000,
-     "mkt": 29738,
+     "minp": 28950,
+     "mkt": 29344,
      "med": 34431,
-     "qty": 278,
-     "n": 83,
-     "chg24": 21.4,
-     "sold_per_day": 479.88,
-     "sale_rate": 0.72,
-     "avg_sale": 39880
+     "qty": 247,
+     "n": 76,
+     "chg24": 18.9,
+     "sold_per_day": 337.064,
+     "sale_rate": 0.728,
+     "avg_sale": 39207
     },
     "7082": {
      "name": "Essence of Air",
@@ -164,12 +164,12 @@
      "minp": 9997,
      "mkt": 9997,
      "med": 10995,
-     "qty": 77,
-     "n": 26,
-     "chg24": 6.4,
-     "sold_per_day": 225.806,
-     "sale_rate": 0.417,
-     "avg_sale": 12302
+     "qty": 70,
+     "n": 23,
+     "chg24": 7.3,
+     "sold_per_day": 217.949,
+     "sale_rate": 0.407,
+     "avg_sale": 8241
     },
     "10285": {
      "name": "Shadow Silk",
@@ -178,11 +178,11 @@
      "minp": 1000,
      "mkt": 1000,
      "med": 1000,
-     "qty": 319,
-     "n": 141,
-     "chg24": -9.0,
-     "sold_per_day": 409.331,
-     "sale_rate": 0.598,
+     "qty": 309,
+     "n": 129,
+     "chg24": -7.2,
+     "sold_per_day": 493.2,
+     "sale_rate": 0.6,
      "avg_sale": 1000
     },
     "11737": {
@@ -195,9 +195,9 @@
      "qty": 9,
      "n": 9,
      "chg24": -0.0,
-     "sold_per_day": 13.898,
-     "sale_rate": 0.545,
-     "avg_sale": 339999
+     "sold_per_day": 17.376,
+     "sale_rate": 0.543,
+     "avg_sale": 349891
     },
     "12803": {
      "name": "Living Essence",
@@ -206,54 +206,54 @@
      "minp": 21497,
      "mkt": 21497,
      "med": 21499,
-     "qty": 49,
-     "n": 23,
-     "chg24": -19.3,
-     "sold_per_day": 204.96,
-     "sale_rate": 0.732,
-     "avg_sale": 38000
+     "qty": 53,
+     "n": 25,
+     "chg24": -17.1,
+     "sold_per_day": 192.879,
+     "sale_rate": 0.739,
+     "avg_sale": 42128
     },
     "12804": {
      "name": "Powerful Mojo",
      "icon": "spell_nature_astralrecalgroup",
      "q": 1,
-     "minp": 6082,
-     "mkt": 7202,
+     "minp": 5982,
+     "mkt": 7052,
      "med": 7482,
-     "qty": 67,
-     "n": 19,
-     "chg24": 108.9,
-     "sold_per_day": 161.634,
-     "sale_rate": 0.474,
-     "avg_sale": 6680
+     "qty": 68,
+     "n": 20,
+     "chg24": 107.4,
+     "sold_per_day": 91.968,
+     "sale_rate": 0.479,
+     "avg_sale": 7052
     },
     "12808": {
      "name": "Essence of Undeath",
      "icon": "spell_shadow_shadetruesight",
      "q": 2,
-     "minp": 3488,
-     "mkt": 3488,
-     "med": 3998,
-     "qty": 78,
-     "n": 58,
-     "chg24": 12.6,
-     "sold_per_day": 292.924,
-     "sale_rate": 0.536,
-     "avg_sale": 3592
+     "minp": 3453,
+     "mkt": 3481,
+     "med": 4000,
+     "qty": 68,
+     "n": 52,
+     "chg24": 28.3,
+     "sold_per_day": 203.401,
+     "sale_rate": 0.529,
+     "avg_sale": 4279
     },
     "12820": {
      "name": "Winterfall Firewater",
      "icon": "inv_potion_92",
      "q": 1,
-     "minp": 4900,
-     "mkt": 4916,
-     "med": 6000,
-     "qty": 199,
-     "n": 26,
-     "chg24": -29.1,
-     "sold_per_day": 662.142,
-     "sale_rate": 0.653,
-     "avg_sale": 8197
+     "minp": 4500,
+     "mkt": 4869,
+     "med": 5000,
+     "qty": 171,
+     "n": 23,
+     "chg24": -29.7,
+     "sold_per_day": 747.355,
+     "sale_rate": 0.655,
+     "avg_sale": 8470
     },
     "13444": {
      "name": "Major Mana Potion",
@@ -262,26 +262,26 @@
      "minp": 8450,
      "mkt": 8450,
      "med": 8500,
-     "qty": 236,
-     "n": 70,
-     "chg24": 8.6,
-     "sold_per_day": 1812.805,
-     "sale_rate": 0.767,
-     "avg_sale": 18912
+     "qty": 169,
+     "n": 56,
+     "chg24": 10.4,
+     "sold_per_day": 1201.97,
+     "sale_rate": 0.77,
+     "avg_sale": 15386
     },
     "13446": {
      "name": "Major Healing Potion",
      "icon": "inv_potion_54",
      "q": 1,
-     "minp": 3999,
-     "mkt": 3999,
-     "med": 4000,
-     "qty": 150,
+     "minp": 3500,
+     "mkt": 3849,
+     "med": 3999,
+     "qty": 136,
      "n": 30,
-     "chg24": 60.0,
-     "sold_per_day": 1303.764,
+     "chg24": 54.0,
+     "sold_per_day": 732.292,
      "sale_rate": 0.748,
-     "avg_sale": 3256
+     "avg_sale": 3219
     },
     "13476": {
      "name": "Recipe: Mighty Rage Potion",
@@ -292,24 +292,24 @@
      "med": 10000,
      "qty": 6,
      "n": 6,
-     "chg24": -42.9,
-     "sold_per_day": 12.292,
-     "sale_rate": 0.439,
-     "avg_sale": 15048
+     "chg24": -33.3,
+     "sold_per_day": 13.47,
+     "sale_rate": 0.449,
+     "avg_sale": 15000
     },
     "13491": {
      "name": "Recipe: Elixir of the Mongoose",
      "icon": "inv_scroll_06",
      "q": 2,
      "minp": 30000,
-     "mkt": 33600,
-     "med": 34900,
+     "mkt": 32400,
+     "med": 34899,
      "qty": 24,
      "n": 24,
-     "chg24": -59.3,
-     "sold_per_day": 16.288,
-     "sale_rate": 0.509,
-     "avg_sale": 5605
+     "chg24": -59.5,
+     "sold_per_day": 28.416,
+     "sale_rate": 0.512,
+     "avg_sale": 5500
     },
     "13496": {
      "name": "Recipe: Greater Nature Protection Potion",
@@ -318,68 +318,68 @@
      "minp": 459999,
      "mkt": 459999,
      "med": 459999,
-     "qty": 5,
-     "n": 5,
-     "chg24": -8.0,
-     "sold_per_day": 4.185,
-     "sale_rate": 0.279,
-     "avg_sale": 162212
+     "qty": 4,
+     "n": 4,
+     "chg24": 0.0,
+     "sold_per_day": 7.924,
+     "sale_rate": 0.283,
+     "avg_sale": 155050
     },
     "14047": {
      "name": "Runecloth",
      "icon": "inv_fabric_purplefire_01",
      "q": 1,
-     "minp": 506,
-     "mkt": 508,
+     "minp": 450,
+     "mkt": 470,
      "med": 529,
-     "qty": 3678,
-     "n": 75,
-     "chg24": 0.6,
-     "sold_per_day": 13255.35,
-     "sale_rate": 0.95,
+     "qty": 4284,
+     "n": 88,
+     "chg24": -7.3,
+     "sold_per_day": 9619.365,
+     "sale_rate": 0.951,
      "avg_sale": 475
     },
     "14227": {
      "name": "Ironweb Spider Silk",
      "icon": "spell_nature_web",
      "q": 1,
-     "minp": 10000,
-     "mkt": 12152,
-     "med": 12399,
-     "qty": 262,
-     "n": 63,
-     "chg24": 33.6,
-     "sold_per_day": 382.888,
+     "minp": 12200,
+     "mkt": 12251,
+     "med": 12300,
+     "qty": 237,
+     "n": 57,
+     "chg24": 34.7,
+     "sold_per_day": 525.844,
      "sale_rate": 0.836,
-     "avg_sale": 7010
+     "avg_sale": 7019
     },
     "14256": {
      "name": "Felcloth",
      "icon": "inv_fabric_felrag",
      "q": 1,
-     "minp": 6369,
-     "mkt": 6563,
+     "minp": 6499,
+     "mkt": 6499,
      "med": 6598,
-     "qty": 135,
-     "n": 24,
-     "chg24": -10.1,
-     "sold_per_day": 392.352,
-     "sale_rate": 0.732,
-     "avg_sale": 6097
+     "qty": 125,
+     "n": 21,
+     "chg24": -11.0,
+     "sold_per_day": 329.566,
+     "sale_rate": 0.734,
+     "avg_sale": 6090
     },
     "15420": {
      "name": "Ironfeather",
      "icon": "inv_feather_05",
      "q": 1,
-     "minp": 258,
-     "mkt": 259,
-     "med": 270,
-     "qty": 1092,
-     "n": 76,
-     "chg24": -65.2,
-     "sold_per_day": 1640.52,
-     "sale_rate": 0.651,
-     "avg_sale": 182
+     "minp": 245,
+     "mkt": 255,
+     "med": 266,
+     "qty": 860,
+     "n": 59,
+     "chg24": -55.0,
+     "sold_per_day": 1139.044,
+     "sale_rate": 0.647,
+     "avg_sale": 181
     },
     "15747": {
      "name": "Pattern: Frostsaber Leggings",
@@ -391,9 +391,9 @@
      "qty": 4,
      "n": 4,
      "chg24": 0.0,
-     "sold_per_day": 9.12,
+     "sold_per_day": 5.664,
      "sale_rate": 0.192,
-     "avg_sale": 4990
+     "avg_sale": 4989
     },
     "15761": {
      "name": "Pattern: Frostsaber Gloves",
@@ -404,10 +404,10 @@
      "med": 20000,
      "qty": 3,
      "n": 3,
-     "chg24": 212.5,
-     "sold_per_day": 8.67,
+     "chg24": null,
+     "sold_per_day": 7.905,
      "sale_rate": 0.255,
-     "avg_sale": 6246
+     "avg_sale": 6247
     },
     "20424": {
      "name": "Sandworm Meat",
@@ -416,12 +416,12 @@
      "minp": 2199,
      "mkt": 2199,
      "med": 2200,
-     "qty": 40,
-     "n": 9,
-     "chg24": 2.9,
-     "sold_per_day": 444.989,
-     "sale_rate": 0.589,
-     "avg_sale": 1842
+     "qty": 41,
+     "n": 10,
+     "chg24": 46.1,
+     "sold_per_day": 147.159,
+     "sale_rate": 0.591,
+     "avg_sale": 1939
     },
     "273050": {
      "name": "Blackmaw Pouch",
@@ -430,20 +430,20 @@
      "minp": 7500,
      "mkt": 7500,
      "med": 7500,
-     "qty": 45,
-     "n": 8,
-     "chg24": 7.1,
-     "sold_per_day": 263.024,
-     "sale_rate": 0.544,
+     "qty": 53,
+     "n": 10,
+     "chg24": 15.4,
+     "sold_per_day": 274.044,
+     "sale_rate": 0.557,
      "avg_sale": 4275
     }
    }
   },
   "horde": {
    "house": 120,
-   "ts": 1797915600,
-   "scanned": 1797915743,
-   "rows_total": 5418,
+   "ts": 1797919200,
+   "scanned": 1797919343,
+   "rows_total": 5214,
    "items": {
     "3404": {
      "name": "Buzzard Wing",
@@ -452,12 +452,12 @@
      "minp": 300,
      "mkt": 300,
      "med": 300,
-     "qty": 48,
-     "n": 11,
+     "qty": 67,
+     "n": 13,
      "chg24": 0.7,
-     "sold_per_day": 440.631,
-     "sale_rate": 0.849,
-     "avg_sale": 331
+     "sold_per_day": 369.325,
+     "sale_rate": 0.85,
+     "avg_sale": 332
     },
     "4337": {
      "name": "Thick Spider's Silk",
@@ -466,11 +466,11 @@
      "minp": 750,
      "mkt": 750,
      "med": 750,
-     "qty": 144,
+     "qty": 143,
      "n": 59,
-     "chg24": -0.9,
-     "sold_per_day": 786.803,
-     "sale_rate": 0.605,
+     "chg24": -0.3,
+     "sold_per_day": 501.768,
+     "sale_rate": 0.606,
      "avg_sale": 747
     },
     "4791": {
@@ -479,11 +479,11 @@
      "q": 1,
      "minp": 181,
      "mkt": 181,
-     "med": 185,
-     "qty": 107,
-     "n": 9,
+     "med": 182,
+     "qty": 58,
+     "n": 6,
      "chg24": -4.2,
-     "sold_per_day": 443.3,
+     "sold_per_day": 421.575,
      "sale_rate": 0.55,
      "avg_sale": 131
     },
@@ -491,14 +491,14 @@
      "name": "Elemental Earth",
      "icon": "inv_ore_iron_01",
      "q": 1,
-     "minp": 4800,
-     "mkt": 4800,
-     "med": 4800,
-     "qty": 28,
-     "n": 15,
-     "chg24": -49.5,
-     "sold_per_day": 632.349,
-     "sale_rate": 0.703,
+     "minp": 5000,
+     "mkt": 5000,
+     "med": 5000,
+     "qty": 8,
+     "n": 7,
+     "chg24": -8.4,
+     "sold_per_day": 661.635,
+     "sale_rate": 0.702,
      "avg_sale": 5197
     },
     "7069": {
@@ -508,12 +508,12 @@
      "minp": 6399,
      "mkt": 6399,
      "med": 7000,
-     "qty": 20,
-     "n": 13,
-     "chg24": -24.7,
-     "sold_per_day": 123.872,
-     "sale_rate": 0.553,
-     "avg_sale": 7088
+     "qty": 19,
+     "n": 12,
+     "chg24": -23.7,
+     "sold_per_day": 147.63,
+     "sale_rate": 0.555,
+     "avg_sale": 7124
     },
     "7076": {
      "name": "Essence of Earth",
@@ -524,52 +524,52 @@
      "med": 17400,
      "qty": 43,
      "n": 18,
-     "chg24": -12.1,
-     "sold_per_day": 214.724,
-     "sale_rate": 0.557,
-     "avg_sale": 23222
+     "chg24": -11.6,
+     "sold_per_day": 214.698,
+     "sale_rate": 0.547,
+     "avg_sale": 16728
     },
     "7077": {
      "name": "Heart of Fire",
      "icon": "spell_fire_lavaspawn",
      "q": 1,
      "minp": 9800,
-     "mkt": 9833,
+     "mkt": 9800,
      "med": 9900,
-     "qty": 17,
-     "n": 15,
-     "chg24": 15.2,
-     "sold_per_day": 411.858,
-     "sale_rate": 0.789,
+     "qty": 19,
+     "n": 16,
+     "chg24": 24.1,
+     "sold_per_day": 470.028,
+     "sale_rate": 0.786,
      "avg_sale": 6984
     },
     "7078": {
      "name": "Essence of Fire",
      "icon": "spell_fire_volcano",
      "q": 2,
-     "minp": 2968,
-     "mkt": 2968,
+     "minp": 2969,
+     "mkt": 2969,
      "med": 4424,
-     "qty": 138,
-     "n": 51,
-     "chg24": -36.9,
-     "sold_per_day": 313.499,
-     "sale_rate": 0.511,
-     "avg_sale": 7471
+     "qty": 137,
+     "n": 49,
+     "chg24": -36.8,
+     "sold_per_day": 230.265,
+     "sale_rate": 0.51,
+     "avg_sale": 6900
     },
     "7080": {
      "name": "Essence of Water",
      "icon": "spell_nature_acid_01",
      "q": 2,
      "minp": 31449,
-     "mkt": 31452,
+     "mkt": 31449,
      "med": 31999,
-     "qty": 192,
-     "n": 60,
+     "qty": 186,
+     "n": 58,
      "chg24": -14.5,
-     "sold_per_day": 479.88,
-     "sale_rate": 0.72,
-     "avg_sale": 39880
+     "sold_per_day": 337.064,
+     "sale_rate": 0.728,
+     "avg_sale": 39207
     },
     "7082": {
      "name": "Essence of Air",
@@ -578,12 +578,12 @@
      "minp": 7402,
      "mkt": 7402,
      "med": 7402,
-     "qty": 63,
-     "n": 20,
+     "qty": 65,
+     "n": 21,
      "chg24": -75.3,
-     "sold_per_day": 225.806,
-     "sale_rate": 0.417,
-     "avg_sale": 12302
+     "sold_per_day": 217.949,
+     "sale_rate": 0.407,
+     "avg_sale": 8241
     },
     "10285": {
      "name": "Shadow Silk",
@@ -592,11 +592,11 @@
      "minp": 1000,
      "mkt": 1000,
      "med": 1010,
-     "qty": 126,
-     "n": 51,
-     "chg24": -1.9,
-     "sold_per_day": 409.331,
-     "sale_rate": 0.598,
+     "qty": 127,
+     "n": 52,
+     "chg24": -0.5,
+     "sold_per_day": 493.2,
+     "sale_rate": 0.6,
      "avg_sale": 1000
     },
     "11737": {
@@ -609,23 +609,23 @@
      "qty": 5,
      "n": 5,
      "chg24": -38.5,
-     "sold_per_day": 13.898,
-     "sale_rate": 0.545,
-     "avg_sale": 339999
+     "sold_per_day": 17.376,
+     "sale_rate": 0.543,
+     "avg_sale": 349891
     },
     "12803": {
      "name": "Living Essence",
      "icon": "spell_nature_abolishmagic",
      "q": 2,
      "minp": 32588,
-     "mkt": 32592,
+     "mkt": 32591,
      "med": 59925,
-     "qty": 73,
-     "n": 52,
-     "chg24": 46.7,
-     "sold_per_day": 204.96,
-     "sale_rate": 0.732,
-     "avg_sale": 38000
+     "qty": 72,
+     "n": 50,
+     "chg24": 63.0,
+     "sold_per_day": 192.879,
+     "sale_rate": 0.739,
+     "avg_sale": 42128
     },
     "12804": {
      "name": "Powerful Mojo",
@@ -634,12 +634,12 @@
      "minp": 4900,
      "mkt": 4900,
      "med": 4999,
-     "qty": 18,
-     "n": 15,
-     "chg24": -30.0,
-     "sold_per_day": 161.634,
-     "sale_rate": 0.474,
-     "avg_sale": 6680
+     "qty": 16,
+     "n": 13,
+     "chg24": -18.3,
+     "sold_per_day": 91.968,
+     "sale_rate": 0.479,
+     "avg_sale": 7052
     },
     "12808": {
      "name": "Essence of Undeath",
@@ -648,12 +648,12 @@
      "minp": 4357,
      "mkt": 4357,
      "med": 4357,
-     "qty": 51,
-     "n": 40,
-     "chg24": -33.0,
-     "sold_per_day": 292.924,
-     "sale_rate": 0.536,
-     "avg_sale": 3592
+     "qty": 55,
+     "n": 41,
+     "chg24": -32.9,
+     "sold_per_day": 203.401,
+     "sale_rate": 0.529,
+     "avg_sale": 4279
     },
     "12820": {
      "name": "Winterfall Firewater",
@@ -662,12 +662,12 @@
      "minp": 3530,
      "mkt": 3530,
      "med": 3534,
-     "qty": 112,
+     "qty": 116,
      "n": 19,
-     "chg24": -28.0,
-     "sold_per_day": 662.142,
-     "sale_rate": 0.653,
-     "avg_sale": 8197
+     "chg24": -12.5,
+     "sold_per_day": 747.355,
+     "sale_rate": 0.655,
+     "avg_sale": 8470
     },
     "13444": {
      "name": "Major Mana Potion",
@@ -679,9 +679,9 @@
      "qty": 264,
      "n": 52,
      "chg24": 40.0,
-     "sold_per_day": 1812.805,
-     "sale_rate": 0.767,
-     "avg_sale": 18912
+     "sold_per_day": 1201.97,
+     "sale_rate": 0.77,
+     "avg_sale": 15386
     },
     "13446": {
      "name": "Major Healing Potion",
@@ -690,12 +690,12 @@
      "minp": 2999,
      "mkt": 2999,
      "med": 3500,
-     "qty": 87,
+     "qty": 79,
      "n": 12,
      "chg24": 0.0,
-     "sold_per_day": 1303.764,
+     "sold_per_day": 732.292,
      "sale_rate": 0.748,
-     "avg_sale": 3256
+     "avg_sale": 3219
     },
     "13476": {
      "name": "Recipe: Mighty Rage Potion",
@@ -707,9 +707,9 @@
      "qty": 1,
      "n": 1,
      "chg24": null,
-     "sold_per_day": 12.292,
-     "sale_rate": 0.439,
-     "avg_sale": 15048
+     "sold_per_day": 13.47,
+     "sale_rate": 0.449,
+     "avg_sale": 15000
     },
     "13491": {
      "name": "Recipe: Elixir of the Mongoose",
@@ -718,25 +718,25 @@
      "minp": 9901,
      "mkt": 9901,
      "med": 11001,
-     "qty": 10,
-     "n": 10,
+     "qty": 9,
+     "n": 9,
      "chg24": -10.8,
-     "sold_per_day": 16.288,
-     "sale_rate": 0.509,
-     "avg_sale": 5605
+     "sold_per_day": 28.416,
+     "sale_rate": 0.512,
+     "avg_sale": 5500
     },
     "14047": {
      "name": "Runecloth",
      "icon": "inv_fabric_purplefire_01",
      "q": 1,
-     "minp": 449,
-     "mkt": 547,
+     "minp": 612,
+     "mkt": 612,
      "med": 613,
-     "qty": 1364,
-     "n": 34,
-     "chg24": 9.6,
-     "sold_per_day": 13255.35,
-     "sale_rate": 0.95,
+     "qty": 1492,
+     "n": 36,
+     "chg24": 22.9,
+     "sold_per_day": 9619.365,
+     "sale_rate": 0.951,
      "avg_sale": 475
     },
     "14227": {
@@ -746,12 +746,12 @@
      "minp": 6998,
      "mkt": 6998,
      "med": 6998,
-     "qty": 20,
-     "n": 5,
-     "chg24": -5.7,
-     "sold_per_day": 382.888,
+     "qty": 18,
+     "n": 4,
+     "chg24": -2.4,
+     "sold_per_day": 525.844,
      "sale_rate": 0.836,
-     "avg_sale": 7010
+     "avg_sale": 7019
     },
     "14256": {
      "name": "Felcloth",
@@ -760,12 +760,12 @@
      "minp": 9552,
      "mkt": 9552,
      "med": 10152,
-     "qty": 149,
-     "n": 53,
+     "qty": 140,
+     "n": 51,
      "chg24": -13.9,
-     "sold_per_day": 392.352,
-     "sale_rate": 0.732,
-     "avg_sale": 6097
+     "sold_per_day": 329.566,
+     "sale_rate": 0.734,
+     "avg_sale": 6090
     },
     "14490": {
      "name": "Pattern: Cindercloth Pants",
@@ -776,10 +776,10 @@
      "med": 50000,
      "qty": 2,
      "n": 2,
-     "chg24": null,
-     "sold_per_day": 0.758,
-     "sale_rate": 0.303,
-     "avg_sale": 23205
+     "chg24": -13.2,
+     "sold_per_day": 1.232,
+     "sale_rate": 0.308,
+     "avg_sale": 23749
     },
     "15420": {
      "name": "Ironfeather",
@@ -787,27 +787,27 @@
      "q": 1,
      "minp": 500,
      "mkt": 500,
-     "med": 567,
-     "qty": 943,
-     "n": 51,
-     "chg24": 176.2,
-     "sold_per_day": 1640.52,
-     "sale_rate": 0.651,
-     "avg_sale": 182
+     "med": 566,
+     "qty": 951,
+     "n": 52,
+     "chg24": 174.7,
+     "sold_per_day": 1139.044,
+     "sale_rate": 0.647,
+     "avg_sale": 181
     },
     "15747": {
      "name": "Pattern: Frostsaber Leggings",
      "icon": "inv_scroll_06",
      "q": 2,
-     "minp": 5000,
-     "mkt": 5000,
+     "minp": 4999,
+     "mkt": 4999,
      "med": 5000,
      "qty": 8,
      "n": 8,
      "chg24": -17.9,
-     "sold_per_day": 9.12,
+     "sold_per_day": 5.664,
      "sale_rate": 0.192,
-     "avg_sale": 4990
+     "avg_sale": 4989
     },
     "15761": {
      "name": "Pattern: Frostsaber Gloves",
@@ -816,26 +816,26 @@
      "minp": 9399,
      "mkt": 9399,
      "med": 9399,
-     "qty": 3,
-     "n": 3,
+     "qty": 2,
+     "n": 2,
      "chg24": 25.3,
-     "sold_per_day": 8.67,
+     "sold_per_day": 7.905,
      "sale_rate": 0.255,
-     "avg_sale": 6246
+     "avg_sale": 6247
     },
     "20424": {
      "name": "Sandworm Meat",
      "icon": "inv_misc_food_51",
      "q": 1,
      "minp": 1400,
-     "mkt": 1457,
+     "mkt": 1455,
      "med": 1723,
-     "qty": 140,
-     "n": 21,
-     "chg24": 0.8,
-     "sold_per_day": 444.989,
-     "sale_rate": 0.589,
-     "avg_sale": 1842
+     "qty": 135,
+     "n": 20,
+     "chg24": 3.0,
+     "sold_per_day": 147.159,
+     "sale_rate": 0.591,
+     "avg_sale": 1939
     },
     "273050": {
      "name": "Blackmaw Pouch",
@@ -844,20 +844,20 @@
      "minp": 4999,
      "mkt": 4999,
      "med": 4999,
-     "qty": 1,
-     "n": 1,
+     "qty": 3,
+     "n": 2,
      "chg24": -49.5,
-     "sold_per_day": 263.024,
-     "sale_rate": 0.544,
+     "sold_per_day": 274.044,
+     "sale_rate": 0.557,
      "avg_sale": 4275
     }
    }
   },
   "neutral": {
    "house": 121,
-   "ts": 1797915600,
-   "scanned": 1797915742,
-   "rows_total": 589,
+   "ts": 1797919200,
+   "scanned": 1797919342,
+   "rows_total": 568,
    "items": {
     "4337": {
      "name": "Thick Spider's Silk",
@@ -866,11 +866,11 @@
      "minp": 1200,
      "mkt": 1200,
      "med": 1200,
-     "qty": 5,
-     "n": 4,
+     "qty": 3,
+     "n": 3,
      "chg24": 0.0,
-     "sold_per_day": 786.803,
-     "sale_rate": 0.605,
+     "sold_per_day": 501.768,
+     "sale_rate": 0.606,
      "avg_sale": 747
     },
     "7067": {
@@ -883,8 +883,8 @@
      "qty": 1,
      "n": 1,
      "chg24": -1.4,
-     "sold_per_day": 632.349,
-     "sale_rate": 0.703,
+     "sold_per_day": 661.635,
+     "sale_rate": 0.702,
      "avg_sale": 5197
     },
     "7069": {
@@ -897,9 +897,9 @@
      "qty": 1,
      "n": 1,
      "chg24": -30.0,
-     "sold_per_day": 123.872,
-     "sale_rate": 0.553,
-     "avg_sale": 7088
+     "sold_per_day": 147.63,
+     "sale_rate": 0.555,
+     "avg_sale": 7124
     },
     "7078": {
      "name": "Essence of Fire",
@@ -911,9 +911,9 @@
      "qty": 64,
      "n": 4,
      "chg24": -84.6,
-     "sold_per_day": 313.499,
-     "sale_rate": 0.511,
-     "avg_sale": 7471
+     "sold_per_day": 230.265,
+     "sale_rate": 0.51,
+     "avg_sale": 6900
     },
     "7082": {
      "name": "Essence of Air",
@@ -925,9 +925,9 @@
      "qty": 3,
      "n": 2,
      "chg24": null,
-     "sold_per_day": 225.806,
-     "sale_rate": 0.417,
-     "avg_sale": 12302
+     "sold_per_day": 217.949,
+     "sale_rate": 0.407,
+     "avg_sale": 8241
     },
     "10285": {
      "name": "Shadow Silk",
@@ -939,8 +939,8 @@
      "qty": 13,
      "n": 4,
      "chg24": 0.0,
-     "sold_per_day": 409.331,
-     "sale_rate": 0.598,
+     "sold_per_day": 493.2,
+     "sale_rate": 0.6,
      "avg_sale": 1000
     },
     "12803": {
@@ -953,23 +953,9 @@
      "qty": 4,
      "n": 3,
      "chg24": -22.2,
-     "sold_per_day": 204.96,
-     "sale_rate": 0.732,
-     "avg_sale": 38000
-    },
-    "12808": {
-     "name": "Essence of Undeath",
-     "icon": "spell_shadow_shadetruesight",
-     "q": 2,
-     "minp": 9500,
-     "mkt": 9500,
-     "med": 9500,
-     "qty": 1,
-     "n": 1,
-     "chg24": null,
-     "sold_per_day": 292.924,
-     "sale_rate": 0.536,
-     "avg_sale": 3592
+     "sold_per_day": 192.879,
+     "sale_rate": 0.739,
+     "avg_sale": 42128
     },
     "13444": {
      "name": "Major Mana Potion",
@@ -981,9 +967,9 @@
      "qty": 5,
      "n": 1,
      "chg24": null,
-     "sold_per_day": 1812.805,
-     "sale_rate": 0.767,
-     "avg_sale": 18912
+     "sold_per_day": 1201.97,
+     "sale_rate": 0.77,
+     "avg_sale": 15386
     },
     "13446": {
      "name": "Major Healing Potion",
@@ -995,9 +981,9 @@
      "qty": 7,
      "n": 1,
      "chg24": null,
-     "sold_per_day": 1303.764,
+     "sold_per_day": 732.292,
      "sale_rate": 0.748,
-     "avg_sale": 3256
+     "avg_sale": 3219
     },
     "14047": {
      "name": "Runecloth",
@@ -1006,11 +992,11 @@
      "minp": 639,
      "mkt": 639,
      "med": 639,
-     "qty": 253,
-     "n": 14,
+     "qty": 213,
+     "n": 12,
      "chg24": 0.0,
-     "sold_per_day": 13255.35,
-     "sale_rate": 0.95,
+     "sold_per_day": 9619.365,
+     "sale_rate": 0.951,
      "avg_sale": 475
     },
     "14256": {
@@ -1023,9 +1009,9 @@
      "qty": 48,
      "n": 3,
      "chg24": null,
-     "sold_per_day": 392.352,
-     "sale_rate": 0.732,
-     "avg_sale": 6097
+     "sold_per_day": 329.566,
+     "sale_rate": 0.734,
+     "avg_sale": 6090
     },
     "15420": {
      "name": "Ironfeather",
@@ -1037,9 +1023,9 @@
      "qty": 91,
      "n": 5,
      "chg24": -10.0,
-     "sold_per_day": 1640.52,
-     "sale_rate": 0.651,
-     "avg_sale": 182
+     "sold_per_day": 1139.044,
+     "sale_rate": 0.647,
+     "avg_sale": 181
     },
     "15747": {
      "name": "Pattern: Frostsaber Leggings",
@@ -1051,9 +1037,9 @@
      "qty": 3,
      "n": 3,
      "chg24": null,
-     "sold_per_day": 9.12,
+     "sold_per_day": 5.664,
      "sale_rate": 0.192,
-     "avg_sale": 4990
+     "avg_sale": 4989
     },
     "15761": {
      "name": "Pattern: Frostsaber Gloves",
@@ -1065,9 +1051,9 @@
      "qty": 1,
      "n": 1,
      "chg24": null,
-     "sold_per_day": 8.67,
+     "sold_per_day": 7.905,
      "sale_rate": 0.255,
-     "avg_sale": 6246
+     "avg_sale": 6247
     }
    }
   }
