@@ -39,6 +39,9 @@ New-Item -ItemType Directory -Path $siteDir | Out-Null
 Copy-Item (Join-Path $root 'index.html')                  $siteDir
 Copy-Item (Join-Path $root 'dashboard.html')              $siteDir
 Copy-Item (Join-Path $root 'WoW_Forever_Gold_Farms.xlsx') $siteDir
+Copy-Item (Join-Path $root '_headers')                    $siteDir
+New-Item -ItemType Directory -Path (Join-Path $siteDir 'data') | Out-Null
+Copy-Item (Join-Path $root 'data\price_history.json') (Join-Path $siteDir 'data\price_history.json')
 
 Write-Host '== Ensuring Pages project exists ==' -ForegroundColor Cyan
 & node $wrangler pages project create $project --production-branch main 2>&1 | Out-Null

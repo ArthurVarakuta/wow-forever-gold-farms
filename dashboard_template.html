@@ -318,8 +318,11 @@
 const SNAPSHOT = /*__SNAPSHOT__*/null;
 
 const API = 'https://umbralmarket.com/api/forever/v1';
-const ITEM_URL = id => `https://umbralmarket.com/forever/item/${id}`;
-const ICON_URL = ic => `https://wow.zamimg.com/images/wow/icons/small/${ic}.jpg`;
+// XSS hardening: both builders validate their input before interpolating it into
+// href/src attributes, so a malicious or compromised API response cannot break out
+// of the attribute. Invalid ids render as "#"; invalid icons render as no image.
+const ITEM_URL = id => (Number.isInteger(id) && id > 0) ? `https://umbralmarket.com/forever/item/${id}` : '#';
+const ICON_URL = ic => (typeof ic === 'string' && /^[a-zA-Z0-9_-]+$/i.test(ic)) ? `https://wow.zamimg.com/images/wow/icons/small/${ic}.jpg` : '';
 const QCOLOR = ['#9d9d9d','#ffffff','#1eff00','#0070dd','#a335ee','#ff8000','#e5cc80','#e5cc80'];
 const LS_KEY = 'wowForeverGold.v1';
 const SHOW_VALUES = ['all','starred','warnings','clean','thin','pressure','unverified'];
@@ -596,7 +599,8 @@ function dropChips(parts){
     const pct = p.rate == null ? 'rate ?' : (p.rate*100).toFixed(1).replace(/\.0$/,'') + '%';
     const qty = p.qty && p.qty !== 1 ? ` ×${p.qty}` : '';
     const color = p.it && QCOLOR[p.it.q] ? QCOLOR[p.it.q] : 'inherit';
-    const icon = p.it && p.it.icon ? `<img src="${ICON_URL(p.it.icon)}" alt="" loading="lazy">` : '';
+    const iconUrl = p.it && p.it.icon ? ICON_URL(p.it.icon) : '';
+    const icon = iconUrl ? `<img src="${iconUrl}" alt="" loading="lazy">` : '';
     const cls = p.unverified ? 'drop unv' : 'drop';
     let title;
     if (p.unit != null){
@@ -711,8 +715,9 @@ function renderItemPanel(list, items){
   tb.innerHTML = sorted.map(a=>{
     const it = a.it;
     const color = it && QCOLOR[it.q] ? QCOLOR[it.q] : 'inherit';
-    const icon = it && it.icon
-      ? `<img src="${ICON_URL(it.icon)}" alt="" loading="lazy" style="width:18px;height:18px;border-radius:3px;vertical-align:-3px;margin-right:5px">`
+    const iconUrl = it && it.icon ? ICON_URL(it.icon) : '';
+    const icon = iconUrl
+      ? `<img src="${iconUrl}" alt="" loading="lazy" style="width:18px;height:18px;border-radius:3px;vertical-align:-3px;margin-right:5px">`
       : '';
     let subNote = '';
     if (!it) subNote = '<div class="warn">not listed on Alliance AH</div>';
@@ -778,7 +783,8 @@ function renderInsights(list, scored, items){
     ? topDrops.map(d=>{
         const w = Math.max(2, Math.round(d.gph / maxDrop * 100));
         const color = QCOLOR[d.q] || 'inherit';
-        const icon = d.icon ? `<img src="${ICON_URL(d.icon)}" alt="" loading="lazy">` : '';
+        const iconUrl = d.icon ? ICON_URL(d.icon) : '';
+        const icon = iconUrl ? `<img src="${iconUrl}" alt="" loading="lazy">` : '';
         return `<div class="insight-row" title="${esc(d.name)} · ${fmtC(d.unit)} after cut · appears on ${d.count} mob${d.count===1?'':'s'}">` +
           `<div class="name">${icon}<a href="${ITEM_URL(d.id)}" target="_blank" rel="noopener" style="color:${color}">${esc(d.name)}</a></div>` +
           `<div class="val">${fmtGold(d.gph)}/h</div>` +
@@ -818,7 +824,8 @@ function renderInsights(list, scored, items){
     ? movers.map(a=>{
         const w = Math.max(3, Math.round(Math.abs(a.hs.chg7) / maxMove * 100));
         const color = QCOLOR[a.q] || 'inherit';
-        const icon = a.icon ? `<img src="${ICON_URL(a.icon)}" alt="" loading="lazy">` : '';
+        const iconUrl = a.icon ? ICON_URL(a.icon) : '';
+        const icon = iconUrl ? `<img src="${iconUrl}" alt="" loading="lazy">` : '';
         const hot = a.pressure != null && a.pressure >= 25;
         return `<div class="insight-row" title="${esc(a.name)} · 7d ${fmtSignedPct(a.hs.chg7)} · 30d ${fmtSignedPct(a.hs.chg30)}` +
           (a.pressure != null ? ` · supply ${a.pressure.toFixed(0)}% of daily sales` : '') + `">` +
@@ -995,6 +1002,9 @@ function toggleTheme(){
 // ---------- export ----------
 function csvCell(v){
   v = String(v ?? '');
+  // CSV/formula-injection hardening: Excel executes cells that start with = + - @,
+  // so prefix those with a single quote to force text interpretation.
+  if (/^[=+\-@]/.test(v)) v = "'" + v;
   return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
 }
 function downloadCsv(lines, filename, label){

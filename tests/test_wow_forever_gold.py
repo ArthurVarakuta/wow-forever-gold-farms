@@ -13,6 +13,8 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -394,6 +396,88 @@ class FetchPricesMockTests(unittest.TestCase):
             self.assertEqual(history_out["house"], 119)
             self.assertEqual(set(history_out["items"]), {"14047", "3404"})
             self.assertNotIn("99999", history_out["items"])
+
+
+class SecurityTests(unittest.TestCase):
+    """Regressions for the pentest findings (DOM XSS, CSV injection, headers)."""
+
+    TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
+
+    def test_url_builders_validate_api_fields(self):
+        self.assertRegex(
+            self.TEMPLATE,
+            r"const ICON_URL = ic => \(typeof ic === 'string' && /\^\[a-zA-Z0-9_-\]\+\$/i\.test\(ic\)\)",
+        )
+        self.assertIn("Number.isInteger(id) && id > 0", self.TEMPLATE)
+        # No call site may interpolate ICON_URL directly into a src= attribute.
+        self.assertNotRegex(self.TEMPLATE, r'src="\$\{ICON_URL\(')
+
+    @unittest.skipUnless(shutil.which("node"), "node not available")
+    def test_icon_and_item_url_builders_reject_malicious_input(self):
+        lines = re.findall(r"^const (?:ITEM|ICON)_URL = .*$", self.TEMPLATE, re.M)
+        self.assertEqual(len(lines), 2)
+        script = "\n".join(lines) + """
+console.log(JSON.stringify({
+  goodIcon: ICON_URL('inv_polearm_2h_artifactwarhammersend_d_01'),
+  badIcon: ICON_URL('x" onerror="alert(1)'),
+  nullIcon: ICON_URL(null),
+  goodItem: ITEM_URL(14047),
+  badItem: ITEM_URL('14047<script>'),
+  negItem: ITEM_URL(-5),
+}));
+"""
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        r = json.loads(out.stdout)
+        self.assertEqual(r["goodIcon"], "https://wow.zamimg.com/images/wow/icons/small/inv_polearm_2h_artifactwarhammersend_d_01.jpg")
+        self.assertEqual(r["badIcon"], "")
+        self.assertEqual(r["nullIcon"], "")
+        self.assertEqual(r["goodItem"], "https://umbralmarket.com/forever/item/14047")
+        self.assertEqual(r["badItem"], "#")
+        self.assertEqual(r["negItem"], "#")
+
+    @unittest.skipUnless(shutil.which("node"), "node not available")
+    def test_csv_cell_neutralizes_formula_prefixes(self):
+        m = re.search(r"function csvCell\(v\)\{.*?\n\}", self.TEMPLATE, re.S)
+        self.assertIsNotNone(m, "csvCell function not found in template")
+        script = m.group(0) + """
+const cases = ['=1+1', '+cmd', '-2+cmd', '@SUM(A1)', 'a,b', 'has"quote', 'plain', ''];
+console.log(JSON.stringify(cases.map(csvCell)));
+"""
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        result = json.loads(out.stdout)
+        self.assertEqual(result[0], "'=1+1")
+        self.assertEqual(result[1], "'+cmd")
+        self.assertEqual(result[2], "'-2+cmd")
+        self.assertEqual(result[3], "'@SUM(A1)")
+        self.assertEqual(result[4], '"a,b"')
+        self.assertEqual(result[5], '"has""quote"')
+        self.assertEqual(result[6], "plain")
+        self.assertEqual(result[7], "")
+
+    def test_security_headers_file(self):
+        headers = (ROOT / "_headers").read_text(encoding="utf-8")
+        self.assertIn("/*", headers)
+        self.assertIn("Content-Security-Policy:", headers)
+        self.assertIn("frame-ancestors 'none'", headers)
+        self.assertIn("connect-src 'self' https://umbralmarket.com", headers)
+        self.assertIn("img-src 'self' https://wow.zamimg.com", headers)
+        self.assertIn("script-src 'self' 'unsafe-inline'", headers)
+        self.assertIn("object-src 'none'", headers)
+        self.assertIn("X-Frame-Options: DENY", headers)
+        self.assertIn("X-Content-Type-Options: nosniff", headers)
+        self.assertIn("Strict-Transport-Security: max-age=31536000", headers)
+        self.assertIn("Permissions-Policy:", headers)
+        self.assertIn("Referrer-Policy:", headers)
+
+    def test_deploy_bundle_includes_headers_and_history_file(self):
+        deploy = (ROOT / "scripts" / "deploy.ps1").read_text(encoding="utf-8")
+        self.assertIn("_headers", deploy)
+        self.assertIn("price_history.json", deploy)
+        wf = (ROOT / ".github" / "workflows" / "refresh.yml").read_text(encoding="utf-8")
+        self.assertIn("_headers", wf)
+        self.assertIn("price_history.json", wf)
 
 
 if __name__ == "__main__":

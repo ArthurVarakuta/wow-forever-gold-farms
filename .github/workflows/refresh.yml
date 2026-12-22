@@ -62,6 +62,7 @@ jobs:
             exit 0
           fi
           npm ci
-          mkdir -p site
-          cp index.html dashboard.html WoW_Forever_Gold_Farms.xlsx site/
+          mkdir -p site/data
+          cp index.html dashboard.html WoW_Forever_Gold_Farms.xlsx _headers site/
+          cp data/price_history.json site/data/
           npx wrangler pages deploy site --project-name wow-forever-gold --branch main --commit-dirty=true

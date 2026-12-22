@@ -1,0 +1,19 @@
+# Security headers for the Cloudflare Pages deployment of the WoW Forever
+# gold-farm dashboard. Cloudflare Pages consumes this file at deploy time
+# (format: https://developers.cloudflare.com/pages/configuration/headers/).
+# GitHub Pages ignores it. Copied into site/ by scripts/deploy.ps1 and the
+# refresh workflow.
+#
+# CSP notes: the dashboard is a single self-contained HTML file, so inline
+# <script>/<style> and style="..." attributes are the app itself — hence
+# 'unsafe-inline' for script-src/style-src. Everything else is locked down:
+# only the Umbral Market API (connect) and the Blizzard icon CDN (img) are
+# allowed off-origin, and the page can never be framed.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wow.zamimg.com; connect-src 'self' https://umbralmarket.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
