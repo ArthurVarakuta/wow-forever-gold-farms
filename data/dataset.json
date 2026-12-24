@@ -1068,7 +1068,7 @@
   }
  ],
  "prices": {
-  "retrieved_utc": "2026-12-24T06:28:38Z",
+  "retrieved_utc": "2026-12-24T19:00:37Z",
   "region": "eu",
   "set": "D",
   "set_label": "Roleplay",
@@ -1078,17 +1078,17 @@
     "horde": 120,
     "neutral": 121
    },
-   "updated": 1798092000,
-   "scanned": 1798092869,
+   "updated": 1798135200,
+   "scanned": 1798136077,
    "listings": {
-    "alliance": 37967,
-    "horde": 24275,
-    "neutral": 1659
+    "alliance": 47102,
+    "horde": 28450,
+    "neutral": 1664
    },
    "n_items": {
-    "alliance": 5164,
-    "horde": 3961,
-    "neutral": 597
+    "alliance": 5427,
+    "horde": 4227,
+    "neutral": 595
    }
   },
   "credit": "Data by Umbral Market",
@@ -1096,20 +1096,20 @@
   "factions": {
    "alliance": {
     "house": 119,
-    "ts": 1798092000,
-    "scanned": 1798092862,
-    "rows_total": 7356,
+    "ts": 1798135200,
+    "scanned": 1798136064,
+    "rows_total": 8056,
     "items": {
      "3404": {
       "name": "Buzzard Wing",
       "icon": "inv_misc_monsterscales_02",
       "q": 1,
-      "minp": 296,
-      "mkt": 296,
-      "med": 299,
-      "qty": 121,
-      "n": 34,
-      "chg24": -22.1,
+      "minp": 455,
+      "mkt": 474,
+      "med": 509,
+      "qty": 220,
+      "n": 59,
+      "chg24": 58.0,
       "sold_per_day": 408.212,
       "sale_rate": 0.854,
       "avg_sale": 337
@@ -1118,12 +1118,12 @@
       "name": "Thick Spider's Silk",
       "icon": "spell_nature_web",
       "q": 1,
-      "minp": 2099,
-      "mkt": 2099,
-      "med": 2100,
-      "qty": 46,
-      "n": 17,
-      "chg24": 179.9,
+      "minp": 935,
+      "mkt": 936,
+      "med": 1144,
+      "qty": 449,
+      "n": 206,
+      "chg24": 24.8,
       "sold_per_day": 211.935,
       "sale_rate": 0.597,
       "avg_sale": 748
@@ -1135,8 +1135,8 @@
       "minp": 133,
       "mkt": 133,
       "med": 133,
-      "qty": 108,
-      "n": 8,
+      "qty": 58,
+      "n": 4,
       "chg24": 0.0,
       "sold_per_day": 412.056,
       "sale_rate": 0.531,
@@ -1146,12 +1146,12 @@
       "name": "Elemental Earth",
       "icon": "inv_ore_iron_01",
       "q": 1,
-      "minp": 6900,
-      "mkt": 6900,
-      "med": 6900,
-      "qty": 253,
-      "n": 54,
-      "chg24": 97.1,
+      "minp": 5800,
+      "mkt": 5891,
+      "med": 5990,
+      "qty": 153,
+      "n": 51,
+      "chg24": -24.1,
       "sold_per_day": 621.072,
       "sale_rate": 0.681,
       "avg_sale": 5999
@@ -1163,9 +1163,9 @@
       "minp": 9900,
       "mkt": 9900,
       "med": 10000,
-      "qty": 18,
-      "n": 10,
-      "chg24": -18.8,
+      "qty": 10,
+      "n": 7,
+      "chg24": 0.0,
       "sold_per_day": 149.04,
       "sale_rate": 0.54,
       "avg_sale": 7491
@@ -1174,12 +1174,12 @@
       "name": "Essence of Earth",
       "icon": "spell_nature_strengthofearthtotem02",
       "q": 2,
-      "minp": 22285,
-      "mkt": 22285,
-      "med": 22285,
-      "qty": 164,
-      "n": 44,
-      "chg24": -50.3,
+      "minp": 19165,
+      "mkt": 19165,
+      "med": 19165,
+      "qty": 74,
+      "n": 26,
+      "chg24": -16.3,
       "sold_per_day": 301.498,
       "sale_rate": 0.508,
       "avg_sale": 13371
@@ -1188,12 +1188,12 @@
       "name": "Heart of Fire",
       "icon": "spell_fire_lavaspawn",
       "q": 1,
-      "minp": 9499,
-      "mkt": 9499,
-      "med": 10000,
-      "qty": 18,
-      "n": 13,
-      "chg24": -5.0,
+      "minp": 11000,
+      "mkt": 11000,
+      "med": 11000,
+      "qty": 7,
+      "n": 3,
+      "chg24": 14.6,
       "sold_per_day": 270.865,
       "sale_rate": 0.763,
       "avg_sale": 7002
@@ -1202,12 +1202,12 @@
       "name": "Essence of Fire",
       "icon": "spell_fire_volcano",
       "q": 2,
-      "minp": 7995,
-      "mkt": 7998,
-      "med": 8873,
-      "qty": 217,
-      "n": 84,
-      "chg24": 187.9,
+      "minp": 3985,
+      "mkt": 3985,
+      "med": 4000,
+      "qty": 274,
+      "n": 97,
+      "chg24": -55.2,
       "sold_per_day": 334.648,
       "sale_rate": 0.472,
       "avg_sale": 4614
@@ -1217,11 +1217,11 @@
       "icon": "spell_nature_acid_01",
       "q": 2,
       "minp": 20099,
-      "mkt": 21359,
-      "med": 22200,
-      "qty": 168,
-      "n": 59,
-      "chg24": -12.8,
+      "mkt": 21449,
+      "med": 26400,
+      "qty": 91,
+      "n": 18,
+      "chg24": -7.9,
       "sold_per_day": 760.875,
       "sale_rate": 0.75,
       "avg_sale": 38940
@@ -1230,12 +1230,12 @@
       "name": "Essence of Air",
       "icon": "spell_nature_earthbind",
       "q": 2,
-      "minp": 7999,
-      "mkt": 7999,
-      "med": 8084,
-      "qty": 176,
-      "n": 46,
-      "chg24": -14.9,
+      "minp": 5900,
+      "mkt": 5900,
+      "med": 5995,
+      "qty": 213,
+      "n": 59,
+      "chg24": -27.2,
       "sold_per_day": 344.925,
       "sale_rate": 0.378,
       "avg_sale": 6444
@@ -1244,12 +1244,12 @@
       "name": "Shadow Silk",
       "icon": "spell_nature_web",
       "q": 1,
-      "minp": 1000,
-      "mkt": 1000,
-      "med": 1000,
-      "qty": 178,
-      "n": 79,
-      "chg24": 0.0,
+      "minp": 1085,
+      "mkt": 1085,
+      "med": 1131,
+      "qty": 205,
+      "n": 112,
+      "chg24": 6.7,
       "sold_per_day": 240.12,
       "sale_rate": 0.58,
       "avg_sale": 1000
@@ -1258,12 +1258,12 @@
       "name": "Libram of Voracity",
       "icon": "inv_misc_book_10",
       "q": 2,
-      "minp": 279900,
-      "mkt": 279900,
-      "med": 299900,
-      "qty": 12,
-      "n": 12,
-      "chg24": -6.7,
+      "minp": 248800,
+      "mkt": 248800,
+      "med": 248900,
+      "qty": 17,
+      "n": 17,
+      "chg24": -12.7,
       "sold_per_day": 14.331,
       "sale_rate": 0.562,
       "avg_sale": 358499
@@ -1272,12 +1272,12 @@
       "name": "Living Essence",
       "icon": "spell_nature_abolishmagic",
       "q": 2,
-      "minp": 25000,
-      "mkt": 25000,
-      "med": 25000,
-      "qty": 18,
-      "n": 12,
-      "chg24": 28.2,
+      "minp": 59899,
+      "mkt": 59910,
+      "med": 68999,
+      "qty": 120,
+      "n": 58,
+      "chg24": 264.5,
       "sold_per_day": 144.648,
       "sale_rate": 0.738,
       "avg_sale": 50089
@@ -1286,12 +1286,12 @@
       "name": "Powerful Mojo",
       "icon": "spell_nature_astralrecalgroup",
       "q": 1,
-      "minp": 3700,
-      "mkt": 3785,
-      "med": 4000,
-      "qty": 45,
-      "n": 16,
-      "chg24": -23.2,
+      "minp": 4800,
+      "mkt": 4852,
+      "med": 4879,
+      "qty": 17,
+      "n": 8,
+      "chg24": 24.4,
       "sold_per_day": 144.055,
       "sale_rate": 0.47,
       "avg_sale": 6978
@@ -1300,12 +1300,12 @@
       "name": "Essence of Undeath",
       "icon": "spell_shadow_shadetruesight",
       "q": 2,
-      "minp": 1799,
-      "mkt": 1799,
-      "med": 2133,
-      "qty": 79,
-      "n": 47,
-      "chg24": -22.2,
+      "minp": 1740,
+      "mkt": 1745,
+      "med": 1750,
+      "qty": 107,
+      "n": 65,
+      "chg24": -11.6,
       "sold_per_day": 230.384,
       "sale_rate": 0.476,
       "avg_sale": 4467
@@ -1314,12 +1314,12 @@
       "name": "Winterfall Firewater",
       "icon": "inv_potion_92",
       "q": 1,
-      "minp": 3950,
-      "mkt": 4144,
-      "med": 4294,
-      "qty": 100,
-      "n": 21,
-      "chg24": 3.6,
+      "minp": 3500,
+      "mkt": 3871,
+      "med": 4190,
+      "qty": 301,
+      "n": 53,
+      "chg24": -12.9,
       "sold_per_day": 613.053,
       "sale_rate": 0.666,
       "avg_sale": 8835
@@ -1328,12 +1328,12 @@
       "name": "Major Mana Potion",
       "icon": "inv_potion_76",
       "q": 1,
-      "minp": 8341,
-      "mkt": 8341,
-      "med": 8783,
-      "qty": 275,
-      "n": 69,
-      "chg24": -3.4,
+      "minp": 5049,
+      "mkt": 6222,
+      "med": 7000,
+      "qty": 689,
+      "n": 155,
+      "chg24": -30.0,
       "sold_per_day": 1445.825,
       "sale_rate": 0.766,
       "avg_sale": 13699
@@ -1342,12 +1342,12 @@
       "name": "Major Healing Potion",
       "icon": "inv_potion_54",
       "q": 1,
-      "minp": 3499,
-      "mkt": 3499,
-      "med": 3499,
-      "qty": 67,
-      "n": 21,
-      "chg24": 66.6,
+      "minp": 2632,
+      "mkt": 2632,
+      "med": 3494,
+      "qty": 138,
+      "n": 30,
+      "chg24": 10.6,
       "sold_per_day": 1245.75,
       "sale_rate": 0.75,
       "avg_sale": 3165
@@ -1356,12 +1356,12 @@
       "name": "Recipe: Mighty Rage Potion",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 25000,
-      "mkt": 25000,
-      "med": 25000,
-      "qty": 3,
-      "n": 3,
-      "chg24": 150.1,
+      "minp": 20900,
+      "mkt": 20900,
+      "med": 20900,
+      "qty": 6,
+      "n": 6,
+      "chg24": -16.4,
       "sold_per_day": 7.024,
       "sale_rate": 0.439,
       "avg_sale": 17003
@@ -1370,12 +1370,12 @@
       "name": "Recipe: Elixir of the Mongoose",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 9800,
-      "mkt": 9800,
-      "med": 9898,
-      "qty": 8,
-      "n": 8,
-      "chg24": -12.4,
+      "minp": 9699,
+      "mkt": 9699,
+      "med": 9700,
+      "qty": 11,
+      "n": 11,
+      "chg24": -2.0,
       "sold_per_day": 15.193,
       "sale_rate": 0.515,
       "avg_sale": 5499
@@ -1384,12 +1384,12 @@
       "name": "Recipe: Greater Nature Protection Potion",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 299999,
-      "mkt": 299999,
-      "med": 339996,
-      "qty": 3,
-      "n": 3,
-      "chg24": -11.8,
+      "minp": 289998,
+      "mkt": 289998,
+      "med": 289999,
+      "qty": 6,
+      "n": 6,
+      "chg24": -14.7,
       "sold_per_day": 4.125,
       "sale_rate": 0.275,
       "avg_sale": 88979
@@ -1398,12 +1398,12 @@
       "name": "Runecloth",
       "icon": "inv_fabric_purplefire_01",
       "q": 1,
-      "minp": 537,
-      "mkt": 537,
-      "med": 600,
-      "qty": 4027,
-      "n": 71,
-      "chg24": -5.8,
+      "minp": 495,
+      "mkt": 496,
+      "med": 506,
+      "qty": 6304,
+      "n": 201,
+      "chg24": -4.4,
       "sold_per_day": 11783.845,
       "sale_rate": 0.953,
       "avg_sale": 477
@@ -1412,12 +1412,12 @@
       "name": "Ironweb Spider Silk",
       "icon": "spell_nature_web",
       "q": 1,
-      "minp": 9998,
-      "mkt": 9998,
-      "med": 9998,
-      "qty": 65,
-      "n": 11,
-      "chg24": 1.9,
+      "minp": 15000,
+      "mkt": 16741,
+      "med": 16900,
+      "qty": 80,
+      "n": 18,
+      "chg24": 76.1,
       "sold_per_day": 363.44,
       "sale_rate": 0.826,
       "avg_sale": 7023
@@ -1426,12 +1426,12 @@
       "name": "Felcloth",
       "icon": "inv_fabric_felrag",
       "q": 1,
-      "minp": 6499,
-      "mkt": 6499,
-      "med": 7990,
-      "qty": 185,
-      "n": 28,
-      "chg24": -17.4,
+      "minp": 7497,
+      "mkt": 7497,
+      "med": 7499,
+      "qty": 215,
+      "n": 17,
+      "chg24": 2.0,
       "sold_per_day": 519.112,
       "sale_rate": 0.748,
       "avg_sale": 6269
@@ -1440,12 +1440,12 @@
       "name": "Ironfeather",
       "icon": "inv_feather_05",
       "q": 1,
-      "minp": 580,
-      "mkt": 580,
-      "med": 798,
-      "qty": 1619,
-      "n": 136,
-      "chg24": 46.5,
+      "minp": 178,
+      "mkt": 194,
+      "med": 340,
+      "qty": 2005,
+      "n": 201,
+      "chg24": -78.4,
       "sold_per_day": 2236.851,
       "sale_rate": 0.762,
       "avg_sale": 177
@@ -1454,12 +1454,12 @@
       "name": "Pattern: Frostsaber Leggings",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 8700,
-      "mkt": 8700,
-      "med": 22000,
-      "qty": 17,
-      "n": 17,
-      "chg24": 74.0,
+      "minp": 5599,
+      "mkt": 5599,
+      "med": 8699,
+      "qty": 18,
+      "n": 18,
+      "chg24": -74.5,
       "sold_per_day": 3.737,
       "sale_rate": 0.202,
       "avg_sale": 4991
@@ -1468,26 +1468,40 @@
       "name": "Pattern: Frostsaber Gloves",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 8898,
-      "mkt": 8898,
-      "med": 9629,
-      "qty": 8,
-      "n": 8,
-      "chg24": -36.4,
+      "minp": 8897,
+      "mkt": 8897,
+      "med": 8897,
+      "qty": 10,
+      "n": 10,
+      "chg24": -26.5,
       "sold_per_day": 5.727,
       "sale_rate": 0.249,
       "avg_sale": 6254
+     },
+     "16223": {
+      "name": "Formula: Enchant Weapon - Icy Chill",
+      "icon": "inv_misc_note_01",
+      "q": 2,
+      "minp": 109800,
+      "mkt": 109800,
+      "med": 109800,
+      "qty": 1,
+      "n": 1,
+      "chg24": null,
+      "sold_per_day": 3.208,
+      "sale_rate": 0.401,
+      "avg_sale": 48799
      },
      "20424": {
       "name": "Sandworm Meat",
       "icon": "inv_misc_food_51",
       "q": 1,
-      "minp": 1880,
-      "mkt": 1880,
-      "med": 1899,
-      "qty": 49,
-      "n": 11,
-      "chg24": -6.0,
+      "minp": 1400,
+      "mkt": 1428,
+      "med": 1494,
+      "qty": 86,
+      "n": 14,
+      "chg24": -24.8,
       "sold_per_day": 279.365,
       "sale_rate": 0.59,
       "avg_sale": 2112
@@ -1496,12 +1510,12 @@
       "name": "Blackmaw Pouch",
       "icon": "inv_misc_bag_03",
       "q": 1,
-      "minp": 5999,
-      "mkt": 5999,
-      "med": 6000,
-      "qty": 16,
-      "n": 7,
-      "chg24": -14.3,
+      "minp": 5800,
+      "mkt": 5867,
+      "med": 5900,
+      "qty": 246,
+      "n": 10,
+      "chg24": 32.0,
       "sold_per_day": 346.472,
       "sale_rate": 0.644,
       "avg_sale": 3796
@@ -1510,20 +1524,20 @@
    },
    "horde": {
     "house": 120,
-    "ts": 1798092000,
-    "scanned": 1798092862,
-    "rows_total": 4979,
+    "ts": 1798135200,
+    "scanned": 1798136063,
+    "rows_total": 5536,
     "items": {
      "3404": {
       "name": "Buzzard Wing",
       "icon": "inv_misc_monsterscales_02",
       "q": 1,
-      "minp": 445,
-      "mkt": 445,
-      "med": 499,
-      "qty": 136,
-      "n": 46,
-      "chg24": -33.9,
+      "minp": 375,
+      "mkt": 376,
+      "med": 380,
+      "qty": 158,
+      "n": 52,
+      "chg24": -16.8,
       "sold_per_day": 408.212,
       "sale_rate": 0.854,
       "avg_sale": 337
@@ -1532,12 +1546,12 @@
       "name": "Thick Spider's Silk",
       "icon": "spell_nature_web",
       "q": 1,
-      "minp": 766,
-      "mkt": 766,
-      "med": 768,
-      "qty": 163,
-      "n": 56,
-      "chg24": 2.1,
+      "minp": 749,
+      "mkt": 749,
+      "med": 766,
+      "qty": 193,
+      "n": 88,
+      "chg24": -6.0,
       "sold_per_day": 211.935,
       "sale_rate": 0.597,
       "avg_sale": 748
@@ -1549,9 +1563,9 @@
       "minp": 140,
       "mkt": 140,
       "med": 140,
-      "qty": 194,
-      "n": 10,
-      "chg24": -17.2,
+      "qty": 239,
+      "n": 13,
+      "chg24": -16.7,
       "sold_per_day": 412.056,
       "sale_rate": 0.531,
       "avg_sale": 130
@@ -1560,12 +1574,12 @@
       "name": "Elemental Earth",
       "icon": "inv_ore_iron_01",
       "q": 1,
-      "minp": 3133,
-      "mkt": 3133,
-      "med": 3399,
-      "qty": 101,
-      "n": 46,
-      "chg24": -34.7,
+      "minp": 2800,
+      "mkt": 2800,
+      "med": 3500,
+      "qty": 110,
+      "n": 39,
+      "chg24": -16.0,
       "sold_per_day": 621.072,
       "sale_rate": 0.681,
       "avg_sale": 5999
@@ -1574,12 +1588,12 @@
       "name": "Elemental Air",
       "icon": "spell_nature_tranquility",
       "q": 1,
-      "minp": 16002,
-      "mkt": 17552,
-      "med": 19102,
-      "qty": 104,
-      "n": 22,
-      "chg24": 173.7,
+      "minp": 9490,
+      "mkt": 9490,
+      "med": 13199,
+      "qty": 107,
+      "n": 30,
+      "chg24": -42.5,
       "sold_per_day": 149.04,
       "sale_rate": 0.54,
       "avg_sale": 7491
@@ -1588,12 +1602,12 @@
       "name": "Essence of Earth",
       "icon": "spell_nature_strengthofearthtotem02",
       "q": 2,
-      "minp": 18500,
-      "mkt": 18500,
-      "med": 18500,
-      "qty": 45,
-      "n": 18,
-      "chg24": -0.5,
+      "minp": 38598,
+      "mkt": 38598,
+      "med": 38598,
+      "qty": 6,
+      "n": 4,
+      "chg24": 126.2,
       "sold_per_day": 301.498,
       "sale_rate": 0.508,
       "avg_sale": 13371
@@ -1602,12 +1616,12 @@
       "name": "Heart of Fire",
       "icon": "spell_fire_lavaspawn",
       "q": 1,
-      "minp": 14799,
-      "mkt": 14799,
-      "med": 15000,
-      "qty": 30,
-      "n": 22,
-      "chg24": 27.6,
+      "minp": 9999,
+      "mkt": 9999,
+      "med": 10900,
+      "qty": 64,
+      "n": 41,
+      "chg24": -33.3,
       "sold_per_day": 270.865,
       "sale_rate": 0.763,
       "avg_sale": 7002
@@ -1616,12 +1630,12 @@
       "name": "Essence of Fire",
       "icon": "spell_fire_volcano",
       "q": 2,
-      "minp": 13998,
-      "mkt": 13998,
-      "med": 13998,
-      "qty": 22,
-      "n": 2,
-      "chg24": 484.0,
+      "minp": 5500,
+      "mkt": 5594,
+      "med": 5798,
+      "qty": 124,
+      "n": 41,
+      "chg24": 133.4,
       "sold_per_day": 334.648,
       "sale_rate": 0.472,
       "avg_sale": 4614
@@ -1630,12 +1644,12 @@
       "name": "Essence of Water",
       "icon": "spell_nature_acid_01",
       "q": 2,
-      "minp": 28800,
-      "mkt": 28800,
-      "med": 29598,
-      "qty": 169,
-      "n": 43,
-      "chg24": -4.0,
+      "minp": 27799,
+      "mkt": 27799,
+      "med": 28800,
+      "qty": 93,
+      "n": 36,
+      "chg24": -6.1,
       "sold_per_day": 760.875,
       "sale_rate": 0.75,
       "avg_sale": 38940
@@ -1644,12 +1658,12 @@
       "name": "Essence of Air",
       "icon": "spell_nature_earthbind",
       "q": 2,
-      "minp": 4564,
-      "mkt": 4564,
-      "med": 4965,
-      "qty": 61,
-      "n": 23,
-      "chg24": -42.9,
+      "minp": 4225,
+      "mkt": 4225,
+      "med": 4563,
+      "qty": 83,
+      "n": 24,
+      "chg24": -15.5,
       "sold_per_day": 344.925,
       "sale_rate": 0.378,
       "avg_sale": 6444
@@ -1661,23 +1675,37 @@
       "minp": 999,
       "mkt": 999,
       "med": 1000,
-      "qty": 159,
-      "n": 47,
-      "chg24": -18.6,
+      "qty": 138,
+      "n": 51,
+      "chg24": -9.2,
       "sold_per_day": 240.12,
       "sale_rate": 0.58,
       "avg_sale": 1000
+     },
+     "11737": {
+      "name": "Libram of Voracity",
+      "icon": "inv_misc_book_10",
+      "q": 2,
+      "minp": 190000,
+      "mkt": 190000,
+      "med": 190000,
+      "qty": 2,
+      "n": 2,
+      "chg24": -13.6,
+      "sold_per_day": 14.331,
+      "sale_rate": 0.562,
+      "avg_sale": 358499
      },
      "12803": {
       "name": "Living Essence",
       "icon": "spell_nature_abolishmagic",
       "q": 2,
-      "minp": 54999,
-      "mkt": 54999,
-      "med": 59999,
-      "qty": 42,
-      "n": 21,
-      "chg24": 173.7,
+      "minp": 39900,
+      "mkt": 39900,
+      "med": 45000,
+      "qty": 91,
+      "n": 51,
+      "chg24": -87.0,
       "sold_per_day": 144.648,
       "sale_rate": 0.738,
       "avg_sale": 50089
@@ -1686,12 +1714,12 @@
       "name": "Powerful Mojo",
       "icon": "spell_nature_astralrecalgroup",
       "q": 1,
-      "minp": 6898,
-      "mkt": 6898,
-      "med": 6898,
-      "qty": 20,
-      "n": 10,
-      "chg24": 40.8,
+      "minp": 6695,
+      "mkt": 6695,
+      "med": 6695,
+      "qty": 56,
+      "n": 18,
+      "chg24": null,
       "sold_per_day": 144.055,
       "sale_rate": 0.47,
       "avg_sale": 6978
@@ -1700,12 +1728,12 @@
       "name": "Essence of Undeath",
       "icon": "spell_shadow_shadetruesight",
       "q": 2,
-      "minp": 3788,
-      "mkt": 3793,
-      "med": 4138,
-      "qty": 84,
-      "n": 58,
-      "chg24": -16.6,
+      "minp": 3300,
+      "mkt": 3394,
+      "med": 3745,
+      "qty": 122,
+      "n": 86,
+      "chg24": -18.0,
       "sold_per_day": 230.384,
       "sale_rate": 0.476,
       "avg_sale": 4467
@@ -1714,12 +1742,12 @@
       "name": "Winterfall Firewater",
       "icon": "inv_potion_92",
       "q": 1,
-      "minp": 3099,
-      "mkt": 3099,
-      "med": 6835,
-      "qty": 62,
-      "n": 17,
-      "chg24": -11.5,
+      "minp": 4497,
+      "mkt": 4497,
+      "med": 4521,
+      "qty": 152,
+      "n": 28,
+      "chg24": -36.2,
       "sold_per_day": 613.053,
       "sale_rate": 0.666,
       "avg_sale": 8835
@@ -1728,12 +1756,12 @@
       "name": "Major Mana Potion",
       "icon": "inv_potion_76",
       "q": 1,
-      "minp": 7999,
-      "mkt": 8161,
-      "med": 8300,
-      "qty": 372,
-      "n": 55,
-      "chg24": -8.3,
+      "minp": 7219,
+      "mkt": 7219,
+      "med": 7399,
+      "qty": 441,
+      "n": 75,
+      "chg24": -14.1,
       "sold_per_day": 1445.825,
       "sale_rate": 0.766,
       "avg_sale": 13699
@@ -1742,12 +1770,12 @@
       "name": "Major Healing Potion",
       "icon": "inv_potion_54",
       "q": 1,
-      "minp": 2997,
-      "mkt": 2997,
-      "med": 2997,
-      "qty": 113,
-      "n": 25,
-      "chg24": 19.9,
+      "minp": 2993,
+      "mkt": 2994,
+      "med": 2995,
+      "qty": 584,
+      "n": 30,
+      "chg24": -6.4,
       "sold_per_day": 1245.75,
       "sale_rate": 0.75,
       "avg_sale": 3165
@@ -1756,12 +1784,12 @@
       "name": "Recipe: Mighty Rage Potion",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 124500,
-      "mkt": 124500,
-      "med": 124500,
-      "qty": 1,
-      "n": 1,
-      "chg24": -0.1,
+      "minp": 194999,
+      "mkt": 194999,
+      "med": 194999,
+      "qty": 2,
+      "n": 2,
+      "chg24": 56.5,
       "sold_per_day": 7.024,
       "sale_rate": 0.439,
       "avg_sale": 17003
@@ -1770,12 +1798,12 @@
       "name": "Recipe: Elixir of the Mongoose",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 10901,
-      "mkt": 10901,
-      "med": 10901,
-      "qty": 4,
-      "n": 4,
-      "chg24": 0.0,
+      "minp": 30000,
+      "mkt": 30000,
+      "med": 30000,
+      "qty": 3,
+      "n": 3,
+      "chg24": 175.2,
       "sold_per_day": 15.193,
       "sale_rate": 0.515,
       "avg_sale": 5499
@@ -1784,12 +1812,12 @@
       "name": "Recipe: Greater Nature Protection Potion",
       "icon": "inv_scroll_06",
       "q": 2,
-      "minp": 999900,
-      "mkt": 999900,
-      "med": 999900,
-      "qty": 2,
-      "n": 2,
-      "chg24": 0.0,
+      "minp": 956666,
+      "mkt": 956666,
+      "med": 956666,
+      "qty": 3,
+      "n": 3,
+      "chg24": -4.3,
       "sold_per_day": 4.125,
       "sale_rate": 0.275,
       "avg_sale": 88979
@@ -1798,12 +1826,12 @@
       "name": "Runecloth",
       "icon": "inv_fabric_purplefire_01",
       "q": 1,
-      "minp": 498,
-      "mkt": 498,
-      "med": 500,
-      "qty": 2453,
-      "n": 66,
-      "chg24": -3.1,
+      "minp": 597,
+      "mkt": 663,
+      "med": 768,
+      "qty": 4537,
+      "n": 128,
+      "chg24": 32.6,
       "sold_per_day": 11783.845,
       "sale_rate": 0.953,
       "avg_sale": 477
@@ -1812,12 +1840,12 @@
       "name": "Ironweb Spider Silk",
       "icon": "spell_nature_web",
       "q": 1,
-      "minp": 9997,
-      "mkt": 9997,
-      "med": 10000,
-      "qty": 247,
-      "n": 41,
-      "chg24": 7.5,
+      "minp": 8596,
+      "mkt": 9475,
+      "med": 9997,
+      "qty": 166,
+      "n": 24,
+      "chg24": -24.6,
       "sold_per_day": 363.44,
       "sale_rate": 0.826,
       "avg_sale": 7023
@@ -1826,12 +1854,12 @@
       "name": "Felcloth",
       "icon": "inv_fabric_felrag",
       "q": 1,
-      "minp": 7798,
-      "mkt": 7798,
-      "med": 9499,
-      "qty": 39,
-      "n": 15,
-      "chg24": -13.3,
+      "minp": 7000,
+      "mkt": 7000,
+      "med": 7099,
+      "qty": 54,
+      "n": 14,
+      "chg24": -29.3,
       "sold_per_day": 519.112,
       "sale_rate": 0.748,
       "avg_sale": 6269
@@ -1854,12 +1882,12 @@
       "name": "Ironfeather",
       "icon": "inv_feather_05",
       "q": 1,
-      "minp": 194,
-      "mkt": 194,
-      "med": 198,
-      "qty": 806,
-      "n": 45,
-      "chg24": 79.6,
+      "minp": 100,
+      "mkt": 184,
+      "med": 192,
+      "qty": 1082,
+      "n": 57,
+      "chg24": -8.0,
       "sold_per_day": 2236.851,
       "sale_rate": 0.762,
       "avg_sale": 177
@@ -1871,9 +1899,9 @@
       "minp": 5000,
       "mkt": 5000,
       "med": 5000,
-      "qty": 5,
-      "n": 5,
-      "chg24": -34.2,
+      "qty": 4,
+      "n": 4,
+      "chg24": 0.0,
       "sold_per_day": 3.737,
       "sale_rate": 0.202,
       "avg_sale": 4991
@@ -1884,10 +1912,10 @@
       "q": 2,
       "minp": 7165,
       "mkt": 7165,
-      "med": 7565,
+      "med": 7165,
       "qty": 3,
       "n": 3,
-      "chg24": -5.7,
+      "chg24": -5.3,
       "sold_per_day": 5.727,
       "sale_rate": 0.249,
       "avg_sale": 6254
@@ -1896,12 +1924,12 @@
       "name": "Sandworm Meat",
       "icon": "inv_misc_food_51",
       "q": 1,
-      "minp": 1500,
-      "mkt": 1500,
-      "med": 1500,
-      "qty": 24,
-      "n": 3,
-      "chg24": 0.0,
+      "minp": 1498,
+      "mkt": 1498,
+      "med": 1498,
+      "qty": 58,
+      "n": 12,
+      "chg24": 1.3,
       "sold_per_day": 279.365,
       "sale_rate": 0.59,
       "avg_sale": 2112
@@ -1910,12 +1938,12 @@
       "name": "Blackmaw Pouch",
       "icon": "inv_misc_bag_03",
       "q": 1,
-      "minp": 9999,
-      "mkt": 9999,
-      "med": 9999,
-      "qty": 33,
-      "n": 9,
-      "chg24": -35.9,
+      "minp": 9800,
+      "mkt": 9800,
+      "med": 9900,
+      "qty": 37,
+      "n": 12,
+      "chg24": 24.1,
       "sold_per_day": 346.472,
       "sale_rate": 0.644,
       "avg_sale": 3796
@@ -1924,65 +1952,51 @@
    },
    "neutral": {
     "house": 121,
-    "ts": 1798092000,
-    "scanned": 1798092861,
+    "ts": 1798135200,
+    "scanned": 1798136061,
     "rows_total": 600,
     "items": {
      "3404": {
       "name": "Buzzard Wing",
       "icon": "inv_misc_monsterscales_02",
       "q": 1,
-      "minp": 300,
-      "mkt": 300,
+      "minp": 800,
+      "mkt": 800,
       "med": 800,
-      "qty": 29,
-      "n": 5,
-      "chg24": -25.0,
+      "qty": 15,
+      "n": 3,
+      "chg24": 166.7,
       "sold_per_day": 408.212,
       "sale_rate": 0.854,
       "avg_sale": 337
-     },
-     "4337": {
-      "name": "Thick Spider's Silk",
-      "icon": "spell_nature_web",
-      "q": 1,
-      "minp": 2500,
-      "mkt": 2500,
-      "med": 2500,
-      "qty": 3,
-      "n": 3,
-      "chg24": -16.7,
-      "sold_per_day": 211.935,
-      "sale_rate": 0.597,
-      "avg_sale": 748
      },
      "7067": {
       "name": "Elemental Earth",
       "icon": "inv_ore_iron_01",
       "q": 1,
-      "minp": 6700,
-      "mkt": 6700,
-      "med": 6700,
-      "qty": 9,
-      "n": 3,
+      "minp": 5700,
+      "mkt": 5900,
+      "med": 6100,
+      "qty": 26,
+      "n": 5,
       "chg24": null,
       "sold_per_day": 621.072,
       "sale_rate": 0.681,
       "avg_sale": 5999
      },
-     "7077": {
-      "name": "Heart of Fire",
-      "icon": "spell_fire_lavaspawn",
-      "q": 1,
-      "minp": 9000,
-      "mkt": 9000,
-      "med": 9000,
-      "qty": 2,
-      "n": 2,
-      "chg24": -10.0,
-      "sold_per_day": 270.865,
-      "sale_rate": 0.763,
-      "avg_sale": 7002
+     "7078": {
+      "name": "Essence of Fire",
+      "icon": "spell_fire_volcano",
+      "q": 2,
+      "minp": 8872,
+      "mkt": 8872,
+      "med": 8872,
+      "qty": 1,
+      "n": 1,
+      "chg24": -40.9,
+      "sold_per_day": 334.648,
+      "sale_rate": 0.472,
+      "avg_sale": 4614
      },
      "7080": {
       "name": "Essence of Water",
@@ -1991,12 +2005,26 @@
       "minp": 38820,
       "mkt": 38820,
       "med": 38820,
-      "qty": 2,
-      "n": 2,
-      "chg24": null,
+      "qty": 1,
+      "n": 1,
+      "chg24": 0.0,
       "sold_per_day": 760.875,
       "sale_rate": 0.75,
       "avg_sale": 38940
+     },
+     "7082": {
+      "name": "Essence of Air",
+      "icon": "spell_nature_earthbind",
+      "q": 2,
+      "minp": 700,
+      "mkt": 700,
+      "med": 700,
+      "qty": 1,
+      "n": 1,
+      "chg24": null,
+      "sold_per_day": 344.925,
+      "sale_rate": 0.378,
+      "avg_sale": 6444
      },
      "10285": {
       "name": "Shadow Silk",
@@ -2005,26 +2033,26 @@
       "minp": 1600,
       "mkt": 1600,
       "med": 1600,
-      "qty": 10,
-      "n": 2,
+      "qty": 11,
+      "n": 4,
       "chg24": 0.0,
       "sold_per_day": 240.12,
       "sale_rate": 0.58,
       "avg_sale": 1000
      },
-     "12803": {
-      "name": "Living Essence",
-      "icon": "spell_nature_abolishmagic",
+     "12808": {
+      "name": "Essence of Undeath",
+      "icon": "spell_shadow_shadetruesight",
       "q": 2,
-      "minp": 45000,
-      "mkt": 45000,
-      "med": 45000,
-      "qty": 6,
-      "n": 4,
-      "chg24": -2.2,
-      "sold_per_day": 144.648,
-      "sale_rate": 0.738,
-      "avg_sale": 50089
+      "minp": 3100,
+      "mkt": 3100,
+      "med": 3100,
+      "qty": 7,
+      "n": 3,
+      "chg24": null,
+      "sold_per_day": 230.384,
+      "sale_rate": 0.476,
+      "avg_sale": 4467
      },
      "12820": {
       "name": "Winterfall Firewater",
@@ -2033,40 +2061,12 @@
       "minp": 10100,
       "mkt": 10100,
       "med": 10100,
-      "qty": 16,
-      "n": 5,
+      "qty": 10,
+      "n": 4,
       "chg24": 0.0,
       "sold_per_day": 613.053,
       "sale_rate": 0.666,
       "avg_sale": 8835
-     },
-     "13446": {
-      "name": "Major Healing Potion",
-      "icon": "inv_potion_54",
-      "q": 1,
-      "minp": 10000,
-      "mkt": 10000,
-      "med": 10000,
-      "qty": 4,
-      "n": 2,
-      "chg24": null,
-      "sold_per_day": 1245.75,
-      "sale_rate": 0.75,
-      "avg_sale": 3165
-     },
-     "13491": {
-      "name": "Recipe: Elixir of the Mongoose",
-      "icon": "inv_scroll_06",
-      "q": 2,
-      "minp": 29999,
-      "mkt": 29999,
-      "med": 29999,
-      "qty": 1,
-      "n": 1,
-      "chg24": null,
-      "sold_per_day": 15.193,
-      "sale_rate": 0.515,
-      "avg_sale": 5499
      },
      "14047": {
       "name": "Runecloth",
@@ -2075,12 +2075,26 @@
       "minp": 795,
       "mkt": 795,
       "med": 796,
-      "qty": 298,
-      "n": 12,
-      "chg24": -0.6,
+      "qty": 221,
+      "n": 8,
+      "chg24": -0.4,
       "sold_per_day": 11783.845,
       "sale_rate": 0.953,
       "avg_sale": 477
+     },
+     "14256": {
+      "name": "Felcloth",
+      "icon": "inv_fabric_felrag",
+      "q": 1,
+      "minp": 9400,
+      "mkt": 9400,
+      "med": 9400,
+      "qty": 5,
+      "n": 2,
+      "chg24": -68.6,
+      "sold_per_day": 519.112,
+      "sale_rate": 0.748,
+      "avg_sale": 6269
      },
      "15420": {
       "name": "Ironfeather",
@@ -2091,7 +2105,7 @@
       "med": 890,
       "qty": 26,
       "n": 1,
-      "chg24": -1.1,
+      "chg24": 0.0,
       "sold_per_day": 2236.851,
       "sale_rate": 0.762,
       "avg_sale": 177
@@ -2103,8 +2117,8 @@
       "minp": 3000,
       "mkt": 3000,
       "med": 3000,
-      "qty": 5,
-      "n": 1,
+      "qty": 10,
+      "n": 2,
       "chg24": 0.0,
       "sold_per_day": 279.365,
       "sale_rate": 0.59,
@@ -2117,38 +2131,38 @@
  "computed": {
   "alliance": {
    "eastern-plaguelands/Scourge Warder": {
-    "total": 1657,
+    "total": 1600,
     "parts": [
      {
       "id": 12808,
       "name": "Essence of Undeath",
       "rate": 0.853,
       "qty": 1,
-      "unit": 1709,
-      "contrib": 1458
+      "unit": 1658,
+      "contrib": 1414
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.229,
       "qty": 1.5,
-      "unit": 510,
-      "contrib": 175
+      "unit": 471,
+      "contrib": 162
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Blighted Horror": {
-    "total": 1387,
+    "total": 1392,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.058,
       "qty": 1,
-      "unit": 20291,
-      "contrib": 1177
+      "unit": 20377,
+      "contrib": 1182
      },
      {
       "id": 4791,
@@ -2163,15 +2177,15 @@
     "unverified": false
    },
    "eastern-plaguelands/Plague Monstrosity": {
-    "total": 1175,
+    "total": 1179,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.048,
       "qty": 1,
-      "unit": 20291,
-      "contrib": 974
+      "unit": 20377,
+      "contrib": 978
      },
      {
       "id": 4791,
@@ -2186,38 +2200,38 @@
     "unverified": false
    },
    "eastern-plaguelands/Rotting Behemoth": {
-    "total": 6007,
+    "total": 6589,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.023,
       "qty": 1,
-      "unit": 23750,
-      "contrib": 546
+      "unit": 56914,
+      "contrib": 1309
      },
      {
       "id": 13496,
       "name": "Recipe: Greater Nature Protection Potion",
       "rate": 0.019,
       "qty": 1,
-      "unit": 284999,
-      "contrib": 5415
+      "unit": 275498,
+      "contrib": 5234
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Plague Ravager": {
-    "total": 862,
+    "total": 864,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.032,
       "qty": 1,
-      "unit": 20291,
-      "contrib": 649
+      "unit": 20377,
+      "contrib": 652
      },
      {
       "id": 4791,
@@ -2232,106 +2246,106 @@
     "unverified": false
    },
    "eastern-plaguelands/Mossflayer Scout": {
-    "total": 180,
+    "total": 230,
     "parts": [
      {
       "id": 12804,
       "name": "Powerful Mojo",
       "rate": 0.05,
       "qty": 1,
-      "unit": 3596,
-      "contrib": 180
+      "unit": 4609,
+      "contrib": 230
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Mossflayer Shadowhunter": {
-    "total": 173,
+    "total": 221,
     "parts": [
      {
       "id": 12804,
       "name": "Powerful Mojo",
       "rate": 0.048,
       "qty": 1,
-      "unit": 3596,
-      "contrib": 173
+      "unit": 4609,
+      "contrib": 221
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Mossflayer Cannibal": {
-    "total": 144,
+    "total": 184,
     "parts": [
      {
       "id": 12804,
       "name": "Powerful Mojo",
       "rate": 0.04,
       "qty": 1,
-      "unit": 3596,
-      "contrib": 144
+      "unit": 4609,
+      "contrib": 184
      }
     ],
     "missing": [],
     "unverified": false
    },
    "burning-steppes/Greater Obsidian Elemental": {
-    "total": 1229,
+    "total": 1054,
     "parts": [
      {
       "id": 7076,
       "name": "Essence of Earth",
       "rate": 0.041,
       "qty": 1,
-      "unit": 21171,
-      "contrib": 868
+      "unit": 18207,
+      "contrib": 746
      },
      {
       "id": 7067,
       "name": "Elemental Earth",
       "rate": 0.055,
       "qty": 1,
-      "unit": 6555,
-      "contrib": 361
+      "unit": 5596,
+      "contrib": 308
      }
     ],
     "missing": [],
     "unverified": false
    },
    "burning-steppes/Blackrock Slayer": {
-    "total": 1302,
+    "total": 1127,
     "parts": [
      {
       "id": 13476,
       "name": "Recipe: Mighty Rage Potion",
       "rate": 0.038,
       "qty": 1,
-      "unit": 23750,
-      "contrib": 902
+      "unit": 19855,
+      "contrib": 754
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.346,
       "qty": 2,
-      "unit": 510,
-      "contrib": 353
+      "unit": 471,
+      "contrib": 326
      }
     ],
     "missing": [],
     "unverified": false
    },
    "burning-steppes/Blackrock Battlemaster": {
-    "total": 416,
+    "total": 388,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.357,
       "qty": 2,
-      "unit": 510,
-      "contrib": 364
+      "unit": 471,
+      "contrib": 336
      },
      {
       "id": 15774,
@@ -2348,15 +2362,15 @@
     "unverified": false
    },
    "burning-steppes/Thaurissan Firewalker": {
-    "total": 226,
+    "total": 211,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.251,
       "qty": 1.5,
-      "unit": 510,
-      "contrib": 192
+      "unit": 471,
+      "contrib": 177
      },
      {
       "id": 14490,
@@ -2373,53 +2387,53 @@
     "unverified": false
    },
    "silithus/Sand Skitterer": {
-    "total": 1743,
+    "total": 2341,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.134,
       "qty": 1,
-      "unit": 9498,
-      "contrib": 1273
+      "unit": 15904,
+      "contrib": 2131
      },
      {
       "id": 4337,
       "name": "Thick Spider's Silk",
       "rate": 0.236,
       "qty": 1,
-      "unit": 1994,
-      "contrib": 471
+      "unit": 889,
+      "contrib": 210
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Rock Stalker": {
-    "total": 1686,
+    "total": 2257,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.129,
       "qty": 1,
-      "unit": 9498,
-      "contrib": 1225
+      "unit": 15904,
+      "contrib": 2052
      },
      {
       "id": 4337,
       "name": "Thick Spider's Silk",
       "rate": 0.231,
       "qty": 1,
-      "unit": 1994,
-      "contrib": 461
+      "unit": 889,
+      "contrib": 205
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Cyclone Warrior": {
-    "total": 1829,
+    "total": 1606,
     "parts": [
      {
       "id": 7069,
@@ -2434,15 +2448,15 @@
       "name": "Essence of Air",
       "rate": 0.112,
       "qty": 1,
-      "unit": 7599,
-      "contrib": 851
+      "unit": 5605,
+      "contrib": 628
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Dust Stormer": {
-    "total": 1619,
+    "total": 1476,
     "parts": [
      {
       "id": 7069,
@@ -2457,61 +2471,61 @@
       "name": "Essence of Air",
       "rate": 0.072,
       "qty": 1,
-      "unit": 7599,
-      "contrib": 547
+      "unit": 5605,
+      "contrib": 404
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Desert Rumbler": {
-    "total": 857,
+    "total": 735,
     "parts": [
      {
       "id": 7076,
       "name": "Essence of Earth",
       "rate": 0.025,
       "qty": 1,
-      "unit": 21171,
-      "contrib": 529
+      "unit": 18207,
+      "contrib": 455
      },
      {
       "id": 7067,
       "name": "Elemental Earth",
       "rate": 0.05,
       "qty": 1,
-      "unit": 6555,
-      "contrib": 328
+      "unit": 5596,
+      "contrib": 280
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Dredge Striker": {
-    "total": 697,
+    "total": 529,
     "parts": [
      {
       "id": 20424,
       "name": "Sandworm Meat",
       "rate": 0.39,
       "qty": 1,
-      "unit": 1786,
-      "contrib": 697
+      "unit": 1357,
+      "contrib": 529
      }
     ],
     "missing": [],
     "unverified": false
    },
    "felwood/Toxic Horror": {
-    "total": 1645,
+    "total": 1651,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.072,
       "qty": 1,
-      "unit": 20291,
-      "contrib": 1461
+      "unit": 20377,
+      "contrib": 1467
      },
      {
       "id": 4791,
@@ -2526,282 +2540,282 @@
     "unverified": false
    },
    "felwood/Warpwood Shredder": {
-    "total": 624,
+    "total": 1297,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.021,
       "qty": 1,
-      "unit": 23750,
-      "contrib": 499
+      "unit": 56914,
+      "contrib": 1195
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.028,
       "qty": 1,
-      "unit": 3324,
-      "contrib": 93
+      "unit": 2500,
+      "contrib": 70
      }
     ],
     "missing": [],
     "unverified": false
    },
    "felwood/Entropic Beast": {
-    "total": 695,
+    "total": 805,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.077,
       "qty": 1,
-      "unit": 9024,
-      "contrib": 695
+      "unit": 10450,
+      "contrib": 805
      }
     ],
     "missing": [],
     "unverified": false
    },
    "felwood/Jadefire Felsworn": {
-    "total": 216,
+    "total": 249,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.035,
       "qty": 1,
-      "unit": 6174,
-      "contrib": 216
+      "unit": 7122,
+      "contrib": 249
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Plague Lurker": {
-    "total": 1835,
+    "total": 2440,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.139,
       "qty": 1,
-      "unit": 9498,
-      "contrib": 1320
+      "unit": 15904,
+      "contrib": 2211
      },
      {
       "id": 4337,
       "name": "Thick Spider's Silk",
       "rate": 0.258,
       "qty": 1,
-      "unit": 1994,
-      "contrib": 514
+      "unit": 889,
+      "contrib": 229
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Venom Mist Lurker": {
-    "total": 1609,
+    "total": 2106,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.119,
       "qty": 1,
-      "unit": 9498,
-      "contrib": 1130
+      "unit": 15904,
+      "contrib": 1893
      },
      {
       "id": 4337,
       "name": "Thick Spider's Silk",
       "rate": 0.24,
       "qty": 1,
-      "unit": 1994,
-      "contrib": 479
+      "unit": 889,
+      "contrib": 213
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Carrion Lurker": {
-    "total": 1350,
+    "total": 2153,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.123,
       "qty": 1,
-      "unit": 9498,
-      "contrib": 1168
+      "unit": 15904,
+      "contrib": 1956
      },
      {
       "id": 10285,
       "name": "Shadow Silk",
       "rate": 0.191,
       "qty": 1,
-      "unit": 950,
-      "contrib": 181
+      "unit": 1031,
+      "contrib": 197
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Scarlet Spellbinder": {
-    "total": 488,
+    "total": 433,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.346,
       "qty": 2,
-      "unit": 510,
-      "contrib": 353
+      "unit": 471,
+      "contrib": 326
      },
      {
       "id": 13444,
       "name": "Major Mana Potion",
       "rate": 0.014,
       "qty": 1,
-      "unit": 7924,
-      "contrib": 111
+      "unit": 5911,
+      "contrib": 83
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Slavering Ghoul": {
-    "total": 292,
+    "total": 256,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.235,
       "qty": 1.5,
-      "unit": 510,
-      "contrib": 180
+      "unit": 471,
+      "contrib": 166
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.027,
       "qty": 1,
-      "unit": 3324,
-      "contrib": 90
+      "unit": 2500,
+      "contrib": 68
      }
     ],
     "missing": [],
     "unverified": false
    },
    "winterspring/Timbermaw Mystic": {
-    "total": 1612,
+    "total": 1449,
     "parts": [
      {
       "id": 11737,
       "name": "Libram of Voracity",
       "rate": 0.005,
       "qty": 1,
-      "unit": 265905,
-      "contrib": 1330
+      "unit": 236360,
+      "contrib": 1182
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.261,
       "qty": 1.5,
-      "unit": 510,
-      "contrib": 200
+      "unit": 471,
+      "contrib": 184
      }
     ],
     "missing": [],
     "unverified": false
    },
    "winterspring/Winterfall Ursa": {
-    "total": 569,
+    "total": 531,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.044,
       "qty": 1,
-      "unit": 3937,
-      "contrib": 173
+      "unit": 3677,
+      "contrib": 162
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.341,
       "qty": 2,
-      "unit": 510,
-      "contrib": 348
+      "unit": 471,
+      "contrib": 321
      }
     ],
     "missing": [],
     "unverified": false
    },
    "winterspring/Winterfall Shaman": {
-    "total": 559,
+    "total": 520,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.046,
       "qty": 1,
-      "unit": 3937,
-      "contrib": 181
+      "unit": 3677,
+      "contrib": 169
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.341,
       "qty": 2,
-      "unit": 510,
-      "contrib": 348
+      "unit": 471,
+      "contrib": 321
      }
     ],
     "missing": [],
     "unverified": false
    },
    "winterspring/Winterfall Den Watcher": {
-    "total": 539,
+    "total": 415,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.046,
       "qty": 1,
-      "unit": 3937,
-      "contrib": 181
+      "unit": 3677,
+      "contrib": 169
      },
      {
       "id": 15747,
       "name": "Pattern: Frostsaber Leggings",
       "rate": 0.038,
       "qty": 1,
-      "unit": 8265,
-      "contrib": 314
+      "unit": 5319,
+      "contrib": 202
      }
     ],
     "missing": [],
     "unverified": false
    },
    "winterspring/Winterfall Totemic": {
-    "total": 541,
+    "total": 529,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.047,
       "qty": 1,
-      "unit": 3937,
-      "contrib": 185
+      "unit": 3677,
+      "contrib": 173
      },
      {
       "id": 15761,
       "name": "Pattern: Frostsaber Gloves",
       "rate": 0.04,
       "qty": 1,
-      "unit": 8453,
+      "unit": 8452,
       "contrib": 338
      }
     ],
@@ -2809,255 +2823,253 @@
     "unverified": false
    },
    "winterspring/Anguished Highborne": {
-    "total": 205,
+    "total": 1130,
     "parts": [
      {
       "id": 16223,
       "name": "Formula: Enchant Weapon - Icy Chill",
       "rate": 0.009,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 104310,
+      "contrib": 939
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.234,
       "qty": 1.5,
-      "unit": 510,
-      "contrib": 179
+      "unit": 471,
+      "contrib": 165
      }
     ],
-    "missing": [
-     "Formula: Enchant Weapon - Icy Chill"
-    ],
+    "missing": [],
     "unverified": false
    },
    "azshara/Legashi Rogue": {
-    "total": 671,
+    "total": 715,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.05,
       "qty": 1,
-      "unit": 6174,
-      "contrib": 309
+      "unit": 7122,
+      "contrib": 356
      },
      {
       "id": 13491,
       "name": "Recipe: Elixir of the Mongoose",
       "rate": 0.036,
       "qty": 1,
-      "unit": 9310,
-      "contrib": 335
+      "unit": 9214,
+      "contrib": 332
      }
     ],
     "missing": [],
     "unverified": false
    },
    "azshara/Legashi Satyr": {
-    "total": 432,
+    "total": 453,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.038,
       "qty": 1,
-      "unit": 6174,
-      "contrib": 235
+      "unit": 7122,
+      "contrib": 271
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.247,
       "qty": 1.5,
-      "unit": 510,
-      "contrib": 189
+      "unit": 471,
+      "contrib": 175
      }
     ],
     "missing": [],
     "unverified": false
    },
    "azshara/Legashi Hellcaller": {
-    "total": 427,
+    "total": 449,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.038,
       "qty": 1,
-      "unit": 6174,
-      "contrib": 235
+      "unit": 7122,
+      "contrib": 271
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.244,
       "qty": 1.5,
-      "unit": 510,
-      "contrib": 187
+      "unit": 471,
+      "contrib": 172
      }
     ],
     "missing": [],
     "unverified": false
    },
    "deadwind-pass/Deadwind Warlock": {
-    "total": 463,
+    "total": 416,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.353,
       "qty": 2,
-      "unit": 510,
-      "contrib": 360
+      "unit": 471,
+      "contrib": 333
      },
      {
       "id": 13444,
       "name": "Major Mana Potion",
       "rate": 0.01,
       "qty": 1,
-      "unit": 7924,
-      "contrib": 79
+      "unit": 5911,
+      "contrib": 59
      }
     ],
     "missing": [],
     "unverified": false
    },
    "deadwind-pass/Sky Shadow": {
-    "total": 723,
+    "total": 466,
     "parts": [
      {
       "id": 3404,
       "name": "Buzzard Wing",
       "rate": 0.42,
       "qty": 1.5,
-      "unit": 281,
-      "contrib": 177
+      "unit": 450,
+      "contrib": 284
      },
      {
       "id": 15420,
       "name": "Ironfeather",
       "rate": 0.495,
       "qty": 2,
-      "unit": 551,
-      "contrib": 545
+      "unit": 184,
+      "contrib": 182
      }
     ],
     "missing": [],
     "unverified": false
    },
    "deadwind-pass/Wailing Spectre": {
-    "total": 471,
+    "total": 421,
     "parts": [
      {
       "id": 13444,
       "name": "Major Mana Potion",
       "rate": 0.013,
       "qty": 1,
-      "unit": 7924,
-      "contrib": 103
+      "unit": 5911,
+      "contrib": 77
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.029,
       "qty": 1,
-      "unit": 3324,
-      "contrib": 96
+      "unit": 2500,
+      "contrib": 72
      }
     ],
     "missing": [],
     "unverified": false
    },
    "ungoro-crater/Tar Lurker": {
-    "total": 598,
+    "total": 1238,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.02,
       "qty": 1,
-      "unit": 23750,
-      "contrib": 475
+      "unit": 56914,
+      "contrib": 1138
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.028,
       "qty": 1,
-      "unit": 3324,
-      "contrib": 93
+      "unit": 2500,
+      "contrib": 70
      }
     ],
     "missing": [],
     "unverified": false
    },
    "ungoro-crater/Tar Lord": {
-    "total": 510,
+    "total": 1052,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.017,
       "qty": 1,
-      "unit": 23750,
-      "contrib": 404
+      "unit": 56914,
+      "contrib": 968
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.027,
       "qty": 1,
-      "unit": 3324,
-      "contrib": 90
+      "unit": 2500,
+      "contrib": 68
      }
     ],
     "missing": [],
     "unverified": false
    },
    "ungoro-crater/Scorching Elemental": {
-    "total": 866,
+    "total": 842,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.069,
       "qty": 1,
-      "unit": 9024,
-      "contrib": 623
+      "unit": 10450,
+      "contrib": 721
      },
      {
       "id": 7078,
       "name": "Essence of Fire",
       "rate": 0.032,
       "qty": 1,
-      "unit": 7598,
-      "contrib": 243
+      "unit": 3786,
+      "contrib": 121
      }
     ],
     "missing": [],
     "unverified": false
    },
    "ungoro-crater/Living Blaze": {
-    "total": 840,
+    "total": 818,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.067,
       "qty": 1,
-      "unit": 9024,
-      "contrib": 605
+      "unit": 10450,
+      "contrib": 700
      },
      {
       "id": 7078,
       "name": "Essence of Fire",
       "rate": 0.031,
       "qty": 1,
-      "unit": 7598,
-      "contrib": 236
+      "unit": 3786,
+      "contrib": 117
      }
     ],
     "missing": [],
@@ -3081,38 +3093,38 @@
   },
   "horde": {
    "eastern-plaguelands/Scourge Warder": {
-    "total": 3260,
+    "total": 2990,
     "parts": [
      {
       "id": 12808,
       "name": "Essence of Undeath",
       "rate": 0.853,
       "qty": 1,
-      "unit": 3603,
-      "contrib": 3073
+      "unit": 3224,
+      "contrib": 2750
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.229,
       "qty": 1.5,
-      "unit": 473,
-      "contrib": 162
+      "unit": 630,
+      "contrib": 216
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Blighted Horror": {
-    "total": 1808,
+    "total": 1753,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.058,
       "qty": 1,
-      "unit": 27360,
-      "contrib": 1587
+      "unit": 26409,
+      "contrib": 1532
      },
      {
       "id": 4791,
@@ -3127,15 +3139,15 @@
     "unverified": false
    },
    "eastern-plaguelands/Plague Monstrosity": {
-    "total": 1526,
+    "total": 1480,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.048,
       "qty": 1,
-      "unit": 27360,
-      "contrib": 1313
+      "unit": 26409,
+      "contrib": 1268
      },
      {
       "id": 4791,
@@ -3150,38 +3162,38 @@
     "unverified": false
    },
    "eastern-plaguelands/Rotting Behemoth": {
-    "total": 19296,
+    "total": 18186,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.023,
       "qty": 1,
-      "unit": 52249,
-      "contrib": 1202
+      "unit": 37905,
+      "contrib": 872
      },
      {
       "id": 13496,
       "name": "Recipe: Greater Nature Protection Potion",
       "rate": 0.019,
       "qty": 1,
-      "unit": 949905,
-      "contrib": 18048
+      "unit": 908833,
+      "contrib": 17268
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Plague Ravager": {
-    "total": 1100,
+    "total": 1069,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.032,
       "qty": 1,
-      "unit": 27360,
-      "contrib": 876
+      "unit": 26409,
+      "contrib": 845
      },
      {
       "id": 4791,
@@ -3196,106 +3208,106 @@
     "unverified": false
    },
    "eastern-plaguelands/Mossflayer Scout": {
-    "total": 328,
+    "total": 318,
     "parts": [
      {
       "id": 12804,
       "name": "Powerful Mojo",
       "rate": 0.05,
       "qty": 1,
-      "unit": 6553,
-      "contrib": 328
+      "unit": 6360,
+      "contrib": 318
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Mossflayer Shadowhunter": {
-    "total": 315,
+    "total": 305,
     "parts": [
      {
       "id": 12804,
       "name": "Powerful Mojo",
       "rate": 0.048,
       "qty": 1,
-      "unit": 6553,
-      "contrib": 315
+      "unit": 6360,
+      "contrib": 305
      }
     ],
     "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Mossflayer Cannibal": {
-    "total": 262,
+    "total": 254,
     "parts": [
      {
       "id": 12804,
       "name": "Powerful Mojo",
       "rate": 0.04,
       "qty": 1,
-      "unit": 6553,
-      "contrib": 262
+      "unit": 6360,
+      "contrib": 254
      }
     ],
     "missing": [],
     "unverified": false
    },
    "burning-steppes/Greater Obsidian Elemental": {
-    "total": 884,
+    "total": 1650,
     "parts": [
      {
       "id": 7076,
       "name": "Essence of Earth",
       "rate": 0.041,
       "qty": 1,
-      "unit": 17575,
-      "contrib": 721
+      "unit": 36668,
+      "contrib": 1503
      },
      {
       "id": 7067,
       "name": "Elemental Earth",
       "rate": 0.055,
       "qty": 1,
-      "unit": 2976,
-      "contrib": 164
+      "unit": 2660,
+      "contrib": 146
      }
     ],
     "missing": [],
     "unverified": false
    },
    "burning-steppes/Blackrock Slayer": {
-    "total": 4869,
+    "total": 7522,
     "parts": [
      {
       "id": 13476,
       "name": "Recipe: Mighty Rage Potion",
       "rate": 0.038,
       "qty": 1,
-      "unit": 118275,
-      "contrib": 4494
+      "unit": 185249,
+      "contrib": 7039
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.346,
       "qty": 2,
-      "unit": 473,
-      "contrib": 327
+      "unit": 630,
+      "contrib": 436
      }
     ],
     "missing": [],
     "unverified": false
    },
    "burning-steppes/Blackrock Battlemaster": {
-    "total": 390,
+    "total": 502,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.357,
       "qty": 2,
-      "unit": 473,
-      "contrib": 338
+      "unit": 630,
+      "contrib": 450
      },
      {
       "id": 15774,
@@ -3312,15 +3324,15 @@
     "unverified": false
    },
    "burning-steppes/Thaurissan Firewalker": {
-    "total": 1162,
+    "total": 1221,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.251,
       "qty": 1.5,
-      "unit": 473,
-      "contrib": 178
+      "unit": 630,
+      "contrib": 237
      },
      {
       "id": 14490,
@@ -3335,145 +3347,145 @@
     "unverified": false
    },
    "silithus/Sand Skitterer": {
-    "total": 1444,
+    "total": 1374,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.134,
       "qty": 1,
-      "unit": 9497,
-      "contrib": 1273
+      "unit": 9001,
+      "contrib": 1206
      },
      {
       "id": 4337,
       "name": "Thick Spider's Silk",
       "rate": 0.236,
       "qty": 1,
-      "unit": 728,
-      "contrib": 172
-     }
-    ],
-    "missing": [],
-    "unverified": false
-   },
-   "silithus/Rock Stalker": {
-    "total": 1393,
-    "parts": [
-     {
-      "id": 14227,
-      "name": "Ironweb Spider Silk",
-      "rate": 0.129,
-      "qty": 1,
-      "unit": 9497,
-      "contrib": 1225
-     },
-     {
-      "id": 4337,
-      "name": "Thick Spider's Silk",
-      "rate": 0.231,
-      "qty": 1,
-      "unit": 728,
+      "unit": 712,
       "contrib": 168
      }
     ],
     "missing": [],
     "unverified": false
    },
+   "silithus/Rock Stalker": {
+    "total": 1326,
+    "parts": [
+     {
+      "id": 14227,
+      "name": "Ironweb Spider Silk",
+      "rate": 0.129,
+      "qty": 1,
+      "unit": 9001,
+      "contrib": 1161
+     },
+     {
+      "id": 4337,
+      "name": "Thick Spider's Silk",
+      "rate": 0.231,
+      "qty": 1,
+      "unit": 712,
+      "contrib": 164
+     }
+    ],
+    "missing": [],
+    "unverified": false
+   },
    "silithus/Cyclone Warrior": {
-    "total": 2220,
+    "total": 1387,
     "parts": [
      {
       "id": 7069,
       "name": "Elemental Air",
       "rate": 0.104,
       "qty": 1,
-      "unit": 16674,
-      "contrib": 1734
+      "unit": 9016,
+      "contrib": 938
      },
      {
       "id": 7082,
       "name": "Essence of Air",
       "rate": 0.112,
       "qty": 1,
-      "unit": 4336,
-      "contrib": 486
+      "unit": 4014,
+      "contrib": 450
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Dust Stormer": {
-    "total": 2213,
+    "total": 1317,
     "parts": [
      {
       "id": 7069,
       "name": "Elemental Air",
       "rate": 0.114,
       "qty": 1,
-      "unit": 16674,
-      "contrib": 1901
+      "unit": 9016,
+      "contrib": 1028
      },
      {
       "id": 7082,
       "name": "Essence of Air",
       "rate": 0.072,
       "qty": 1,
-      "unit": 4336,
-      "contrib": 312
+      "unit": 4014,
+      "contrib": 289
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Desert Rumbler": {
-    "total": 588,
+    "total": 1050,
     "parts": [
      {
       "id": 7076,
       "name": "Essence of Earth",
       "rate": 0.025,
       "qty": 1,
-      "unit": 17575,
-      "contrib": 439
+      "unit": 36668,
+      "contrib": 917
      },
      {
       "id": 7067,
       "name": "Elemental Earth",
       "rate": 0.05,
       "qty": 1,
-      "unit": 2976,
-      "contrib": 149
+      "unit": 2660,
+      "contrib": 133
      }
     ],
     "missing": [],
     "unverified": false
    },
    "silithus/Dredge Striker": {
-    "total": 556,
+    "total": 555,
     "parts": [
      {
       "id": 20424,
       "name": "Sandworm Meat",
       "rate": 0.39,
       "qty": 1,
-      "unit": 1425,
-      "contrib": 556
+      "unit": 1423,
+      "contrib": 555
      }
     ],
     "missing": [],
     "unverified": false
    },
    "felwood/Toxic Horror": {
-    "total": 2164,
+    "total": 2095,
     "parts": [
      {
       "id": 7080,
       "name": "Essence of Water",
       "rate": 0.072,
       "qty": 1,
-      "unit": 27360,
-      "contrib": 1970
+      "unit": 26409,
+      "contrib": 1901
      },
      {
       "id": 4791,
@@ -3488,22 +3500,22 @@
     "unverified": false
    },
    "felwood/Warpwood Shredder": {
-    "total": 1209,
+    "total": 908,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.021,
       "qty": 1,
-      "unit": 52249,
-      "contrib": 1097
+      "unit": 37905,
+      "contrib": 796
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.028,
       "qty": 1,
-      "unit": 2847,
+      "unit": 2844,
       "contrib": 80
      }
     ],
@@ -3511,91 +3523,91 @@
     "unverified": false
    },
    "felwood/Entropic Beast": {
-    "total": 1083,
+    "total": 731,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.077,
       "qty": 1,
-      "unit": 14059,
-      "contrib": 1083
+      "unit": 9499,
+      "contrib": 731
      }
     ],
     "missing": [],
     "unverified": false
    },
    "felwood/Jadefire Felsworn": {
-    "total": 259,
+    "total": 233,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.035,
       "qty": 1,
-      "unit": 7408,
-      "contrib": 259
+      "unit": 6650,
+      "contrib": 233
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Plague Lurker": {
-    "total": 1508,
+    "total": 1435,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.139,
       "qty": 1,
-      "unit": 9497,
-      "contrib": 1320
+      "unit": 9001,
+      "contrib": 1251
      },
      {
       "id": 4337,
       "name": "Thick Spider's Silk",
       "rate": 0.258,
       "qty": 1,
-      "unit": 728,
-      "contrib": 188
+      "unit": 712,
+      "contrib": 184
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Venom Mist Lurker": {
-    "total": 1305,
+    "total": 1242,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.119,
       "qty": 1,
-      "unit": 9497,
-      "contrib": 1130
+      "unit": 9001,
+      "contrib": 1071
      },
      {
       "id": 4337,
       "name": "Thick Spider's Silk",
       "rate": 0.24,
       "qty": 1,
-      "unit": 728,
-      "contrib": 175
+      "unit": 712,
+      "contrib": 171
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Carrion Lurker": {
-    "total": 1349,
+    "total": 1288,
     "parts": [
      {
       "id": 14227,
       "name": "Ironweb Spider Silk",
       "rate": 0.123,
       "qty": 1,
-      "unit": 9497,
-      "contrib": 1168
+      "unit": 9001,
+      "contrib": 1107
      },
      {
       "id": 10285,
@@ -3610,45 +3622,45 @@
     "unverified": false
    },
    "western-plaguelands/Scarlet Spellbinder": {
-    "total": 460,
+    "total": 556,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.346,
       "qty": 2,
-      "unit": 473,
-      "contrib": 327
+      "unit": 630,
+      "contrib": 436
      },
      {
       "id": 13444,
       "name": "Major Mana Potion",
       "rate": 0.014,
       "qty": 1,
-      "unit": 7753,
-      "contrib": 109
+      "unit": 6858,
+      "contrib": 96
      }
     ],
     "missing": [],
     "unverified": false
    },
    "western-plaguelands/Slavering Ghoul": {
-    "total": 266,
+    "total": 321,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.235,
       "qty": 1.5,
-      "unit": 473,
-      "contrib": 167
+      "unit": 630,
+      "contrib": 222
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.027,
       "qty": 1,
-      "unit": 2847,
+      "unit": 2844,
       "contrib": 77
      }
     ],
@@ -3656,86 +3668,84 @@
     "unverified": false
    },
    "winterspring/Timbermaw Mystic": {
-    "total": 268,
+    "total": 1232,
     "parts": [
      {
       "id": 11737,
       "name": "Libram of Voracity",
       "rate": 0.005,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 180500,
+      "contrib": 902
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.261,
       "qty": 1.5,
-      "unit": 473,
-      "contrib": 185
+      "unit": 630,
+      "contrib": 247
      }
     ],
-    "missing": [
-     "Libram of Voracity"
-    ],
+    "missing": [],
     "unverified": false
    },
    "winterspring/Winterfall Ursa": {
-    "total": 500,
+    "total": 666,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.044,
       "qty": 1,
-      "unit": 2944,
-      "contrib": 130
+      "unit": 4272,
+      "contrib": 188
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.341,
       "qty": 2,
-      "unit": 473,
-      "contrib": 323
+      "unit": 630,
+      "contrib": 430
      }
     ],
     "missing": [],
     "unverified": false
    },
    "winterspring/Winterfall Shaman": {
-    "total": 488,
+    "total": 656,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.046,
       "qty": 1,
-      "unit": 2944,
-      "contrib": 135
+      "unit": 4272,
+      "contrib": 197
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.341,
       "qty": 2,
-      "unit": 473,
-      "contrib": 323
+      "unit": 630,
+      "contrib": 430
      }
     ],
     "missing": [],
     "unverified": false
    },
    "winterspring/Winterfall Den Watcher": {
-    "total": 360,
+    "total": 421,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.046,
       "qty": 1,
-      "unit": 2944,
-      "contrib": 135
+      "unit": 4272,
+      "contrib": 197
      },
      {
       "id": 15747,
@@ -3750,15 +3760,15 @@
     "unverified": false
    },
    "winterspring/Winterfall Totemic": {
-    "total": 429,
+    "total": 491,
     "parts": [
      {
       "id": 12820,
       "name": "Winterfall Firewater",
       "rate": 0.047,
       "qty": 1,
-      "unit": 2944,
-      "contrib": 138
+      "unit": 4272,
+      "contrib": 201
      },
      {
       "id": 15761,
@@ -3773,7 +3783,7 @@
     "unverified": false
    },
    "winterspring/Anguished Highborne": {
-    "total": 192,
+    "total": 247,
     "parts": [
      {
       "id": 16223,
@@ -3788,8 +3798,8 @@
       "name": "Runecloth",
       "rate": 0.234,
       "qty": 1.5,
-      "unit": 473,
-      "contrib": 166
+      "unit": 630,
+      "contrib": 221
      }
     ],
     "missing": [
@@ -3798,160 +3808,160 @@
     "unverified": false
    },
    "azshara/Legashi Rogue": {
-    "total": 770,
+    "total": 1386,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.05,
       "qty": 1,
-      "unit": 7408,
-      "contrib": 370
+      "unit": 6650,
+      "contrib": 332
      },
      {
       "id": 13491,
       "name": "Recipe: Elixir of the Mongoose",
       "rate": 0.036,
       "qty": 1,
-      "unit": 10356,
-      "contrib": 373
+      "unit": 28500,
+      "contrib": 1026
      }
     ],
     "missing": [],
     "unverified": false
    },
    "azshara/Legashi Satyr": {
-    "total": 465,
+    "total": 494,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.038,
       "qty": 1,
-      "unit": 7408,
-      "contrib": 282
+      "unit": 6650,
+      "contrib": 253
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.247,
       "qty": 1.5,
-      "unit": 473,
-      "contrib": 175
+      "unit": 630,
+      "contrib": 233
      }
     ],
     "missing": [],
     "unverified": false
    },
    "azshara/Legashi Hellcaller": {
-    "total": 461,
+    "total": 489,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.038,
       "qty": 1,
-      "unit": 7408,
-      "contrib": 282
+      "unit": 6650,
+      "contrib": 253
      },
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.244,
       "qty": 1.5,
-      "unit": 473,
-      "contrib": 173
+      "unit": 630,
+      "contrib": 231
      }
     ],
     "missing": [],
     "unverified": false
    },
    "deadwind-pass/Deadwind Warlock": {
-    "total": 435,
+    "total": 537,
     "parts": [
      {
       "id": 14047,
       "name": "Runecloth",
       "rate": 0.353,
       "qty": 2,
-      "unit": 473,
-      "contrib": 334
+      "unit": 630,
+      "contrib": 445
      },
      {
       "id": 13444,
       "name": "Major Mana Potion",
       "rate": 0.01,
       "qty": 1,
-      "unit": 7753,
-      "contrib": 78
+      "unit": 6858,
+      "contrib": 69
      }
     ],
     "missing": [],
     "unverified": false
    },
    "deadwind-pass/Sky Shadow": {
-    "total": 449,
+    "total": 398,
     "parts": [
      {
       "id": 3404,
       "name": "Buzzard Wing",
       "rate": 0.42,
       "qty": 1.5,
-      "unit": 423,
-      "contrib": 266
+      "unit": 357,
+      "contrib": 225
      },
      {
       "id": 15420,
       "name": "Ironfeather",
       "rate": 0.495,
       "qty": 2,
-      "unit": 184,
-      "contrib": 182
+      "unit": 175,
+      "contrib": 173
      }
     ],
     "missing": [],
     "unverified": false
    },
    "deadwind-pass/Wailing Spectre": {
-    "total": 455,
+    "total": 444,
     "parts": [
      {
       "id": 13444,
       "name": "Major Mana Potion",
       "rate": 0.013,
       "qty": 1,
-      "unit": 7753,
-      "contrib": 101
+      "unit": 6858,
+      "contrib": 89
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.029,
       "qty": 1,
-      "unit": 2847,
-      "contrib": 83
+      "unit": 2844,
+      "contrib": 82
      }
     ],
     "missing": [],
     "unverified": false
    },
    "ungoro-crater/Tar Lurker": {
-    "total": 1155,
+    "total": 868,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.02,
       "qty": 1,
-      "unit": 52249,
-      "contrib": 1045
+      "unit": 37905,
+      "contrib": 758
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.028,
       "qty": 1,
-      "unit": 2847,
+      "unit": 2844,
       "contrib": 80
      }
     ],
@@ -3959,22 +3969,22 @@
     "unverified": false
    },
    "ungoro-crater/Tar Lord": {
-    "total": 982,
+    "total": 738,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.017,
       "qty": 1,
-      "unit": 52249,
-      "contrib": 888
+      "unit": 37905,
+      "contrib": 644
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.027,
       "qty": 1,
-      "unit": 2847,
+      "unit": 2844,
       "contrib": 77
      }
     ],
@@ -3982,46 +3992,46 @@
     "unverified": false
    },
    "ungoro-crater/Scorching Elemental": {
-    "total": 1396,
+    "total": 825,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.069,
       "qty": 1,
-      "unit": 14059,
-      "contrib": 970
+      "unit": 9499,
+      "contrib": 655
      },
      {
       "id": 7078,
       "name": "Essence of Fire",
       "rate": 0.032,
       "qty": 1,
-      "unit": 13298,
-      "contrib": 426
+      "unit": 5314,
+      "contrib": 170
      }
     ],
     "missing": [],
     "unverified": false
    },
    "ungoro-crater/Living Blaze": {
-    "total": 1354,
+    "total": 801,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.067,
       "qty": 1,
-      "unit": 14059,
-      "contrib": 942
+      "unit": 9499,
+      "contrib": 636
      },
      {
       "id": 7078,
       "name": "Essence of Fire",
       "rate": 0.031,
       "qty": 1,
-      "unit": 13298,
-      "contrib": 412
+      "unit": 5314,
+      "contrib": 165
      }
     ],
     "missing": [],
@@ -4045,15 +4055,15 @@
   },
   "neutral": {
    "eastern-plaguelands/Scourge Warder": {
-    "total": 283,
+    "total": 2795,
     "parts": [
      {
       "id": 12808,
       "name": "Essence of Undeath",
       "rate": 0.853,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 2945,
+      "contrib": 2512
      },
      {
       "id": 14047,
@@ -4064,9 +4074,7 @@
       "contrib": 259
      }
     ],
-    "missing": [
-     "Essence of Undeath"
-    ],
+    "missing": [],
     "unverified": false
    },
    "eastern-plaguelands/Blighted Horror": {
@@ -4120,15 +4128,15 @@
     "unverified": false
    },
    "eastern-plaguelands/Rotting Behemoth": {
-    "total": 1029,
+    "total": 46,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.023,
       "qty": 1,
-      "unit": 42750,
-      "contrib": 983
+      "unit": null,
+      "contrib": 0
      },
      {
       "id": 13496,
@@ -4140,6 +4148,7 @@
      }
     ],
     "missing": [
+     "Living Essence",
      "Recipe: Greater Nature Protection Potion"
     ],
     "unverified": false
@@ -4221,7 +4230,7 @@
     "unverified": false
    },
    "burning-steppes/Greater Obsidian Elemental": {
-    "total": 350,
+    "total": 308,
     "parts": [
      {
       "id": 7076,
@@ -4236,8 +4245,8 @@
       "name": "Elemental Earth",
       "rate": 0.055,
       "qty": 1,
-      "unit": 6365,
-      "contrib": 350
+      "unit": 5605,
+      "contrib": 308
      }
     ],
     "missing": [
@@ -4321,7 +4330,7 @@
     "unverified": false
    },
    "silithus/Sand Skitterer": {
-    "total": 560,
+    "total": 0,
     "parts": [
      {
       "id": 14227,
@@ -4336,17 +4345,18 @@
       "name": "Thick Spider's Silk",
       "rate": 0.236,
       "qty": 1,
-      "unit": 2375,
-      "contrib": 560
+      "unit": null,
+      "contrib": 0
      }
     ],
     "missing": [
-     "Ironweb Spider Silk"
+     "Ironweb Spider Silk",
+     "Thick Spider's Silk"
     ],
     "unverified": false
    },
    "silithus/Rock Stalker": {
-    "total": 549,
+    "total": 0,
     "parts": [
      {
       "id": 14227,
@@ -4361,17 +4371,18 @@
       "name": "Thick Spider's Silk",
       "rate": 0.231,
       "qty": 1,
-      "unit": 2375,
-      "contrib": 549
+      "unit": null,
+      "contrib": 0
      }
     ],
     "missing": [
-     "Ironweb Spider Silk"
+     "Ironweb Spider Silk",
+     "Thick Spider's Silk"
     ],
     "unverified": false
    },
    "silithus/Cyclone Warrior": {
-    "total": 0,
+    "total": 74,
     "parts": [
      {
       "id": 7069,
@@ -4386,18 +4397,17 @@
       "name": "Essence of Air",
       "rate": 0.112,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 665,
+      "contrib": 74
      }
     ],
     "missing": [
-     "Elemental Air",
-     "Essence of Air"
+     "Elemental Air"
     ],
     "unverified": false
    },
    "silithus/Dust Stormer": {
-    "total": 0,
+    "total": 48,
     "parts": [
      {
       "id": 7069,
@@ -4412,18 +4422,17 @@
       "name": "Essence of Air",
       "rate": 0.072,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 665,
+      "contrib": 48
      }
     ],
     "missing": [
-     "Elemental Air",
-     "Essence of Air"
+     "Elemental Air"
     ],
     "unverified": false
    },
    "silithus/Desert Rumbler": {
-    "total": 318,
+    "total": 280,
     "parts": [
      {
       "id": 7076,
@@ -4438,8 +4447,8 @@
       "name": "Elemental Earth",
       "rate": 0.05,
       "qty": 1,
-      "unit": 6365,
-      "contrib": 318
+      "unit": 5605,
+      "contrib": 280
      }
     ],
     "missing": [
@@ -4488,62 +4497,65 @@
     "unverified": false
    },
    "felwood/Warpwood Shredder": {
-    "total": 1196,
+    "total": 32,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.021,
       "qty": 1,
-      "unit": 42750,
-      "contrib": 898
+      "unit": null,
+      "contrib": 0
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.028,
       "qty": 1,
-      "unit": 9500,
-      "contrib": 266
+      "unit": null,
+      "contrib": 0
      }
     ],
-    "missing": [],
+    "missing": [
+     "Living Essence",
+     "Major Healing Potion"
+    ],
     "unverified": false
    },
    "felwood/Entropic Beast": {
-    "total": 658,
+    "total": 0,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.077,
       "qty": 1,
-      "unit": 8550,
-      "contrib": 658
+      "unit": null,
+      "contrib": 0
      }
     ],
-    "missing": [],
+    "missing": [
+     "Heart of Fire"
+    ],
     "unverified": false
    },
    "felwood/Jadefire Felsworn": {
-    "total": 0,
+    "total": 313,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.035,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 8930,
+      "contrib": 313
      }
     ],
-    "missing": [
-     "Felcloth"
-    ],
+    "missing": [],
     "unverified": false
    },
    "western-plaguelands/Plague Lurker": {
-    "total": 613,
+    "total": 0,
     "parts": [
      {
       "id": 14227,
@@ -4558,17 +4570,18 @@
       "name": "Thick Spider's Silk",
       "rate": 0.258,
       "qty": 1,
-      "unit": 2375,
-      "contrib": 613
+      "unit": null,
+      "contrib": 0
      }
     ],
     "missing": [
-     "Ironweb Spider Silk"
+     "Ironweb Spider Silk",
+     "Thick Spider's Silk"
     ],
     "unverified": false
    },
    "western-plaguelands/Venom Mist Lurker": {
-    "total": 570,
+    "total": 0,
     "parts": [
      {
       "id": 14227,
@@ -4583,12 +4596,13 @@
       "name": "Thick Spider's Silk",
       "rate": 0.24,
       "qty": 1,
-      "unit": 2375,
-      "contrib": 570
+      "unit": null,
+      "contrib": 0
      }
     ],
     "missing": [
-     "Ironweb Spider Silk"
+     "Ironweb Spider Silk",
+     "Thick Spider's Silk"
     ],
     "unverified": false
    },
@@ -4643,7 +4657,7 @@
     "unverified": false
    },
    "western-plaguelands/Slavering Ghoul": {
-    "total": 545,
+    "total": 288,
     "parts": [
      {
       "id": 14047,
@@ -4658,11 +4672,13 @@
       "name": "Major Healing Potion",
       "rate": 0.027,
       "qty": 1,
-      "unit": 9500,
-      "contrib": 256
+      "unit": null,
+      "contrib": 0
      }
     ],
-    "missing": [],
+    "missing": [
+     "Major Healing Potion"
+    ],
     "unverified": false
    },
    "winterspring/Timbermaw Mystic": {
@@ -4812,40 +4828,40 @@
     "unverified": false
    },
    "azshara/Legashi Rogue": {
-    "total": 1053,
+    "total": 474,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.05,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 8930,
+      "contrib": 446
      },
      {
       "id": 13491,
       "name": "Recipe: Elixir of the Mongoose",
       "rate": 0.036,
       "qty": 1,
-      "unit": 28499,
-      "contrib": 1026
+      "unit": null,
+      "contrib": 0
      }
     ],
     "missing": [
-     "Felcloth"
+     "Recipe: Elixir of the Mongoose"
     ],
     "unverified": false
    },
    "azshara/Legashi Satyr": {
-    "total": 288,
+    "total": 627,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.038,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 8930,
+      "contrib": 339
      },
      {
       "id": 14047,
@@ -4856,21 +4872,19 @@
       "contrib": 280
      }
     ],
-    "missing": [
-     "Felcloth"
-    ],
+    "missing": [],
     "unverified": false
    },
    "azshara/Legashi Hellcaller": {
-    "total": 282,
+    "total": 622,
     "parts": [
      {
       "id": 14256,
       "name": "Felcloth",
       "rate": 0.038,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 8930,
+      "contrib": 339
      },
      {
       "id": 14047,
@@ -4881,9 +4895,7 @@
       "contrib": 276
      }
     ],
-    "missing": [
-     "Felcloth"
-    ],
+    "missing": [],
     "unverified": false
    },
    "deadwind-pass/Deadwind Warlock": {
@@ -4912,15 +4924,15 @@
     "unverified": false
    },
    "deadwind-pass/Sky Shadow": {
-    "total": 1017,
+    "total": 1316,
     "parts": [
      {
       "id": 3404,
       "name": "Buzzard Wing",
       "rate": 0.42,
       "qty": 1.5,
-      "unit": 285,
-      "contrib": 180
+      "unit": 760,
+      "contrib": 479
      },
      {
       "id": 15420,
@@ -4935,7 +4947,7 @@
     "unverified": false
    },
    "deadwind-pass/Wailing Spectre": {
-    "total": 548,
+    "total": 272,
     "parts": [
      {
       "id": 13444,
@@ -4950,108 +4962,115 @@
       "name": "Major Healing Potion",
       "rate": 0.029,
       "qty": 1,
-      "unit": 9500,
-      "contrib": 276
+      "unit": null,
+      "contrib": 0
      }
     ],
     "missing": [
-     "Major Mana Potion"
+     "Major Mana Potion",
+     "Major Healing Potion"
     ],
     "unverified": false
    },
    "ungoro-crater/Tar Lurker": {
-    "total": 1151,
+    "total": 30,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.02,
       "qty": 1,
-      "unit": 42750,
-      "contrib": 855
+      "unit": null,
+      "contrib": 0
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.028,
       "qty": 1,
-      "unit": 9500,
-      "contrib": 266
+      "unit": null,
+      "contrib": 0
      }
     ],
-    "missing": [],
+    "missing": [
+     "Living Essence",
+     "Major Healing Potion"
+    ],
     "unverified": false
    },
    "ungoro-crater/Tar Lord": {
-    "total": 1000,
+    "total": 17,
     "parts": [
      {
       "id": 12803,
       "name": "Living Essence",
       "rate": 0.017,
       "qty": 1,
-      "unit": 42750,
-      "contrib": 727
+      "unit": null,
+      "contrib": 0
      },
      {
       "id": 13446,
       "name": "Major Healing Potion",
       "rate": 0.027,
       "qty": 1,
-      "unit": 9500,
-      "contrib": 256
+      "unit": null,
+      "contrib": 0
      }
     ],
-    "missing": [],
+    "missing": [
+     "Living Essence",
+     "Major Healing Potion"
+    ],
     "unverified": false
    },
    "ungoro-crater/Scorching Elemental": {
-    "total": 590,
+    "total": 270,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.069,
       "qty": 1,
-      "unit": 8550,
-      "contrib": 590
+      "unit": null,
+      "contrib": 0
      },
      {
       "id": 7078,
       "name": "Essence of Fire",
       "rate": 0.032,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 8428,
+      "contrib": 270
      }
     ],
     "missing": [
-     "Essence of Fire"
+     "Heart of Fire"
     ],
     "unverified": false
    },
    "ungoro-crater/Living Blaze": {
-    "total": 573,
+    "total": 261,
     "parts": [
      {
       "id": 7077,
       "name": "Heart of Fire",
       "rate": 0.067,
       "qty": 1,
-      "unit": 8550,
-      "contrib": 573
+      "unit": null,
+      "contrib": 0
      },
      {
       "id": 7078,
       "name": "Essence of Fire",
       "rate": 0.031,
       "qty": 1,
-      "unit": null,
-      "contrib": 0
+      "unit": 8428,
+      "contrib": 261
      }
     ],
     "missing": [
-     "Essence of Fire"
+     "Heart of Fire"
     ],
     "unverified": false
    },
@@ -5073,13 +5092,13 @@
   }
  },
  "history": {
-  "retrieved_utc": "2026-12-24T06:28:43Z",
+  "retrieved_utc": "2026-12-24T19:00:42Z",
   "region": "eu",
   "set": "D",
   "faction": "alliance",
   "house": 119,
   "res": "1d",
-  "ts": 1798092000,
+  "ts": 1798135200,
   "days": [
    1794268800,
    1794355200,
@@ -5391,9 +5410,9 @@
     ],
     [
      1397,
-     1672,
-     2055,
-     101
+     1722,
+     1892,
+     87
     ]
    ],
    "14047": [
@@ -5662,10 +5681,10 @@
      4397
     ],
     [
-     491,
-     514,
-     541,
-     7878
+     480,
+     517,
+     553,
+     6028
     ]
    ],
    "7080": [
@@ -5924,10 +5943,10 @@
      129
     ],
     [
-     20099,
-     21725,
-     22200,
-     164
+     19000,
+     20717,
+     22309,
+     139
     ]
    ],
    "4791": [
@@ -6199,7 +6218,7 @@
      133,
      133,
      133,
-     136
+     125
     ]
    ],
    "12803": [
@@ -6464,9 +6483,9 @@
     ],
     [
      18999,
-     24219,
-     24290,
-     26
+     48690,
+     54074,
+     70
     ]
    ],
    "13496": [
@@ -6685,9 +6704,9 @@
      4
     ],
     [
-     299999,
-     299999,
-     339996,
+     149999,
+     287893,
+     312629,
      3
     ]
    ],
@@ -6942,10 +6961,10 @@
      65
     ],
     [
-     3600,
-     3753,
-     4000,
-     53
+     3500,
+     4120,
+     4262,
+     46
     ]
    ],
    "7076": [
@@ -7194,10 +7213,10 @@
      178
     ],
     [
-     22285,
-     22285,
-     22722,
-     163
+     14999,
+     20578,
+     21485,
+     153
     ]
    ],
    "7067": [
@@ -7466,10 +7485,10 @@
      266
     ],
     [
-     6900,
-     7000,
-     7210,
-     270
+     4990,
+     6406,
+     6729,
+     231
     ]
    ],
    "13476": [
@@ -7713,10 +7732,10 @@
      5
     ],
     [
-     25000,
-     25000,
-     25000,
-     6
+     20900,
+     24568,
+     24778,
+     5
     ]
    ],
    "14227": [
@@ -7985,10 +8004,10 @@
      146
     ],
     [
-     9500,
-     9917,
-     10025,
-     85
+     7499,
+     11531,
+     11854,
+     67
     ]
    ],
    "4337": [
@@ -8258,9 +8277,9 @@
     ],
     [
      700,
-     1328,
-     1328,
-     237
+     1215,
+     1342,
+     275
     ]
    ],
    "7069": [
@@ -8529,10 +8548,10 @@
      27
     ],
     [
-     9900,
-     9909,
-     10000,
-     19
+     9500,
+     9896,
+     9957,
+     21
     ]
    ],
    "7082": [
@@ -8786,10 +8805,10 @@
      209
     ],
     [
-     7999,
-     8020,
-     8087,
-     212
+     5000,
+     7075,
+     7746,
+     218
     ]
    ],
    "20424": [
@@ -9038,10 +9057,10 @@
      153
     ],
     [
-     1880,
-     1885,
-     1894,
-     59
+     1390,
+     1625,
+     1703,
+     80
     ]
    ],
    "13446": [
@@ -9295,10 +9314,10 @@
      222
     ],
     [
-     3499,
-     3621,
-     4388,
-     123
+     2189,
+     3319,
+     3687,
+     131
     ]
    ],
    "7077": [
@@ -9562,10 +9581,10 @@
      127
     ],
     [
-     8599,
-     9334,
-     9642,
-     45
+     7999,
+     9347,
+     9695,
+     32
     ]
    ],
    "14256": [
@@ -9835,9 +9854,9 @@
     ],
     [
      6499,
-     7380,
-     8281,
-     178
+     7289,
+     8182,
+     165
     ]
    ],
    "10285": [
@@ -10107,9 +10126,9 @@
     ],
     [
      999,
-     999,
-     1005,
-     221
+     1089,
+     1122,
+     171
     ]
    ],
    "13444": [
@@ -10358,10 +10377,10 @@
      259
     ],
     [
-     8341,
-     8700,
-     8783,
-     277
+     5049,
+     8029,
+     8376,
+     408
     ]
    ],
    "11737": [
@@ -10615,10 +10634,10 @@
      9
     ],
     [
-     279800,
-     279911,
-     292757,
-     15
+     229900,
+     263851,
+     278689,
+     16
     ]
    ],
    "12820": [
@@ -10877,10 +10896,10 @@
      262
     ],
     [
-     3950,
-     4189,
-     4249,
-     150
+     2900,
+     4054,
+     4201,
+     208
     ]
    ],
    "15747": [
@@ -11129,10 +11148,10 @@
      9
     ],
     [
-     8700,
-     8709,
-     22000,
-     18
+     5599,
+     8376,
+     18510,
+     19
     ]
    ],
    "15761": [
@@ -11376,10 +11395,237 @@
      8
     ],
     [
-     8898,
-     8898,
-     10687,
-     11
+     8897,
+     8897,
+     9970,
+     9
+    ]
+   ],
+   "16223": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+     400000,
+     789739,
+     789739,
+     1
+    ],
+    [
+     997600,
+     997600,
+     997600,
+     1
+    ],
+    [
+     307600,
+     307600,
+     307600,
+     2
+    ],
+    [
+     307600,
+     307600,
+     307600,
+     2
+    ],
+    [
+     90000,
+     90000,
+     90000,
+     1
+    ],
+    [
+     400000,
+     400000,
+     400000,
+     1
+    ],
+    [
+     380000,
+     387826,
+     388695,
+     2
+    ],
+    [
+     257600,
+     299294,
+     311058,
+     1
+    ],
+    [
+     307600,
+     769138,
+     769138,
+     1
+    ],
+    [
+     297600,
+     304266,
+     304266,
+     2
+    ],
+    [
+     189900,
+     226562,
+     239070,
+     2
+    ],
+    [
+     175000,
+     184932,
+     185553,
+     3
+    ],
+    [
+     179898,
+     188231,
+     189065,
+     3
+    ],
+    [
+     57600,
+     185711,
+     185711,
+     2
+    ],
+    [
+     175000,
+     179583,
+     183125,
+     5
+    ],
+    [
+     99990,
+     150623,
+     163124,
+     6
+    ],
+    [
+     70000,
+     97907,
+     99991,
+     4
+    ],
+    [
+     88800,
+     126926,
+     130535,
+     3
+    ],
+    [
+     95000,
+     209545,
+     228350,
+     4
+    ],
+    [
+     100000,
+     169678,
+     192330,
+     2
+    ],
+    [
+     200000,
+     222608,
+     226086,
+     3
+    ],
+    [
+     189999,
+     194737,
+     195680,
+     2
+    ],
+    [
+     100000,
+     186158,
+     189928,
+     2
+    ],
+    [
+     189000,
+     189112,
+     189112,
+     3
+    ],
+    [
+     100000,
+     141695,
+     164739,
+     5
+    ],
+    [
+     100000,
+     137487,
+     137500,
+     4
+    ],
+    [
+     100000,
+     135299,
+     145720,
+     5
+    ],
+    [
+     100000,
+     123045,
+     124409,
+     2
+    ],
+    [
+     100000,
+     118975,
+     119800,
+     3
+    ],
+    [
+     79999,
+     96460,
+     103399,
+     4
+    ],
+    [
+     69999,
+     78749,
+     79999,
+     4
+    ],
+    [
+     57836,
+     102734,
+     103846,
+     2
+    ],
+    [
+     73440,
+     190520,
+     190520,
+     1
+    ],
+    [
+     7600,
+     7600,
+     7600,
+     1
+    ],
+    [
+     90000,
+     90000,
+     90000,
+     1
+    ],
+    [
+     77836,
+     84140,
+     84140,
+     1
     ]
    ],
    "13491": [
@@ -11643,9 +11889,9 @@
      19
     ],
     [
-     9800,
-     9882,
-     9898,
+     9699,
+     9793,
+     9851,
      9
     ]
    ],
@@ -11916,9 +12162,9 @@
     ],
     [
      269,
-     295,
-     299,
-     115
+     383,
+     401,
+     105
     ]
    ],
    "15420": [
@@ -12182,10 +12428,10 @@
      860
     ],
     [
-     580,
-     654,
-     888,
-     1875
+     178,
+     473,
+     680,
+     1963
     ]
    ],
    "7078": [
@@ -12444,10 +12690,10 @@
      218
     ],
     [
-     7995,
-     8132,
-     8999,
-     270
+     3985,
+     6174,
+     7304,
+     267
     ]
    ],
    "273050": [
@@ -12687,9 +12933,9 @@
     ],
     [
      3000,
-     5570,
-     6000,
-     15
+     5788,
+     5961,
+     102
     ]
    ]
   },
