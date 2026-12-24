@@ -15,11 +15,12 @@ gathering-only and crafting routes are excluded by design — every entry is a m
 | `_headers` | Cloudflare Pages security headers (CSP, frame-ancestors, HSTS, Permissions-Policy), copied into the deploy bundle. |
 | `requirements.txt` | Python dependencies (`openpyxl` for the Excel workbook). |
 | `.github/workflows/refresh.yml` | Scheduled GitHub Action: fetch prices/history, rebuild, run tests, commit refreshed artifacts and update GitHub Pages. |
-| `data/farms.json` | Curated farm data: zones → mobs → drops with drop chances, spawn counts, coin. **Static** — drop tables change only on patches. |
+| `data/farms.json` | Curated farm data: zones → mobs → drops with drop chances, spawn counts, coin. **Mostly static** — drop tables change only on patches; refresh from the source with `scripts/fetch_farms.py`. |
 | `data/prices_latest.json` | Last price snapshot (set D, 3 houses) + Blizzard scan metadata. |
 | `data/price_history.json` | Alliance AH daily price history (about 43 days, trimmed to tracked items). Powers sparklines, 7d/30d changes, volatility and range. |
 | `data/dataset.json` | Farms + prices + history + computed per-kill values for all three houses (audit trail). |
 | `scripts/fetch_prices.py` | Pulls prices and Alliance daily price history from the Umbral Market API (no key needed). |
+| `scripts/fetch_farms.py` | Scrapes the Umbral farming-spots page and refreshes the farm-spot game data in `data/farms.json` (coin, spawns, levels, drop tables). On-demand only — see below. |
 | `scripts/build.py` | Recomputes everything, injects the snapshot + history into `dashboard.html`, rebuilds the Excel file. |
 | `update_all.ps1` | Runs both scripts. **This is the only command you need to stay up to date.** |
 
@@ -32,6 +33,23 @@ gathering-only and crafting routes are excluded by design — every entry is a m
 - Blizzard publishes each auction house about **hourly**; running more often than that returns the same numbers.
 - The dashboard is always current on its own: it live-fetches on every page load and only falls back to the embedded snapshot when offline.
 - The Excel file is a snapshot — re-run `update_all.ps1` when you want fresh numbers in it.
+
+### Refreshing farm-spot data (on demand)
+
+Drop tables and spawn counts change only on game patches, so they are **not** part of the
+hourly refresh. To pull the latest from the source:
+
+```powershell
+python scripts\fetch_farms.py --dry-run   # preview changes without writing
+python scripts\fetch_farms.py             # apply, then re-fetch prices + rebuild
+.\update_all.ps1
+```
+
+`fetch_farms.py` scrapes the Umbral farming-spots page and **merges** into the curated
+dataset: it refreshes coin / spawns / levels / drop tables for mobs the source lists, keeps
+Forever-only drops (`rate: null`) and curated mobs the source no longer lists, preserves
+Wowhead links and notes, and updates the retrieval timestamp. If drop tables change, re-run
+`update_all.ps1` afterwards so tracked item ids and prices stay in sync.
 
 ### Opening the dashboard
 
