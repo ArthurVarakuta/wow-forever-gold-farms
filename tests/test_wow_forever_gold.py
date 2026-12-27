@@ -560,5 +560,114 @@ console.log(JSON.stringify({fixed, auto, missing:farmingGuideRows(555).length}))
         self.assertEqual([x["kph"] for x in r["auto"]], [380, 250, 150])
 
 
+class RankFilterTests(unittest.TestCase):
+    """Filter the mob table by its # column (table number) via the search box."""
+
+    TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
+
+    def _node(self, script):
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return out.stdout
+
+    def _extract(self, pattern):
+        m = re.search(pattern, self.TEMPLATE, re.S)
+        self.assertIsNotNone(m, "template function not found: " + pattern)
+        return m.group(0)
+
+    def test_rank_filter_ui_wired(self):
+        tpl = self.TEMPLATE
+        self.assertIn("function parseRankFilter(q)", tpl)
+        self.assertIn("function viewRows(src)", tpl)
+        # search box advertises the syntax
+        self.assertIn("mob, zone, drop or #rank", tpl)
+        # render and both CSV exports go through viewRows() so exports match the view
+        self.assertIn("const {list, byLoot, rankOf} = viewRows(allRows);", tpl)
+        self.assertIn("const {list, rankOf} = viewRows();", tpl)
+        self.assertIn("const {list} = viewRows();", tpl)
+        # rank expressions are excluded from plain text search
+        self.assertIn("if (state.q && !parseRankFilter(state.q)){", tpl)
+        # built artifacts ship the feature too
+        for name in ("dashboard.html", "index.html"):
+            built = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("function parseRankFilter(q)", built, name)
+
+    @unittest.skipUnless(shutil.which("node"), "node not available")
+    def test_parse_rank_filter(self):
+        fn = self._extract(r"function parseRankFilter\(q\)\{.*?\n\}")
+        script = fn + """
+const cases = ['#5', '5', '#1-3', '3,7,9', '#1-2,5', '#10-8', '#1\\u20133', '# 5',
+               '#', '0', 'runecloth', '#5-abc', '5 - 8', '#1-2000', '55-56'];
+console.log(JSON.stringify(cases.map(q => {
+  const s = parseRankFilter(q);
+  return s ? Array.from(s).sort((a, b) => a - b) : null;
+})));
+"""
+        r = json.loads(self._node(script))
+        self.assertEqual(r[0], [5])            # '#5'
+        self.assertEqual(r[1], [5])            # bare '5' works too
+        self.assertEqual(r[2], [1, 2, 3])      # range
+        self.assertEqual(r[3], [3, 7, 9])      # list
+        self.assertEqual(r[4], [1, 2, 5])      # range + list mix
+        self.assertEqual(r[5], [8, 9, 10])     # reversed range is swapped
+        self.assertEqual(r[6], [1, 2, 3])      # en-dash range
+        self.assertEqual(r[7], [5])            # space after '#'
+        self.assertIsNone(r[8])                # bare '#' → text search
+        self.assertIsNone(r[9])                # rank 0 doesn't exist → text search
+        self.assertIsNone(r[10])               # plain text
+        self.assertIsNone(r[11])               # partial garbage → text search
+        self.assertIsNone(r[12])               # spaced range → text search
+        self.assertIsNone(r[13])               # huge range capped → text search
+        self.assertEqual(r[14], [55, 56])      # valid expression even if past the table
+
+    @unittest.skipUnless(shutil.which("node"), "node not available")
+    def test_view_rows_rank_filtering(self):
+        parts = [
+            self._extract(r"function matches\(r\)\{.*?\n\}"),
+            self._extract(r"function sortRows\(list\)\{.*?\n\}"),
+            self._extract(r"function parseRankFilter\(q\)\{.*?\n\}"),
+            self._extract(r"function viewRows\(src\)\{.*?\n\}"),
+        ]
+        script = """
+function rows(){
+  const mk = (id, zone, name, total) => ({farm:{id, zone},
+    mob:{name, lvl:'58', spawns:10, drops:[]},
+    calc:{total, parts:[], missing:[]}, gph:total/100, kph:100, trend:{}});
+  return [mk('z1','Z1','Alpha',100), mk('z1','Z1','Bravo',80),
+          mk('z2','Z2','Cyrus',60), mk('z2','Z2','Delta',40)];
+}
+const state = {zone:'all', q:'', show:'all', sortK:'loot', sortDir:-1, favs:new Set()};
+""" + "\n".join(parts) + """
+let v = viewRows();
+console.log(JSON.stringify({all:v.list.map(r=>r.mob.name), ranks:v.list.map(r=>v.rankOf.get(r))}));
+state.q = '#2-3';
+v = viewRows();
+console.log(JSON.stringify({range:v.list.map(r=>r.mob.name), rangeRanks:v.list.map(r=>v.rankOf.get(r)), byLootLen:v.byLoot.length}));
+state.q = '#1'; state.zone = 'z2';
+v = viewRows();
+console.log(JSON.stringify({zoneRank:v.list.map(r=>r.mob.name)}));
+state.q = 'cyr'; state.zone = 'all';
+v = viewRows();
+console.log(JSON.stringify({text:v.list.map(r=>r.mob.name)}));
+state.q = '99';
+v = viewRows();
+console.log(JSON.stringify({none:v.list.length}));
+"""
+        lines = [json.loads(x) for x in self._node(script).strip().splitlines()]
+        self.assertEqual(lines[0]["all"], ["Alpha", "Bravo", "Cyrus", "Delta"])
+        self.assertEqual(lines[0]["ranks"], [1, 2, 3, 4])
+        # range keeps the original table numbers and the loot-bar scale stays the
+        # broader (pre-rank-filter) view
+        self.assertEqual(lines[1]["range"], ["Bravo", "Cyrus"])
+        self.assertEqual(lines[1]["rangeRanks"], [2, 3])
+        self.assertEqual(lines[1]["byLootLen"], 4)
+        # ranks are recomputed inside the zone filter
+        self.assertEqual(lines[2]["zoneRank"], ["Cyrus"])
+        # non-numeric queries still text-search
+        self.assertEqual(lines[3]["text"], ["Cyrus"])
+        # a rank past the table shows nothing
+        self.assertEqual(lines[4]["none"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
